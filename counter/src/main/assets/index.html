@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>عداد بسيط</title>
 <style>
   body { display:flex; justify-content:center; align-items:center; min-height:100vh;
@@ -13,13 +13,13 @@
            transition:transform 0.1s; outline:none; -webkit-tap-highlight-color:transparent; }
   button:active { transform:scale(0.95); }
   #increment { background-color:#1f1f1f; color:green; }
-  #reset { background-color:#ff4b5c; color:#ffffff; }
+  #reset { background-color:#ff4b5c; min-width:90px; }
 </style>
 </head>
 <body>
 <div class="counter-container">
   <button id="increment">0</button>
-  <button id="reset">إعادة التعيين</button>
+  <button id="reset" aria-label="reset"></button>
 </div>
 <script>
   const incrementBtn = document.getElementById('increment');
