@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>عداد بسيط</title>
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh;
+         background-color:#121212; font-family:Arial, sans-serif; margin:0;
+         -webkit-user-select:none; user-select:none; }
+  .counter-container { display:flex; gap:10px; flex-direction:row-reverse; }
+  button { padding:20px 40px; font-size:54px; border:none; border-radius:12px; cursor:pointer;
+           transition:transform 0.1s; outline:none; -webkit-tap-highlight-color:transparent; }
+  button:active { transform:scale(0.95); }
+  #increment { background-color:#1f1f1f; color:green; }
+  #reset { background-color:#ff4b5c; color:#ffffff; }
+</style>
+</head>
+<body>
+<div class="counter-container">
+  <button id="increment">0</button>
+  <button id="reset">إعادة التعيين</button>
+</div>
+<script>
+  const incrementBtn = document.getElementById('increment');
+  const resetBtn = document.getElementById('reset');
+  let count = parseInt(localStorage.getItem('counter')) || 0;
+  incrementBtn.textContent = count;
+  incrementBtn.addEventListener('click', () => {
+    count++; incrementBtn.textContent = count; localStorage.setItem('counter', count);
+  });
+  resetBtn.addEventListener('click', () => {
+    count = 0; incrementBtn.textContent = count; localStorage.setItem('counter', count);
+  });
+</script>
+</body>
+</html>

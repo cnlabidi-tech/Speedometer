@@ -11,13 +11,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
         with: { gradle-version: '8.7' }
-      - run: gradle :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Speedometer.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: Speedometer-apk, path: Speedometer.apk }
+      - run: gradle :app:assembleDebug :counter:assembleDebug
+      - run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Speedometer.apk
+          cp counter/build/outputs/apk/debug/counter-debug.apk Counter.apk
       - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Speedometer
-          files: Speedometer.apk
-          make_latest: true
+        with: { tag_name: latest, name: Speedometer, files: Speedometer.apk, make_latest: true }
+      - uses: softprops/action-gh-release@v2
+        with: { tag_name: counter, name: Counter, files: Counter.apk, make_latest: false }
