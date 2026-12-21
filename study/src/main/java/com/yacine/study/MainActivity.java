@@ -23,6 +23,16 @@ public class MainActivity extends Activity {
         + "background:#5146b8;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;"
         + "box-shadow:0 4px 14px #0004;z-index:99999;font-family:sans-serif';document.body.appendChild(b);})();";
 
+    // Remembers the reading position of each lesson page and returns to it next time
+    static final String KEEP_POS = "(function(){if(window.__kp)return;window.__kp=1;"
+        + "var k='pos:'+location.pathname,t=0;"
+        + "function save(){try{localStorage.setItem(k,String(window.scrollY))}catch(e){}}"
+        + "var y=0;try{y=parseInt(localStorage.getItem(k))||0}catch(e){}"
+        + "if(y>0){var n=0,go=function(){window.scrollTo(0,y);if(++n<6)setTimeout(go,150)};go();}"
+        + "window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(save,300)},{passive:true});"
+        + "window.addEventListener('pagehide',save);"
+        + "document.addEventListener('visibilitychange',function(){if(document.hidden)save()});})();";
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().setStatusBarColor(0xFF40358F);
@@ -37,7 +47,10 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         w.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView v, String url) {
-                if (!url.endsWith("index.html")) v.evaluateJavascript(HOME_BTN, null);
+                if (!url.endsWith("index.html")) {
+                    v.evaluateJavascript(HOME_BTN, null);
+                    v.evaluateJavascript(KEEP_POS, null);
+                }
             }
         });
         // Lets videos go full screen inside the app
@@ -70,7 +83,11 @@ public class MainActivity extends Activity {
         w.postDelayed(new Runnable() { public void run() { w.scrollTo(x, y); } }, 600);
     }
 
-    @Override protected void onPause() { super.onPause(); w.evaluateJavascript("document.querySelectorAll('video').forEach(function(v){v.pause()})", null); }
+    @Override protected void onPause() {
+        super.onPause();
+        w.evaluateJavascript("document.querySelectorAll('video').forEach(function(v){v.pause()});"
+            + "try{if(location.pathname.indexOf('index.html')<0)localStorage.setItem('pos:'+location.pathname,String(window.scrollY))}catch(e){}", null);
+    }
 
     @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
 
