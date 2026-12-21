@@ -11,5 +11,15 @@
   if(y>0){var n=0,go=function(){window.scrollTo(0,y);if(++n<6)setTimeout(go,150)};go();}
   window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(save,300)},{passive:true});
   window.addEventListener('pagehide',save);
+  // Only one video plays at a time; if a video fails to load, try again (up to 3 times)
+  document.querySelectorAll('video').forEach(function(v){
+    v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})});
+    v.__tries=0;
+    v.addEventListener('error',function(){
+      if(v.__tries>=3)return; v.__tries++;
+      var t=v.currentTime||0;
+      setTimeout(function(){v.load();v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=t}catch(e){}v.play().catch(function(){})})},1000*v.__tries);
+    });
+  });
   document.addEventListener('visibilitychange',function(){if(document.hidden){save();document.querySelectorAll('video').forEach(function(v){v.pause()})}});
 })();
