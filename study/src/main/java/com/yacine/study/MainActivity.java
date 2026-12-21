@@ -15,6 +15,7 @@ public class MainActivity extends Activity {
     FrameLayout root;
     View fullView;
     WebChromeClient.CustomViewCallback fullCallback;
+    int savedX, savedY;
     static final String HOME = "file:///android_asset/index.html";
     static final String HOME_BTN = "(function(){if(document.getElementById('__home'))return;"
         + "var b=document.createElement('a');b.id='__home';b.href='" + HOME + "';b.textContent='⌂';"
@@ -44,9 +45,9 @@ public class MainActivity extends Activity {
             @Override public void onShowCustomView(View view, CustomViewCallback cb) {
                 if (fullView != null) { cb.onCustomViewHidden(); return; }
                 fullView = view; fullCallback = cb;
+                savedX = w.getScrollX(); savedY = w.getScrollY(); // remember where the page was
                 view.setBackgroundColor(0xFF000000);
                 root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                w.setVisibility(View.GONE);
                 getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
             }
@@ -60,9 +61,13 @@ public class MainActivity extends Activity {
     void exitFull() {
         if (fullView == null) return;
         root.removeView(fullView); fullView = null;
-        w.setVisibility(View.VISIBLE);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
         if (fullCallback != null) { fullCallback.onCustomViewHidden(); fullCallback = null; }
+        final int x = savedX, y = savedY;
+        // return to the same place on the page
+        w.post(new Runnable() { public void run() { w.scrollTo(x, y); } });
+        w.postDelayed(new Runnable() { public void run() { w.scrollTo(x, y); } }, 250);
+        w.postDelayed(new Runnable() { public void run() { w.scrollTo(x, y); } }, 600);
     }
 
     @Override protected void onPause() { super.onPause(); w.evaluateJavascript("document.querySelectorAll('video').forEach(function(v){v.pause()})", null); }
