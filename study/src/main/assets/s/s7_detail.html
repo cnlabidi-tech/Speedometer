@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة السابعة | Smart Contracts I</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة السابعة</h1><p>Smart Contracts &amp; Decentralized Applications I — Blockchain &amp; Secure Multi-Party Computation</p><span class="tag">Master 2 · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">الحصص 1 إلى 6 كانت عن <b>البنية التحتية</b> للبلوكشين. من هنا ننتقل إلى ما يُبنى فوقها: <b>العقود الذكية</b>، وهي الطبقة القابلة للبرمجة، ولغتها <span class="en">Solidity</span>.</p>
+<div class="grid">
+<div class="mini"><b>01 · Smart Contract</b><br>التعريف، الخصائص الثلاث، ومشكلة الأخطاء.</div>
+<div class="mini"><b>02 · Characteristics</b><br>كيف يُنفَّذ العقد، المزايا والحدود.</div>
+<div class="mini"><b>03 · Solidity Basics</b><br>الهيكل، الأنواع، الحساب، البنى، المصفوفات، الربط.</div>
+<div class="mini"><b>04 · Control &amp; Events</b><br><span class="en">msg.sender</span>، <span class="en">modifiers</span>، الأحداث، استقبال الإيثر.</div>
+<div class="mini"><b>05 · Pitfalls &amp; Token</b><br>الحلقات والغاز، الرمز البسيط، والخصوصية.</div>
+</div></section>
+
+<section class="card"><h2>1. ما هو العقد الذكي؟ — What Is a Smart Contract?</h2>
+<p class="lead">برنامج <b>مخزَّن بشكل دائم</b> على البلوكشين، تنفّذه عقد الشبكة <b>تلقائياً</b> عندما يُستدعى.</p>
+<div class="grid">
+<div class="mini"><b>Autonomous</b><br>يُنفَّذ دون تدخل بشري بمجرد استدعائه.</div>
+<div class="mini"><b>Deterministic</b><br>نفس المدخلات ونفس الحالة تعطي نفس النتيجة على كل عقدة، وهذا شرط الإجماع.</div>
+<div class="mini"><b>Tamper-resistant</b><br>بعد النشر لا يستطيع أحد تغيير الكود، حتى صاحبه، إلا إذا بُنيت آلية ترقية مسبقاً.</div>
+</div>
+<h3>ماذا لو وُجد خطأ في الكود؟</h3>
+<p>في أبسط الحالات يبقى العقد المعطوب <b>عالقاً للأبد</b>: يخسر المستخدمون أموالهم ولا يستطيع المطوّر فعل شيء.</p>
+<div class="warn"><b>مثال: The DAO (2016).</b> سُحب من العقد ما يعادل حوالي <b>60 مليون دولار</b> من الإيثر بسبب ثغرة <span class="en">re-entrancy</span>. ردّ مجتمع إيثريوم بتفرّع صلب مثير للجدل.</div>
+<p>الحل عند المطوّرين المحترفين: <b>أنماط الترقية (Upgrade Patterns)</b>، ويجب التخطيط لها <b>قبل</b> النشر.</p>
+<svg viewBox="0 0 660 180" role="img" aria-label="نمط الوكيل للترقية">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="60" width="120" height="54" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="85" fill="#243d83" font-weight="bold">User</text><text x="70" y="104" fill="#64748b" font-size="12">calls</text>
+<rect x="190" y="52" width="170" height="70" rx="10" fill="#243d83"/><text x="275" y="80" fill="#fff" font-weight="bold">Proxy contract</text><text x="275" y="100" fill="#dbe4ff" font-size="12">fixed address</text><text x="275" y="114" fill="#dbe4ff" font-size="12">delegates calls</text>
+<rect x="440" y="18" width="200" height="54" rx="10" fill="#f1f1f1" stroke="#9aa3b5" stroke-dasharray="5 4"/><text x="540" y="42" fill="#64748b" font-weight="bold">Implementation v1</text><text x="540" y="60" fill="#64748b" font-size="12">old code (bug)</text>
+<rect x="440" y="102" width="200" height="54" rx="10" fill="#effaf4" stroke="#21845b"/><text x="540" y="126" fill="#176746" font-weight="bold">Implementation v2</text><text x="540" y="144" fill="#176746" font-size="12">fixed code</text>
+</g>
+<line x1="132" y1="87" x2="186" y2="87" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="362" y1="75" x2="436" y2="48" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="362" y1="98" x2="436" y2="126" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+<p class="caption">المستخدم يتعامل دائماً مع عنوان الوكيل، والوكيل يحوّل الطلب إلى نسخة الكود الحالية. لإصلاح خطأ نبدّل النسخة. الحل الآخر: نشر نسخة جديدة ونقل المستخدمين إليها.</p>
+<div class="note"><b>التوتر الأساسي:</b> عدم القابلية للتغيير (Immutability) خاصية أساسية في البلوكشين، لكنها تتعارض مع الحاجة لإصلاح الأخطاء.</div>
+</section>
+
+<section class="card"><h2>2. خصائص العقود الذكية — Characteristics</h2>
+<div class="grid">
+<div class="mini"><b>Self-executing</b><br>يُنفَّذ تلقائياً عند تحقق شروطه، دون وسيط. المنطق نفسه هو العقد.</div>
+<div class="mini"><b>Transparent &amp; Auditable</b><br>الكود منشور، ومستكشفات مثل <span class="en">Etherscan</span> تعرض الكود وكل المعاملات وكل تغيير في الحالة.</div>
+<div class="mini"><b>Irreversible</b><br>بعد تأكيد المعاملة لا يستطيع أحد عكس النتيجة، حتى صاحب العقد.</div>
+</div>
+<h3>كيف يُنفَّذ العقد الذكي؟</h3>
+<svg viewBox="0 0 660 300" role="img" aria-label="مسار تنفيذ العقد الذكي">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="20" width="120" height="56" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="44" fill="#243d83" font-weight="bold">User (EOA)</text><text x="70" y="63" fill="#64748b" font-size="12">signs tx</text>
+<rect x="170" y="14" width="180" height="68" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="260" y="38" fill="#a85e17" font-weight="bold">Transaction</text><text x="260" y="56" fill="#a85e17" font-size="12">to: contract address</text><text x="260" y="72" fill="#a85e17" font-size="12">data: function call</text>
+<rect x="400" y="8" width="250" height="160" rx="12" fill="#243d83"/><text x="525" y="32" fill="#fff" font-weight="bold" font-size="15">EVM (on every full node)</text>
+<g fill="#dbe4ff" font-size="12.5"><text x="525" y="58">1. load contract bytecode</text><text x="525" y="80">2. decode function selector</text><text x="525" y="102">3. execute opcodes</text><text x="525" y="124">4. read / write state</text><text x="525" y="146">5. emit events</text></g>
+<rect x="250" y="210" width="200" height="74" rx="10" fill="#effaf4" stroke="#21845b"/><text x="350" y="234" fill="#176746" font-weight="bold">World State Update</text><text x="350" y="254" fill="#176746" font-size="12">storage changed in state trie</text><text x="350" y="272" fill="#176746" font-size="12">event logged in receipt</text>
+<rect x="480" y="210" width="170" height="74" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="565" y="238" fill="#a93434" font-weight="bold">Revert</text><text x="565" y="258" fill="#a93434" font-size="12">if any check fails</text><text x="565" y="274" fill="#a93434" font-size="12">rollback · fee charged</text>
+</g>
+<line x1="132" y1="48" x2="166" y2="48" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="352" y1="48" x2="396" y2="48" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="470" y1="170" x2="390" y2="206" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+<line x1="565" y1="170" x2="565" y2="206" stroke="#c44747" stroke-width="2" marker-end="url(#mr)"/>
+</svg>
+<p class="caption">المستخدم يرسل معاملة موقّعة إلى عنوان العقد، وكل عقدة كاملة تنفّذ الكود في الـ EVM، ثم إما تُحفظ النتيجة في الحالة العالمية أو تُلغى إذا فشل فحص.</p>
+<table><tr><th>المزايا (Advantages)</th><th>الحدود (Limitations)</th></tr>
+<tr><td>لا تكاليف وسيط</td><td>لا وصول للبيانات الخارجية دون <span class="en">Oracle</span> (الحصة 5)</td></tr>
+<tr><td>الشروط تُنفَّذ دون حاجة للثقة</td><td>الأخطاء دائمة وقابلة للاستغلال</td></tr>
+<tr><td>متاح 24/7 في كل العالم</td><td>وضع قانوني غير واضح في معظم الدول</td></tr>
+<tr><td>مقاوم للرقابة (Censorship-resistant)</td><td>غاز مرتفع للمنطق المعقد</td></tr>
+<tr><td>عام وقابل للتدقيق</td><td>لا تعديل إلا بنمط ترقية مبني مسبقاً</td></tr></table>
+<div class="warn"><b>مثال: bZx (فبراير 2020).</b> استعمل المهاجمون <span class="en">flash loans</span> (قروض تُسدَّد داخل نفس المعاملة) للتلاعب بأوراكل السعر، واستخرجوا حوالي <b>مليون دولار</b>. العقود نفّذت كودها "بشكل صحيح"، لكن منطق الكود كان قابلاً للاستغلال. لهذا صار <b>التدقيق (Audit)</b> من شركات مثل OpenZeppelin و Trail of Bits إجراءً معتاداً قبل نشر العقود عالية القيمة.</div>
+</section>
+
+<section class="card"><h2>3. مقدمة في Solidity</h2>
+<p class="lead">اللغة الأساسية لعقود إيثريوم: <b>ثابتة الأنواع (Statically typed)</b>، <b>موجّهة للعقود (Contract-oriented)</b>، وصيغتها متأثرة بـ JavaScript و C++. يحوّلها المترجم <span class="en">solc</span> إلى <span class="en">EVM bytecode</span>.</p>
+<h3>تشريح العقد — Anatomy</h3>
+<table><tr><th>السطر</th><th>معناه</th></tr>
+<tr><td><span class="en">pragma solidity ^0.8.0;</span></td><td>إصدار المترجم المتوافق</td></tr>
+<tr><td><span class="en">contract MyContract { … }</span></td><td>تعريف العقد (مثل class)</td></tr>
+<tr><td><span class="en">uint256 public balance;</span></td><td>متغير حالة، محفوظ على السلسلة</td></tr>
+<tr><td><span class="en">mapping(address =&gt; uint) balances;</span></td><td>ربط مفتاح ← قيمة (قاموس)</td></tr>
+<tr><td><span class="en">event Transfer(…);</span></td><td>تعريف حدث يُسجَّل في الإيصال</td></tr>
+<tr><td><span class="en">constructor() { … }</span></td><td>يُنفَّذ <b>مرة واحدة</b> عند النشر</td></tr>
+<tr><td><span class="en">function send(…) public { require(…); }</span></td><td>دالة؛ <span class="en">public</span> تُستدعى من الخارج، و <span class="en">require</span> يُلغي إذا كان الشرط خاطئاً</td></tr></table>
+
+<h3>3.1 الهيكل الأساسي: قراءة مقابل كتابة</h3>
+<p>مثال الملف <span class="en">HelloBlockchain</span>: متغير <span class="en">message</span>، و <span class="en">constructor</span> يضع قيمته الأولى، ودالة <span class="en">setMessage</span> تغيّره، ودالة <span class="en">getMessage</span> تقرؤه.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="الفرق بين دالة القراءة ودالة الكتابة">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="310" height="130" rx="12" fill="#effaf4" stroke="#21845b"/><text x="165" y="38" fill="#176746" font-weight="bold" font-size="16">view (read only)</text>
+<text x="165" y="64" fill="#176746">getMessage()</text><text x="165" y="88" fill="#334155" font-size="13">called off-chain</text><text x="165" y="108" fill="#334155" font-size="13">no transaction · no consensus</text><text x="165" y="128" fill="#176746" font-weight="bold">free</text>
+<rect x="340" y="10" width="310" height="130" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="495" y="38" fill="#a85e17" font-weight="bold" font-size="16">write state</text>
+<text x="495" y="64" fill="#a85e17">setMessage(_msg)</text><text x="495" y="88" fill="#334155" font-size="13">needs a transaction</text><text x="495" y="108" fill="#334155" font-size="13">every node executes it</text><text x="495" y="128" fill="#a85e17" font-weight="bold">costs gas</text>
+</g></svg>
+
+<h3>3.2 أنواع البيانات — Data Types</h3>
+<table><tr><th>النوع</th><th>المعنى</th></tr>
+<tr><td><span class="en">uint8</span></td><td>عدد صحيح موجب، 8 بت: من 0 إلى 255</td></tr>
+<tr><td><span class="en">uint256</span></td><td>256 بت، النوع الافتراضي</td></tr>
+<tr><td><span class="en">int256</span></td><td>عدد صحيح بإشارة (يقبل السالب)</td></tr>
+<tr><td><span class="en">bool</span></td><td>صح أو خطأ</td></tr>
+<tr><td><span class="en">address</span></td><td>عنوان إيثريوم، 20 بايت</td></tr>
+<tr><td><span class="en">bytes32</span></td><td>بايتات بحجم ثابت</td></tr>
+<tr><td><span class="en">string</span> / <span class="en">bytes</span></td><td>بيانات بحجم متغيّر</td></tr></table>
+<p><b>الرؤية (Visibility):</b> <span class="en">public · private · internal · external</span>. المتغير <span class="en">public</span> يولّد دالة قراءة تلقائياً.</p>
+<div class="warn"><b>انتبه:</b> <span class="en">private</span> يخفي المتغير عن <b>العقود الأخرى</b> فقط، لكنه <b>مقروء على السلسلة</b> لأي أحد. لا تضع أسراراً في العقد.</div>
+<div class="note"><b>لماذا uint256 افتراضياً؟</b> لأن حجم الكلمة الأساسية في الـ EVM هو 256 بت. الأنواع الأصغر لا توفّر غازاً لمتغير واحد، بل تفيد فقط عند جمع عدة متغيرات في خانة تخزين واحدة داخل <span class="en">struct</span>. ولا توجد أعداد عشرية (Floating-point) لأن الإجماع يحتاج حساباً حتمياً تماماً.</div>
+
+<h3>3.3 العمليات الحسابية وحماية الفيض — Overflow</h3>
+<table><tr><th>العملية</th><th>النتيجة</th><th>ملاحظة</th></tr>
+<tr><td><span class="en">7 / 2</span></td><td>3</td><td>قسمة صحيحة، لا 3.5</td></tr>
+<tr><td><span class="en">2 ** 10</span></td><td>1024</td><td>أُس</td></tr>
+<tr><td><span class="en">17 % 5</span></td><td>2</td><td>باقي القسمة</td></tr>
+<tr><td><span class="en">a + b</span> (فيض)</td><td>Revert</td><td>تلقائياً منذ 0.8.0</td></tr>
+<tr><td><span class="en">a / 0</span></td><td>Revert</td><td>نتحقق بـ <span class="en">require(b != 0)</span></td></tr></table>
+<svg viewBox="0 0 660 120" role="img" aria-label="الفيض الصامت قبل الإصدار 0.8">
+<g font-size="15" text-anchor="middle">
+<rect x="20" y="30" width="150" height="54" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="95" y="54" fill="#243d83" font-weight="bold">uint8 = 255</text><text x="95" y="73" fill="#64748b" font-size="12">maximum value</text>
+<rect x="250" y="30" width="110" height="54" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="305" y="63" fill="#a85e17" font-weight="bold">+ 1</text>
+<rect x="440" y="10" width="200" height="44" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="540" y="30" fill="#a93434" font-weight="bold">before 0.8 → 0</text><text x="540" y="46" fill="#a93434" font-size="12">silent wrap, no error</text>
+<rect x="440" y="66" width="200" height="44" rx="10" fill="#effaf4" stroke="#21845b"/><text x="540" y="86" fill="#176746" font-weight="bold">0.8+ → Revert</text><text x="540" y="102" fill="#176746" font-size="12">automatic check</text>
+</g>
+<line x1="172" y1="57" x2="246" y2="57" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="362" y1="50" x2="436" y2="34" stroke="#c44747" stroke-width="2" marker-end="url(#mr)"/>
+<line x1="362" y1="64" x2="436" y2="86" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+<div class="warn"><b>مثال: BeautyChain BEC (أبريل 2018).</b> الدالة <span class="en">batchTransfer</span> ضربت عدد المستلمين في المبلغ لكل مستلم، ففاض الناتج وصار 0. فنجح فحص رصيد المرسل، بينما حصل كل مستلم على مبلغ ضخم، وأوقفت المنصات تداول الرمز. العقود القديمة كانت تستعمل مكتبة <span class="en">SafeMath</span> لإضافة الفحوص يدوياً.</div>
+
+<h3>3.4 البنى والمصفوفات والربط — Structs, Arrays, Mappings</h3>
+<div class="grid">
+<div class="mini"><b>struct</b><br>نوع مركّب، مثل <span class="en">Voter</span> فيه: هل صوّت، رقم الصوت، المفوَّض.</div>
+<div class="mini"><b>Dynamic array</b><br><span class="en">uint256[]</span> يكبر ويصغر. نضيف بـ <span class="en">push</span>.</div>
+<div class="mini"><b>Fixed array</b><br><span class="en">address[5]</span> بحجم ثابت. الفهرسة من 0، والخروج عن الحدود يُلغي المعاملة.</div>
+</div>
+<p><b>الربط (Mapping):</b> جدول تجزئة <span class="en">mapping(Key =&gt; Value)</span>. <b>ليس له طول ولا يمكن المرور على عناصره</b>. أي مفتاح لم يُكتب يعيد القيمة الصفرية: 0 للأعداد، و <span class="en">false</span> للمنطقي، و <span class="en">address(0)</span> للعناوين. ويُخزَّن في التخزين الدائم للعقد.</p>
+<h3>رمز ERC-20 = ربط فقط</h3>
+<svg viewBox="0 0 660 190" role="img" aria-label="تحويل رمز ERC-20 هو تغيير أرقام في الربط">
+<g font-size="14" text-anchor="middle">
+<text x="150" y="20" fill="#243d83" font-weight="bold">before: balances</text>
+<rect x="30" y="30" width="240" height="34" fill="#edf2ff" stroke="#b9c8f4"/><text x="90" y="52" fill="#243d83">Alice</text><text x="210" y="52" fill="#243d83">100</text>
+<rect x="30" y="64" width="240" height="34" fill="#fff" stroke="#b9c8f4"/><text x="90" y="86" fill="#243d83">Bob</text><text x="210" y="86" fill="#243d83">20</text>
+<rect x="30" y="98" width="240" height="34" fill="#edf2ff" stroke="#b9c8f4"/><text x="90" y="120" fill="#64748b">Carol (never set)</text><text x="210" y="120" fill="#64748b">0</text>
+<text x="510" y="20" fill="#176746" font-weight="bold">after: transfer(Bob, 30)</text>
+<rect x="390" y="30" width="240" height="34" fill="#fff5e9" stroke="#c87521"/><text x="450" y="52" fill="#a85e17">Alice</text><text x="570" y="52" fill="#a85e17" font-weight="bold">100 − 30 = 70</text>
+<rect x="390" y="64" width="240" height="34" fill="#effaf4" stroke="#21845b"/><text x="450" y="86" fill="#176746">Bob</text><text x="570" y="86" fill="#176746" font-weight="bold">20 + 30 = 50</text>
+<rect x="390" y="98" width="240" height="34" fill="#fff" stroke="#b9c8f4"/><text x="450" y="120" fill="#64748b">Carol</text><text x="570" y="120" fill="#64748b">0</text>
+<text x="330" y="170" fill="#334155" font-size="13">no token moves · only numbers in the mapping change · Transfer event emitted</text>
+</g>
+<line x1="276" y1="81" x2="384" y2="81" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+</svg>
+<p>الخطوات: تحقق من رصيد المرسل، اطرح من خانته، أضف إلى خانة المستلم. ويتابع العقد أيضاً <span class="en">totalSupply</span>، ويطلق حدث <span class="en">Transfer</span>. وجدول الموافقات ربط متداخل: <span class="en">mapping(address =&gt; mapping(address =&gt; uint256))</span>.</p>
+
+<h3>3.5 الدوال والرؤية والمعدِّلات — Modifiers</h3>
+<p><b>المعدِّل (Modifier):</b> فحص شرط قابل لإعادة الاستعمال. الرمز <span class="en">_;</span> هو مكان جسم الدالة: يُنفَّذ فقط إذا نجح الفحص.</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="تسلسل فحوص المعدلات قبل جسم الدالة">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="50" width="140" height="60" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="75" fill="#243d83" font-weight="bold">call</text><text x="80" y="95" fill="#64748b" font-size="12">criticalAction()</text>
+<rect x="190" y="50" width="130" height="60" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="255" y="75" fill="#a85e17" font-weight="bold">onlyOwner</text><text x="255" y="95" fill="#a85e17" font-size="11.5">msg.sender == owner?</text>
+<rect x="360" y="50" width="130" height="60" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="425" y="75" fill="#a85e17" font-weight="bold">whenNotPaused</text><text x="425" y="95" fill="#a85e17" font-size="11.5">!paused?</text>
+<rect x="530" y="50" width="120" height="60" rx="10" fill="#effaf4" stroke="#21845b"/><text x="590" y="75" fill="#176746" font-weight="bold">function body</text><text x="590" y="95" fill="#176746" font-size="12">runs at _;</text>
+<rect x="250" y="134" width="180" height="32" rx="9" fill="#fff0ed" stroke="#c44747"/><text x="340" y="155" fill="#a93434" font-weight="bold">Revert ("Not owner" …)</text>
+</g>
+<g stroke-width="2"><line x1="152" y1="80" x2="186" y2="80" stroke="#3157c8" marker-end="url(#mb)"/><line x1="322" y1="80" x2="356" y2="80" stroke="#21845b" marker-end="url(#mg)"/><line x1="492" y1="80" x2="526" y2="80" stroke="#21845b" marker-end="url(#mg)"/>
+<line x1="255" y1="112" x2="300" y2="132" stroke="#c44747" marker-end="url(#mr)"/><line x1="425" y1="112" x2="380" y2="132" stroke="#c44747" marker-end="url(#mr)"/></g>
+</svg>
+<p class="caption">في مثال الملف: من ينشر العقد يصبح <span class="en">owner</span> داخل <span class="en">constructor</span>، والدالتان <span class="en">pause</span> و <span class="en">unpause</span> للمالك فقط.</p>
+<div class="good"><b>msg.sender:</b> متغير عام تضعه الـ EVM، وهو عنوان من استدعى الدالة الحالية (حساب إنسان أو عقد آخر). <b>لا يمكن تزويره</b>، لأن الـ EVM تحققت من توقيع المعاملة مسبقاً. كل أنماط التحكم في الصلاحيات تقارن <span class="en">msg.sender</span> بعنوان مأذون محفوظ. وهو مقابل سؤال الحصة 6 على مستوى العقد: من وقّع هذه المعاملة، وهل له الصلاحية؟</div>
+
+<h3>3.6 الأحداث — Events</h3>
+<ul>
+<li>تُعرَّف بـ <span class="en">event</span> وتُطلق بـ <span class="en">emit</span>. المعاملات <span class="en">indexed</span> قابلة للبحث في السجلات.</li>
+<li>تُخزَّن في <b>سجل إيصال المعاملة</b>، لا في تخزين العقد، لذلك هي <b>أرخص بكثير</b> من الكتابة في التخزين.</li>
+<li>تُفهرس عبر <span class="en">Bloom filter</span> (الحصة 5) للبحث السريع خارج السلسلة.</li>
+</ul>
+<div class="note"><b>مثال:</b> منصات مثل Dune Analytics و The Graph تفهرس أحداث <span class="en">Swap</span> التي تطلقها Uniswap، لتبني لوحات التداول ورسوم الأسعار دون تخزين أي شيء إضافي على البلوكشين.</div>
+
+<h3>3.7 استقبال الإيثر — payable و receive</h3>
+<ul>
+<li><span class="en">payable</span>: الدالة تستطيع استقبال الإيثر.</li>
+<li><span class="en">receive()</span>: تستقبل التحويلات العادية للإيثر.</li>
+<li><span class="en">msg.value</span>: مبلغ الإيثر المرسل مع الاستدعاء، بوحدة <span class="en">wei</span>: 1 ETH = 10<sup>18</sup> wei.</li>
+</ul>
+<svg viewBox="0 0 660 170" role="img" aria-label="عقد الضمان ومشكلة الحَكَم">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="50" width="130" height="56" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="75" y="74" fill="#243d83" font-weight="bold">Depositor</text><text x="75" y="93" fill="#64748b" font-size="12">buyer</text>
+<rect x="250" y="40" width="160" height="76" rx="12" fill="#243d83"/><text x="330" y="68" fill="#fff" font-weight="bold">Escrow contract</text><text x="330" y="88" fill="#dbe4ff" font-size="12">holds the ETH</text><text x="330" y="104" fill="#dbe4ff" font-size="12">release() → recipient</text>
+<rect x="520" y="50" width="130" height="56" rx="10" fill="#effaf4" stroke="#21845b"/><text x="585" y="74" fill="#176746" font-weight="bold">Recipient</text><text x="585" y="93" fill="#64748b" font-size="12">seller</text>
+<rect x="250" y="134" width="160" height="32" rx="9" fill="#fff5e9" stroke="#c87521"/><text x="330" y="155" fill="#a85e17" font-weight="bold">Arbiter = Oracle</text>
+<text x="195" y="68" fill="#3157c8" font-size="12">deposit()</text><text x="465" y="68" fill="#21845b" font-size="12">payout</text>
+</g>
+<line x1="142" y1="78" x2="246" y2="78" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="412" y1="78" x2="516" y2="78" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+<line x1="330" y1="132" x2="330" y2="120" stroke="#c87521" stroke-width="2" marker-end="url(#mo)"/>
+</svg>
+<div class="warn"><b>من يقرر أن المنتج وصل فعلاً؟</b> العقد لا يستطيع التحقق من العالم الحقيقي، فهذه <b>مشكلة الأوراكل</b> مرة أخرى. يجب أن يؤكد طرف ثالث (حَكَم Arbiter) التسليم على السلسلة قبل تحرير المال. هذا يضيف ثقة في الحَكَم. والتحكيم اللامركزي مثل <span class="en">Kleros</span> (محلّفون يُحفَّزون بالرموز) يقلّل هذه الثقة، لكنه يضيف تعقيداً ولا يناسب كل النزاعات.</div>
+
+<h3>3.8 الحلقات والغاز — Loops and Gas</h3>
+<p>حلقة <span class="en">for</span> على مصفوفة متغيرة الحجم تكبر كلفتها مع حجم المصفوفة. إذا كبرت كثيراً <b>تتجاوز حد غاز الكتلة</b> فتفشل المعاملة دائماً، وتتعطل الدالة <b>للأبد</b>. ويستطيع المهاجم تضخيم المصفوفة (مثل قائمة استرداد) عمداً.</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="الدفع للجميع مقابل السحب الفردي">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="8" width="310" height="174" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="165" y="32" fill="#a93434" font-weight="bold" font-size="16">Push (bad)</text>
+<rect x="105" y="44" width="120" height="34" rx="8" fill="#c44747"/><text x="165" y="66" fill="#fff" font-weight="bold">1 tx · loop</text>
+<rect x="25" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#c44747"/><rect x="95" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#c44747"/><rect x="165" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#c44747"/><rect x="235" y="108" width="70" height="28" rx="6" fill="#fff" stroke="#c44747"/>
+<text x="55" y="127" fill="#a93434" font-size="12">user 1</text><text x="125" y="127" fill="#a93434" font-size="12">user 2</text><text x="195" y="127" fill="#a93434" font-size="12">user 3</text><text x="270" y="127" fill="#a93434" font-size="12">… user N</text>
+<text x="165" y="166" fill="#a93434" font-size="12.5">N too big → exceeds block gas limit</text>
+<rect x="340" y="8" width="310" height="174" rx="12" fill="#effaf4" stroke="#21845b"/><text x="495" y="32" fill="#176746" font-weight="bold" font-size="16">Pull (good)</text>
+<rect x="435" y="44" width="120" height="34" rx="8" fill="#21845b"/><text x="495" y="66" fill="#fff" font-weight="bold">balances map</text>
+<rect x="355" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#21845b"/><rect x="425" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#21845b"/><rect x="495" y="108" width="60" height="28" rx="6" fill="#fff" stroke="#21845b"/><rect x="565" y="108" width="70" height="28" rx="6" fill="#fff" stroke="#21845b"/>
+<text x="385" y="127" fill="#176746" font-size="12">user 1</text><text x="455" y="127" fill="#176746" font-size="12">user 2</text><text x="525" y="127" fill="#176746" font-size="12">user 3</text><text x="600" y="127" fill="#176746" font-size="12">… user N</text>
+<text x="495" y="166" fill="#176746" font-size="12.5">each user claims in own tx · O(1)</text>
+</g>
+<g stroke="#c44747" stroke-width="1.5"><line x1="140" y1="80" x2="60" y2="104" marker-end="url(#mr)"/><line x1="155" y1="80" x2="125" y2="104" marker-end="url(#mr)"/><line x1="175" y1="80" x2="195" y2="104" marker-end="url(#mr)"/><line x1="190" y1="80" x2="265" y2="104" marker-end="url(#mr)"/></g>
+<g stroke="#21845b" stroke-width="1.5"><line x1="385" y1="106" x2="465" y2="82" marker-end="url(#mg)"/><line x1="455" y1="106" x2="485" y2="82" marker-end="url(#mg)"/><line x1="525" y1="106" x2="505" y2="82" marker-end="url(#mg)"/><line x1="600" y1="106" x2="525" y2="82" marker-end="url(#mg)"/></g>
+</svg>
+<div class="good"><b>الحلول:</b> استعمال <span class="en">mapping</span> للبحث بكلفة ثابتة O(1)، أو تقسيم العمليات الكبيرة إلى دفعات، أو نمط <b>Pull over Push</b>: كل مستخدم يسحب أمواله بنفسه بدل التوزيع على الجميع دفعة واحدة.</div>
+
+<h3>3.9 جمع كل شيء: رمز بسيط — Minimal Token</h3>
+<p>عقد الرمز هو "Hello World" الخاص بـ Solidity. مثال الملف <span class="en">SimpleToken</span> فيه:</p>
+<ul>
+<li><span class="en">name</span> و <span class="en">totalSupply</span>، و <span class="en">mapping balanceOf</span>: من يملك ماذا.</li>
+<li><span class="en">constructor</span>: الكمية الكلية × <span class="en">1e18</span> (18 خانة عشرية)، وكلها تذهب للمنشئ، مع حدث <span class="en">Transfer</span> من <span class="en">address(0)</span>.</li>
+<li><span class="en">transfer</span>: <span class="en">require</span> للرصيد الكافي، ثم طرح من المرسل، ثم إضافة للمستلم، ثم <span class="en">emit Transfer</span>.</li>
+</ul>
+<div class="note">هذا <b>جوهر</b> ERC-20 فقط. المعيار الكامل يحتاج أيضاً: <span class="en">symbol · decimals · approve · allowance · transferFrom</span>.</div>
+<div class="warn"><b>والخصوصية؟</b> كل الأرصدة <b>عامة بالكامل</b>: أي أحد يستدعي <span class="en">balanceOf(addr)</span> لأي عنوان، ويتتبع كل تحويل في تاريخ أحداث <span class="en">Transfer</span>. لذلك تستعمل الأنظمة الخاصة (Zcash، و RingCT في Monero، و Aztec) تقنيات مثل <span class="en">Pedersen commitments</span> و <span class="en">zero-knowledge proofs</span> لإخفاء المبالغ والأطراف.</div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Smart Contract</td><td>برنامج دائم على السلسلة: Autonomous · Deterministic · Tamper-resistant.</td></tr>
+<tr><td>Upgrade Pattern</td><td>Proxy يحوّل الاستدعاءات إلى كود قابل للتبديل، ويُخطَّط له قبل النشر.</td></tr>
+<tr><td>Characteristics</td><td>Self-executing · Transparent &amp; Auditable · Irreversible.</td></tr>
+<tr><td>Solidity</td><td>ثابتة الأنواع، موجّهة للعقود، تُترجم بـ solc إلى bytecode.</td></tr>
+<tr><td>view</td><td>قراءة فقط، مجانية خارج السلسلة. الكتابة تكلّف غازاً.</td></tr>
+<tr><td>uint256</td><td>الافتراضي لأن كلمة الـ EVM 256 بت. لا أعداد عشرية.</td></tr>
+<tr><td>private</td><td>مخفي عن العقود الأخرى، لكن مقروء على السلسلة.</td></tr>
+<tr><td>Overflow</td><td>قبل 0.8 صامت (BEC 2018، SafeMath). منذ 0.8 Revert تلقائي.</td></tr>
+<tr><td>Mapping</td><td>جدول تجزئة، بلا طول، لا يُمرّ عليه، والقيمة الافتراضية صفر.</td></tr>
+<tr><td>ERC-20</td><td>ربط عنوان ← رصيد. التحويل = تغيير أرقام + حدث Transfer.</td></tr>
+<tr><td>Modifier</td><td>فحص قابل لإعادة الاستعمال؛ _; مكان جسم الدالة.</td></tr>
+<tr><td>msg.sender</td><td>عنوان المستدعي، لا يُزوَّر، أساس التحكم في الصلاحيات.</td></tr>
+<tr><td>Events</td><td>في سجل الإيصال، أرخص من التخزين، مفهرسة بـ Bloom.</td></tr>
+<tr><td>payable / msg.value</td><td>استقبال الإيثر؛ المبلغ بالـ wei (1 ETH = 10<sup>18</sup> wei).</td></tr>
+<tr><td>Escrow</td><td>يحتاج حَكَماً = أوراكل ← ثقة إضافية (Kleros يقلّلها).</td></tr>
+<tr><td>Unbounded loop</td><td>قد يتجاوز حد غاز الكتلة ← الحل Pull over Push.</td></tr>
+<tr><td>Privacy</td><td>كل الأرصدة عامة؛ الحل في Zcash و Monero و Aztec.</td></tr></table>
+<div class="good"><b>طريقة المراجعة:</b> ركّز على المقارنات: <b>view</b> مقابل الكتابة، <b>private</b> مقابل السرّية الحقيقية، الفيض <b>قبل 0.8</b> مقابل <b>بعده</b>، <b>Mapping</b> مقابل <b>Array</b>، و <b>Push</b> مقابل <b>Pull</b>.</div>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة السابعة الأصلي: Session 7 — Smart Contracts &amp; Decentralized Applications I.</footer>
+</body></html>

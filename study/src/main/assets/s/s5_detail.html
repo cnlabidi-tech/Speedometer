@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الملخص التفصيلي – Blockchain Structure I</title>
+<style>
+:root{--ink:#20243a;--muted:#5c6478;--accent:#5146b8;--soft:#f2f0ff;--line:#e4e2ef;--green:#e9f7f1}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:var(--ink);font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.9}
+main{max-width:960px;margin:28px auto;padding:28px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #18204410}
+header{background:linear-gradient(135deg,#40358f,#7165d7);color:white;padding:28px;border-radius:14px;margin-bottom:26px}
+h1{font-size:28px;margin:0 0 6px}
+header p{margin:0;color:#e8e5ff}
+h2{font-size:21px;color:var(--accent);border-bottom:2px solid var(--soft);padding-bottom:7px;margin-top:30px}
+h3{font-size:17px;margin:16px 0 6px}
+p{margin:7px 0}
+ul,ol{padding-right:25px}
+li{margin:4px 0}
+.en{direction:ltr;unicode-bidi:embed;display:inline-block;font-family:Arial,sans-serif;font-weight:600}
+.note{background:var(--soft);border-right:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin:12px 0}
+.good{background:var(--green);border-right:4px solid #26956b;padding:12px 16px;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}
+th{background:var(--soft)}
+code{direction:ltr;unicode-bidi:embed;background:#f1f2f6;padding:2px 6px;border-radius:5px}
+.small{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;color:var(--muted);font-size:13px}
+@media print{body{background:white}main{margin:0;max-width:none;border:0;box-shadow:none;padding:12mm}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2{break-after:avoid}table,.note,.good{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>الملخص التفصيلي – Blockchain Structure I</h1>
+<p>Blockchain &amp; Secure Multi-Party Computation | Master 2</p>
+<p class="small" style="color:#e8e5ff">شرح منظم للمراجعة والفهم، مع المصطلحات التقنية باللغة الإنجليزية</p>
+</header>
+
+<h2>1. البنية الطبقية للبلوكشين (Layered Architecture)</h2>
+<p>يتكون نظام <span class="en">Blockchain</span> من خمس طبقات مترابطة، وكل طبقة تعتمد على الطبقة التي تحتها:</p>
+<ol>
+<li><b>Cryptographic Foundation:</b> الأساس التشفيري، ويشمل <span class="en">Hash Functions</span> مثل SHA-256 وKeccak، والتوقيعات الرقمية <span class="en">Digital Signatures</span>، و<span class="en">Merkle Proofs</span>.</li>
+<li><b>Network Layer (P2P):</b> طبقة الاتصال بين العقد، وتشمل اكتشاف العقد ونشر المعاملات والكتل وبروتوكول <span class="en">Gossip</span>.</li>
+<li><b>Data Layer:</b> تنظيم البيانات مثل <span class="en">Blocks, Transactions, Merkle Trees, State, UTXO, Receipts</span>.</li>
+<li><b>Consensus Layer:</b> آليات الاتفاق على الكتلة التالية مثل <span class="en">PoW, PoS, BFT</span>، وإنتاج الكتل وتحقيق <span class="en">Finality</span>.</li>
+<li><b>Application Layer:</b> التطبيقات التي يتعامل معها المستخدم مثل <span class="en">Wallets, DApps, Smart Contracts, APIs</span>.</li>
+</ol>
+<div class="note"><b>للحفظ:</b> <span class="en">Cryptography → Network → Data → Consensus → Application</span>.</div>
+
+<h2>2. بنية الكتلة (Block Structure)</h2>
+<p>تتكون كل كتلة من جزأين رئيسيين:</p>
+<ul>
+<li><b>Header:</b> يحتوي على <span class="en">Previous Block Hash, Merkle Root, Timestamp, Difficulty</span>، و<span class="en">Nonce</span> في PoW أو توقيع المدقق في PoS.</li>
+<li><b>Body:</b> يحتوي على قائمة المعاملات المرتبة <span class="en">Transactions</span>.</li>
+</ul>
+<p>يُحسب <span class="en">Block Hash</span> من الـ <span class="en">Header</span>. أما <span class="en">Merkle Root</span> فهو ملخص تشفيري لجميع معاملات الكتلة. لذلك، تغيير أي معاملة يغيّر Merkle Root، وبالتالي يتغير Hash الخاص بالكتلة.</p>
+<h3>نوعا Nonce</h3>
+<table><tr><th>Mining Nonce</th><th>Transaction Nonce</th></tr>
+<tr><td>يُستخدم في التعدين ضمن <span class="en">PoW</span> للبحث عن Hash يحقق شرط الصعوبة.</td><td>عداد خاص بحساب المستخدم في الأنظمة القائمة على الحسابات، ويمنع إعادة استخدام المعاملة.</td></tr>
+</table>
+<p>في <span class="en">Proof of Work</span> يبحث المعدّن عن قيمة تحقق:</p>
+<div class="note" dir="ltr" style="text-align:center"><b>Hash(Block Header) &lt; Target</b></div>
+<p>كلما كان <span class="en">Target</span> أصغر، أصبح العثور على Hash مقبول أصعب.</p>
+
+<h2>3. المعاملات (Transactions)</h2>
+<p><span class="en">Transaction</span> هي تعليمة موقعة تشفيرياً لتغيير حالة البلوكشين. وتتضمن عادةً:</p>
+<ul><li><span class="en">Sender</span> و<span class="en">Recipient</span>.</li><li><span class="en">Amount</span> أو التعليمة المطلوب تنفيذها.</li><li><span class="en">Transaction Fee</span>.</li><li><span class="en">Nonce</span>.</li><li><span class="en">Digital Signature</span> التي تثبت موافقة المرسل.</li></ul>
+<h3>مراحل انتقال المعاملة (Transaction Lifecycle)</h3>
+<ol><li><b>Create:</b> إنشاء المعاملة وتوقيعها باستخدام Private Key.</li><li><b>Broadcast:</b> نشرها عبر شبكة P2P.</li><li><b>Mempool:</b> انتظار المعاملة الصحيحة غير المؤكدة.</li><li><b>Block Assembly:</b> اختيار المعاملات وتجميعها في Block.</li><li><b>Consensus:</b> التحقق من الكتلة والاتفاق عليها.</li><li><b>Confirmed:</b> تأكيد المعاملة وتحديث الحالة.</li></ol>
+<div class="note"><b>Transaction Nonce:</b> عداد لكل حساب يمنع <span class="en">Replay Attacks</span>. بعد قبول معاملة ذات Nonce معيّن، لا يمكن إعادة قبول المعاملة القديمة بنفس الرقم.</div>
+
+<h2>4. حالة البلوكشين (Blockchain State)</h2>
+<p><b>World State</b> هي الصورة الكاملة لأرصدة الحسابات وبيانات العقود الذكية عند ارتفاع معين للكتلة <span class="en">Block Height</span>. ويمكن تمثيل بيانات الحساب بالشكل:</p>
+<div class="note" dir="ltr" style="text-align:center"><b>Address → {balance, nonce, code, storage}</b></div>
+<p>كل معاملة صحيحة تنقل الحالة القديمة إلى حالة جديدة:</p>
+<div class="note" dir="ltr" style="text-align:center"><b>S<sub>new</sub> = T(S<sub>old</sub>)</b></div>
+<h3>Merkle Patricia Trie (MPT)</h3>
+<ul><li><b>Leaves:</b> تحتوي بيانات الحسابات.</li><li><b>Internal Nodes:</b> تحتوي Hashes للعقد الأبناء.</li><li><b>State Root:</b> جذر الشجرة، ويُخزن في Block Header.</li></ul>
+<p>أي تغيير في Balance أو Nonce أو Contract Storage يغيّر الورقة والمسار من خلالها حتى State Root، مما يجعل التغيير قابلاً للاكتشاف. ويمكن للعميل الخفيف <span class="en">Light Client</span> التحقق من حالة حساب باستخدام بيانات الحساب وHashes الأشقاء دون تحميل الحالة كاملة.</p>
+
+<h2>5. العقد والشبكة (Nodes and P2P Network)</h2>
+<p><b>Node</b> هي جهاز أو برنامج يشارك في شبكة البلوكشين. وفي شبكة <span class="en">Peer-to-Peer (P2P)</span> تتواصل العقد مباشرة مع أقرانها دون خادم مركزي.</p>
+<p><b>Gossip Protocol:</b> تنشر كل عقدة المعلومات الجديدة، مثل المعاملات والكتل، إلى أقرانها، ثم يعيد هؤلاء نشرها إلى أقرانهم، فتنتشر المعلومات عبر الشبكة.</p>
+<h3>Oracle Problem</h3>
+<p>البلوكشين لا تستطيع الوصول مباشرة إلى بيانات العالم الخارجي <span class="en">Off-chain</span> مثل الطقس وأسعار الأسهم وقراءات حساسات IoT. يقوم <b>Oracle</b> بجلب هذه البيانات ونشرها على السلسلة كمعاملة لتستخدمها العقود الذكية.</p>
+<p>مثال: <span class="en">Chainlink</span> يستخدم عدة مشغّلين ومصادر بيانات، ثم يمكن تجميع النتائج باستخدام <span class="en">Median</span>.</p>
+<div class="note"><b>Garbage In, Garbage Out:</b> إذا كانت البيانات التي يقدمها Oracle خاطئة، فقد ينتج العقد الذكي نتيجة خاطئة رغم أن الكود نُفذ كما هو مكتوب.</div>
+
+<h2>6. الحسابات والعقود الذكية (EOA, Contract Account and EVM)</h2>
+<table><tr><th>EOA (Externally Owned Account)</th><th>Contract Account</th></tr>
+<tr><td>يتحكم فيه المستخدم بواسطة Private Key.</td><td>يتحكم فيه الكود المنشور على البلوكشين.</td></tr>
+<tr><td>يستطيع بدء المعاملات بتوقيعها.</td><td>لا يملك Private Key ولا يبدأ Transaction مستقلة بنفسه.</td></tr>
+<tr><td>له Balance وNonce.</td><td>له Balance وNonce وBytecode وPersistent Storage.</td></tr>
+</table>
+<p>يُشغّل <span class="en">Contract Account</span> عندما تصله معاملة من EOA أو استدعاء من عقد آخر. بعد تشغيله ينفذ تعليماته تلقائياً.</p>
+<p><b>EVM (Ethereum Virtual Machine):</b> محرك تنفيذ Bytecode للعقود الذكية. تعيد كل Ethereum Full Node تنفيذ معاملات الكتل للتحقق من انتقالات الحالة.</p>
+<p><b>Deterministic Execution:</b> نفس المدخلات ونفس الحالة الابتدائية يجب أن تعطي النتيجة نفسها لدى جميع العقد.</p>
+<p>وفق المحاضرة، تُمنع عمليات قد تؤدي إلى نتائج مختلفة بين العقد، مثل <span class="en">External API Calls, True Randomness, Wall-clock Time, Floating-point Arithmetic</span>. وتصل البيانات الخارجية عبر Oracles.</p>
+
+<h2>7. ذاكرة انتظار المعاملات (Mempool)</h2>
+<p><b>Mempool</b> هي مساحة مؤقتة محلية في كل Node للمعاملات الصحيحة غير المؤكدة <span class="en">Valid but Unconfirmed Transactions</span>.</p>
+<ul><li>لكل Node ذاكرة Mempool مستقلة، وقد تختلف محتوياتها.</li><li>يختار Miner المعاملات عادةً مع إعطاء أولوية أعلى لأكبر <span class="en">Fee per Unit of Computation</span>.</li><li>يمكن أن توجد معاملتان بنفس Nonce في Mempool، لكن لا يمكن إدراجهما معاً في السلسلة.</li></ul>
+<p>إذا أُدرجت إحداهما أولاً، يصبح Nonce مستهلكاً وتصبح الأخرى غير صالحة. ويمكن إرسال <b>Replacement Transaction</b> بنفس Nonce ورسوم أعلى لاستبدال معاملة عالقة.</p>
+<ul><li><b>RBF (Replace-By-Fee):</b> استبدال معاملة Bitcoin برسوم أعلى.</li><li><b>CPFP (Child Pays for Parent):</b> إنشاء معاملة تابعة برسوم أعلى لتحفيز إدراج المعاملة الأصلية معها.</li></ul>
+<div class="note">لإلغاء معاملة Ethereum عالقة، من الطرق الشائعة إرسال معاملة بديلة إلى عنوان المستخدم نفسه، بقيمة صفر، وبنفس Nonce ورسوم أعلى. إذا أُدرجت البديلة أولاً، تُستهلك قيمة Nonce وتصبح المعاملة الأصلية غير صالحة.</div>
+
+<h2>8. التفرعات (Forks)</h2>
+<table><tr><th>Hard Fork</th><th>Soft Fork</th></tr>
+<tr><td><b>Backward-Incompatible:</b> تغيير غير متوافق مع القواعد القديمة؛ العقد القديمة ترفض الكتل الجديدة، وقد تنقسم السلسلة.</td><td><b>Backward-Compatible:</b> تغيير متوافق؛ الكتل الجديدة تكون مقبولة وفق القواعد القديمة والجديدة، والعقد القديمة تستمر لكنها لا تطبق كل القيود الجديدة.</td></tr>
+</table>
+<p>مثال على <span class="en">Hard Fork</span>: انقسام Bitcoin وBitcoin Cash سنة 2017.</p>
+<div class="note"><b>للحفظ:</b> Hard Fork = غير متوافق. Soft Fork = متوافق.</div>
+
+<h2>9. الحوافز والغاز (Incentive Layer and Gas)</h2>
+<h3>Block Reward and Transaction Fees</h3>
+<ul><li><b>Block Reward:</b> عملات جديدة تُمنح لمن ينتج الكتلة.</li><li><b>Transaction Fees:</b> رسوم يدفعها المستخدمون مقابل معاملاتهم.</li></ul>
+<p><b>Bitcoin Halving:</b> تنخفض مكافأة الكتلة إلى النصف كل 210,000 Block. تذكر المحاضرة أنها قد تصل إلى الصفر تقريباً سنة 2140، وعندها تصبح رسوم المعاملات الحافز الوحيد للتعدين.</p>
+<h3>Ethereum EIP-1559</h3>
+<ul><li><b>Base Fee:</b> يحددها البروتوكول وتُحرق <span class="en">Burned</span>.</li><li><b>Priority Fee (Tip):</b> إكرامية اختيارية تذهب إلى منتج الكتلة.</li></ul>
+<h3>Gas</h3>
+<p><b>Gas</b> وحدة قياس العمل الحسابي داخل EVM. لكل عملية حسابية تكلفة Gas.</p>
+<ul><li><b>Gas Used:</b> كمية Gas المستهلكة فعلياً.</li><li><b>Gas Limit:</b> الحد الأقصى المسموح باستهلاكه.</li><li><b>Gas Price:</b> السعر لكل وحدة Gas.</li></ul>
+<div class="note" dir="ltr" style="text-align:center"><b>Transaction Fee = Gas Used × Gas Price</b></div>
+<p>أمثلة المحاضرة: تحويل ETH بسيط نحو 21,000 Gas؛ تحويل ERC-20 نحو 50,000–65,000 Gas؛ وتفاعل DeFi معقد نحو 120,000–250,000 Gas.</p>
+<p>إذا نفد Gas أثناء التنفيذ، تفشل المعاملة وتُلغى تغييرات الحالة <span class="en">State Changes Revert</span>، لكن تُدفع رسوم Gas المستهلكة لأن العقد نفذت عملاً حسابياً. فرض الرسوم يمنع استغلال الشبكة بهجمات <span class="en">DoS</span>.</p>
+
+<h2>10. سجلات المعاملات وBloom Filter</h2>
+<p><b>Transaction Receipt</b> يسجل نتيجة تنفيذ المعاملة ويحتوي على:</p>
+<ul><li><b>Gas Used</b>.</li><li><b>Status:</b> نجاح أو فشل.</li><li><b>Logs:</b> الأحداث التي أصدرتها العقود الذكية.</li></ul>
+<p><b>Receipt Trie</b> تنظم جميع Receipts، ويُحفظ Receipt Root في Block Header.</p>
+<p><b>Bloom Filter</b> بنية بيانات احتمالية تساعد التطبيقات على معرفة ما إذا كانت الكتلة قد تحتوي على Event مطلوب، قبل تنزيل كل Receipts.</p>
+<table><tr><th>نتيجة Bloom Filter</th><th>المعنى</th></tr>
+<tr><td><span class="en">Definitely Not</span></td><td>الحدث غير موجود بالتأكيد؛ يمكن تجاهل الكتلة.</td></tr>
+<tr><td><span class="en">Might Contain</span></td><td>قد يكون الحدث موجوداً أو لا؛ يجب تنزيل Receipts والتحقق.</td></tr>
+</table>
+<ul><li><b>No False Negatives:</b> لا يعطي نتيجة سلبية خاطئة.</li><li><b>Possible False Positives:</b> قد يعطي نتيجة إيجابية خاطئة.</li></ul>
+
+<h2>11. Uncle Blocks and Chain Reorganizations</h2>
+<h3>Uncle Block (Ommer)</h3>
+<p>عندما ينتج معدّنان كتلتين صحيحتين في وقت متقارب، قد تختار الشبكة إحداهما لتكون ضمن <span class="en">Canonical Chain</span>. الكتلة الصحيحة الأخرى التي لم تصبح جزءاً من السلسلة الرئيسية تسمى <span class="en">Uncle Block</span> أو <span class="en">Ommer</span> في Ethereum PoW. سبب ذلك تأخر انتشار المعلومات <span class="en">Network Latency</span>، وليس الغش.</p>
+<h3>Chain Reorganization (Reorg)</h3>
+<p>هو انتقال العقدة من فرع سلسلة إلى فرع آخر أطول. المعاملات التي كانت مؤكدة في الفرع المستبعد تصبح غير مؤكدة <span class="en">Unconfirmed</span> وتعود إلى Mempool، وقد تُدرج في السلسلة الجديدة أو لا.</p>
+<p>لهذا تنتظر المنصات عدة <span class="en">Confirmations</span>. تذكر المحاضرة ستة تأكيدات في Bitcoin مثالاً على ذلك.</p>
+
+<h2>أهم الفروقات السريعة للامتحان</h2>
+<table><tr><th>المقارنة</th><th>الفرق</th></tr>
+<tr><td>Mining Nonce / Transaction Nonce</td><td>Nonce التعدين / عداد معاملة الحساب.</td></tr>
+<tr><td>Header / Body</td><td>بيانات تعريف الكتلة / قائمة المعاملات.</td></tr>
+<tr><td>World State / State Root</td><td>الحالة الكاملة / الجذر الذي يلخصها تشفيرياً.</td></tr>
+<tr><td>EOA / Contract Account</td><td>يبدأ المعاملة / ينفذ عند استدعائه.</td></tr>
+<tr><td>Hard Fork / Soft Fork</td><td>غير متوافق / متوافق.</td></tr>
+<tr><td>Block Reward / Transaction Fees</td><td>عملات جديدة / رسوم المستخدمين.</td></tr>
+<tr><td>Gas Limit / Gas Used</td><td>الحد الأقصى / الاستهلاك الفعلي.</td></tr>
+<tr><td>Receipt / Receipt Trie</td><td>سجل نتيجة معاملة / شجرة تنظيم السجلات.</td></tr>
+<tr><td>Uncle Block / Reorg</td><td>كتلة صحيحة خارج السلسلة الرئيسية / الانتقال إلى فرع أطول.</td></tr>
+</table>
+<div class="good"><b>طريقة المراجعة المقترحة:</b> اقرأ هذا الملخص لفهم العلاقات بين المفاهيم، ثم استخدم ورقة «التذكير السريع» ذات الصفحات الخمس لاسترجاع النقاط الأساسية قبل الامتحان.</div>
+<footer>تم إعداد هذا الملخص اعتماداً على محاضرة Session 5 – Blockchain Structure I، مع الحفاظ على المصطلحات التقنية الإنجليزية.</footer>
+</main>
+</body>
+</html>
