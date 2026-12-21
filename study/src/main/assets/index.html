@@ -51,7 +51,7 @@ main{padding:14px}
 const S=[
  {id:"s5",n:"5",t:"هيكل البلوكشين 1",en:"Blockchain Structure I",
   topics:"الطبقات، بنية الكتلة، المعاملات، الحالة، العقد والشبكة، الحسابات، المعاملات المعلقة، التفرعات، الغاز",
-  d:"s/s5_detail.html",r:"s/s5_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع"},
+  d:"s/s5_detail.html",r:"s/s5_remind.html",dl:"الملخص التفصيلي",v:"مع 11 فيديو شرح",rl:"التذكير السريع"},
  {id:"s6",n:"6",t:"هيكل البلوكشين 2",en:"Blockchain Structure II",
   topics:"التحقق من المعاملة والكتلة، أنواع الشبكات، قابلية التوسع، حلول الطبقة 1 و 2، الأداء، هجوم 51%",
   d:"s/s6_detail.html",r:"s/s6_remind.html",dl:"الملخص التفصيلي",rl:"الملخص المختصر"},
@@ -60,7 +60,13 @@ const S=[
   d:"s/s7_detail.html",r:"s/s7_remind.html",dl:"الملخص التفصيلي",v:"مع 10 فيديوهات شرح",rl:"التذكير السريع"},
  {id:"s89",n:"8-9",t:"التطبيقات والأمان والخصوصية",en:"dApps, Security & Privacy",
   topics:"التطبيقات اللامركزية، التمويل اللامركزي، صانع السوق الآلي، الثغرات الأمنية، الخصوصية",
-  d:"s/s89_detail.html",r:"s/s89_remind.html",dl:"الملخص التفصيلي",v:"مع 14 فيديو شرح",rl:"التذكير السريع"}
+  d:"s/s89_detail.html",r:"s/s89_remind.html",dl:"الملخص التفصيلي",v:"مع 14 فيديو شرح",rl:"التذكير السريع"},
+ {id:"s1011",n:"10-11",t:"التشغيل البيني والحوسبة متعددة الأطراف",en:"Interoperability & Secure MPC",
+  topics:"لماذا لا تتواصل السلاسل، الجسور، المبادلة الذرية، المعضلة الثلاثية، MPC، مشاركة الأسرار، الدارات المشفرة، توقيعات العتبة",
+  d:"s/s1011_detail.html",dl:"الملخص التفصيلي",v:"مع 12 فيديو شرح"},
+ {id:"s12",n:"12",t:"الحوسبة متعددة الأطراف 2",en:"MPC II: IBE, ABE & Tools",
+  topics:"التشفير بالهوية IBE، التشفير بالصفات ABE، تشفير البث، IBE بالعتبة، بروتوكولات وأدوات MPC، المزاد المختوم",
+  d:"s/s12_detail.html",dl:"الملخص التفصيلي",v:"مع 11 فيديو شرح"}
 ];
 function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -73,7 +79,7 @@ function render(){
     c.innerHTML=`<div class="top"><div class="num">${s.n}</div><div><h2>الحصة ${s.n}: ${s.t}</h2><span class="en">${s.en.replace("&","&amp;")}</span></div></div>
     <div class="topics">${s.topics}</div>
     <div class="row"><a class="btn d" href="${s.d}" data-l="${s.id}|d">${s.dl}<small>${s.v?"▶ "+s.v:"للفهم أول مرة"}</small></a>
-    <a class="btn r" href="${s.r}" data-l="${s.id}|r">${s.rl}<small>للمراجعة السريعة</small></a></div>
+    ${s.r?`<a class="btn r" href="${s.r}" data-l="${s.id}|r">${s.rl}<small>للمراجعة السريعة</small></a>`:""}</div>
     <label class="chk"><input type="checkbox" ${done[s.id]?"checked":""} data-id="${s.id}"> أنهيت مراجعة هذه الحصة</label>`;
     list.appendChild(c);
   });

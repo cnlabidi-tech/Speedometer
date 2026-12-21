@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 12 | MPC II</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 12</h1><p>MPC II: IBE, ABE, Broadcast Encryption, Protocols &amp; Tools — Blockchain &amp; Secure Multi-Party Computation</p><span class="tag">Master 2 · Computer Science · الحصة الأخيرة · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">الحصة 10–11 قدّمت تعريف MPC ونماذج الأمان واللبنات الأساسية. هذه الحصة الأخيرة فيها 3 مجموعات:</p>
+<div class="grid">
+<div class="mini"><b>A · التشفير الموجّه بالهوية</b><br>1. IBE · 2. ABE · 3. Broadcast Encryption · 4. Threshold IBE · 5. المقارنة</div>
+<div class="mini"><b>B · بروتوكولات وأدوات MPC</b><br>6. Yao · GMW · BGW · VIFF · SPDZ · 7. SCALE-MAMBA · MP-SPDZ · FRESCO · ABY</div>
+<div class="mini"><b>C · تطبيقات في البلوكشين</b><br>8. المزاد المختوم · مزاد الشمندر الدنماركي · اختيار الأداة · الذكاء الاصطناعي اللامركزي</div>
+</div></section>
+
+<h2 style="text-align:center;color:#243d83;margin-top:28px">A — التشفير الموجّه بالهوية</h2>
+
+<section class="card"><h2>1. التشفير المبني على الهوية — Identity-Based Encryption (IBE)</h2>
+<p class="lead">في البنية التحتية للمفاتيح العامة <b>(PKI)</b>: قبل أن يشفّر بوب لأليس، يجب أن يحصل على <b>شهادتها</b>، ويتحقق من سلسلة الشهادات حتى جذر موثوق، ثم يستعمل المفتاح العام الذي بداخلها. <b>IBE يلغي هذه البنية: أي نص يمكن أن يكون مفتاحاً عاماً.</b></p>
+<svg viewBox="0 0 660 330" role="img" aria-label="مقارنة PKI و IBE">
+<g font-size="14" text-anchor="middle">
+<rect x="6" y="6" width="314" height="316" rx="14" fill="#f7f7f7" stroke="#9aa3b5"/><text x="163" y="32" fill="#334155" font-weight="bold" font-size="16">PKI (traditional)</text>
+<rect x="40" y="50" width="246" height="40" rx="9" fill="#fff" stroke="#9aa3b5"/><text x="163" y="75" fill="#334155">1. get Alice's certificate</text>
+<rect x="40" y="110" width="246" height="40" rx="9" fill="#fff" stroke="#9aa3b5"/><text x="163" y="135" fill="#334155">2. verify chain up to root</text>
+<rect x="40" y="170" width="246" height="40" rx="9" fill="#fff" stroke="#9aa3b5"/><text x="163" y="195" fill="#334155">3. extract public key</text>
+<rect x="40" y="230" width="246" height="40" rx="9" fill="#fff" stroke="#9aa3b5"/><text x="163" y="255" fill="#334155">4. encrypt</text>
+<text x="163" y="300" fill="#a93434" font-size="12.5">certificate management is complex</text>
+<rect x="340" y="6" width="314" height="316" rx="14" fill="#edf2ff" stroke="#3157c8"/><text x="497" y="32" fill="#243d83" font-weight="bold" font-size="16">IBE</text>
+<rect x="360" y="50" width="274" height="56" rx="10" fill="#243d83"/><text x="497" y="74" fill="#fff" font-weight="bold">PKG</text><text x="497" y="94" fill="#dbe4ff" font-size="12">holds msk · publishes mpk</text>
+<rect x="360" y="140" width="274" height="56" rx="10" fill="#fff" stroke="#3157c8"/><text x="497" y="164" fill="#243d83" font-weight="bold">Bob encrypts with</text><text x="497" y="184" fill="#243d83" font-size="12.5">mpk + "alice@univ.edu"</text>
+<rect x="360" y="230" width="274" height="56" rx="10" fill="#effaf4" stroke="#21845b"/><text x="497" y="254" fill="#176746" font-weight="bold">Alice decrypts with d_id</text><text x="497" y="274" fill="#176746" font-size="12">d_id = Extract(msk, id) from PKG</text>
+<text x="497" y="310" fill="#176746" font-size="12.5">no certificate needed</text>
+</g>
+<g stroke="#9aa3b5" stroke-width="1.6"><line x1="163" y1="92" x2="163" y2="106" marker-end="url(#mb)"/><line x1="163" y1="152" x2="163" y2="166" marker-end="url(#mb)"/><line x1="163" y1="212" x2="163" y2="226" marker-end="url(#mb)"/></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="497" y1="108" x2="497" y2="136" marker-end="url(#mb)"/><line x1="497" y1="198" x2="497" y2="226" marker-end="url(#mb)"/></g>
+</svg>
+<ul>
+<li><b>PKG (مولّد المفاتيح الخاصة):</b> جهة موثوقة تملك المفتاح السري الرئيسي <span class="en">msk</span>، وتنشر المفتاح العام الرئيسي <span class="en">mpk</span>.</li>
+<li>أي أحد يشفّر لأي هوية (مثل <span class="en">alice@univ.edu</span>) باستعمال <span class="en">mpk</span> والهوية فقط.</li>
+<li>الـ PKG يشتق مفتاح أليس الخاص <span class="en">d<sub>id</sub> = Extract(msk, id)</span> ويرسله لها بشكل آمن.</li>
+<li><b>الأمان (IND-ID-CPA):</b> لا يستطيع أي خصم التمييز بين تشفيري رسالتين لهوية لا يملك مفتاحها.</li>
+</ul>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">ما هو IBE؟ البريد الإلكتروني كمفتاح عام</span></div><video controls preload="metadata" playsinline src="videos12/part1.mp4"></video></div>
+<h3>مثال: Boneh-Franklin (2001) بالاقترانات الثنائية الخطية</h3>
+<p>يستعمل اقتراناً <span class="en">e : G<sub>1</sub> × G<sub>1</sub> → G<sub>2</sub></span> على منحنى بيضوي. السر الرئيسي <span class="en">s</span>، والمفتاح العام الرئيسي <span class="en">P<sub>pub</sub> = s · P</span>.</p>
+<table><tr><th>الخطوة</th><th>المعادلة</th></tr>
+<tr><td>هوية ← نقطة</td><td><span class="en">Q<sub>id</sub> = H<sub>1</sub>(id)</span></td></tr>
+<tr><td>التشفير (r عشوائي)</td><td><span class="en">C = (r · P, M ⊕ H<sub>2</sub>(e(Q<sub>id</sub>, P<sub>pub</sub>)<sup>r</sup>))</span></td></tr>
+<tr><td>مفتاح المستخدم</td><td><span class="en">d<sub>id</sub> = s · Q<sub>id</sub></span></td></tr>
+<tr><td>فك التشفير C = (U, V)</td><td><span class="en">M = V ⊕ H<sub>2</sub>(e(d<sub>id</sub>, U))</span></td></tr>
+<tr><td>لماذا يعمل؟</td><td><span class="en">e(s·Q<sub>id</sub>, r·P) = e(Q<sub>id</sub>, P)<sup>sr</sup> = e(Q<sub>id</sub>, P<sub>pub</sub>)<sup>r</sup></span></td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">Boneh-Franklin والاقتران الثنائي الخطي</span></div><video controls preload="metadata" playsinline src="videos12/part2.mp4"></video></div>
+<div class="warn"><b>مشكلة الضمان المفتاحي (Key escrow):</b> الـ PKG يحسب مفتاح كل مستخدم من السر الرئيسي، فيستطيع فك <b>أي</b> نص مشفّر في النظام، حتى القديمة. لو اختُرق أو كان خبيثاً، أو أجبرته حكومة، يقرأ كل شيء بصمت. أما في PKI فجهة الشهادات توقّع الشهادات فقط ولا تملك المفاتيح الخاصة أبداً.<br><b>الحلول:</b> <b>Threshold IBE</b> (السر الرئيسي مقسّم على عدة PKG، القسم 4) و<b>Hierarchical IBE</b> (السلطة موزّعة على تسلسل هرمي).</div>
+<div class="good"><b>استعمال ذكي: التشفير المؤجّل زمنياً (Timed-release).</b> نستعمل تاريخاً مستقبلياً كهوية، مثل <span class="en">"2027-12-31"</span>. المرسل يشفّر اليوم، ولا أحد يستطيع فك التشفير حتى يُصدر الـ PKG مفتاح ذلك التاريخ في يومه، فالمفتاح قبلها <b>غير موجود أصلاً</b>. استعمالات: معاملات بلوكشين مقفلة زمنياً، معلومات تُكشف في تاريخ معيّن، التسجيل المسبق للأبحاث.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">الضمان المفتاحي والتشفير المؤجّل زمنياً</span></div><video controls preload="metadata" playsinline src="videos12/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. التشفير المبني على الصفات — Attribute-Based Encryption (ABE)</h2>
+<p class="lead">IBE يستعمل نص الهوية كمفتاح. ABE يعمّم هذا إلى <b>سياسات على صفات</b>.</p>
+<h3>CP-ABE: السياسة في النص المشفّر — Ciphertext-Policy ABE</h3>
+<p>النص يُشفّر تحت <b>سياسة</b> (صيغة منطقية على صفات)، ومفتاح كل مستخدم مربوط <b>بمجموعة صفات</b>. يفك التشفير <b>إذا وفقط إذا</b> حققت صفاته السياسة.</p>
+<svg viewBox="0 0 660 270" role="img" aria-label="مثال CP-ABE في المستشفى">
+<g font-size="14" text-anchor="middle">
+<rect x="150" y="6" width="360" height="40" rx="10" fill="#243d83"/><text x="330" y="31" fill="#fff" font-weight="bold">MRI scan encrypted under policy</text>
+<rect x="250" y="62" width="160" height="40" rx="20" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="330" y="87" fill="#a85e17" font-weight="bold">AND</text>
+<rect x="110" y="122" width="160" height="40" rx="20" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="190" y="147" fill="#a85e17" font-weight="bold">OR</text>
+<rect x="400" y="122" width="200" height="40" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="500" y="147" fill="#243d83">Authorized-Staff</text>
+<rect x="20" y="180" width="140" height="36" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="90" y="203" fill="#243d83">Radiologist</text>
+<rect x="190" y="180" width="140" height="36" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="260" y="203" fill="#243d83">Oncologist</text>
+<rect x="360" y="180" width="140" height="80" rx="10" fill="#effaf4" stroke="#21845b"/><text x="430" y="202" fill="#176746" font-weight="bold">Dr. Martin ✔</text><text x="430" y="222" fill="#176746" font-size="11.5">Oncologist</text><text x="430" y="240" fill="#176746" font-size="11.5">Authorized-Staff</text>
+<rect x="514" y="180" width="140" height="80" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="584" y="202" fill="#a93434" font-weight="bold">Receptionist ✘</text><text x="584" y="222" fill="#a93434" font-size="11.5">Receptionist</text><text x="584" y="240" fill="#a93434" font-size="11.5">Authorized-Staff</text>
+</g>
+<g stroke="#c87521" stroke-width="1.8" fill="none"><line x1="330" y1="48" x2="330" y2="60"/><line x1="290" y1="104" x2="210" y2="120"/><line x1="370" y1="104" x2="480" y2="120"/><line x1="160" y1="164" x2="100" y2="178"/><line x1="220" y1="164" x2="250" y2="178"/></g>
+</svg>
+<p class="caption">السياسة: (أخصائي أشعة أو أخصائي أورام) و موظف مأذون. الطبيب يفتح، وموظف الاستقبال لا يفتح رغم أنه "موظف مأذون".</p>
+<p><b>الفائدة:</b> لا حاجة لتوزيع مفاتيح لكل وثيقة: الموظف الجديد يأخذ مفاتيح تطابق صفاته، فيحصل تلقائياً على كل الوثائق التي تحققها صفاته.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">ABE و CP-ABE: مثال صور الأشعة</span></div><video controls preload="metadata" playsinline src="videos12/part4.mp4"></video></div>
+<h3>KP-ABE: السياسة في المفتاح — Key-Policy ABE</h3>
+<p>الأدوار معكوسة: النص المشفّر يحمل <b>مجموعة صفات</b> تصف البيانات (مثل <span class="en">{research, cardiology, 2024}</span>)، ومفتاح المستخدم يحمل <b>السياسة</b>. يناسب <b>أسواق البيانات</b>: مفتاح المشتري يحدد أنواع البيانات التي اشتراها.</p>
+<table><tr><th></th><th>CP-ABE</th><th>KP-ABE</th></tr>
+<tr><td>النص المشفّر يحمل</td><td>سياسة</td><td>مجموعة صفات</td></tr>
+<tr><td>المفتاح يحمل</td><td>مجموعة صفات</td><td>سياسة</td></tr>
+<tr><td>مثال</td><td>صور الأشعة في المستشفى</td><td>سوق البيانات</td></tr></table>
+<div class="warn"><b>تحدي الإلغاء (Revocation):</b> إلغاء صلاحية مستخدم يعني عادة إعادة إصدار المفاتيح لكل الباقين وإعادة تشفير الوثائق، أي عملية بحجم <span class="en">O(n)</span> أو <span class="en">O(d)</span>.<br><b>حلول جزئية:</b> (1) <b>انتهاء صلاحية الصفات</b>: المفتاح يحمل تاريخاً مثل <span class="en">"Doctor.2027.Q1"</span> ويُجدَّد دورياً. (2) <b>إعادة التشفير بالوكيل (Proxy re-encryption)</b>: وكيل شبه موثوق يعيد التشفير للباقين دون رؤية النص. كلاهما يضيف تعقيداً، والإلغاء الفعّال ما زال <b>مسألة مفتوحة</b>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">KP-ABE وتحدي الإلغاء</span></div><video controls preload="metadata" playsinline src="videos12/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. تشفير البث — Broadcast Encryption</h2>
+<p class="lead">المرسل يشفّر رسالة لمجموعة <b>S</b> من المستقبلين المأذونين بين <b>N</b> مستخدم، بحيث: (1) أي عضو في S يفك التشفير، و(2) لا يستطيع أي تحالف من خارج S فك التشفير، حتى لو جمعوا مفاتيحهم. <b>التحدي هو الكفاءة:</b> حجم الرأس والمفاتيح والحساب يجب أن يكون أصغر من النمو الخطي في N.</p>
+<svg viewBox="0 0 660 200" role="img" aria-label="تشفير البث لمجموعة مع استبعاد الملغين">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="70" width="150" height="60" rx="10" fill="#243d83"/><text x="85" y="96" fill="#fff" font-weight="bold">Sender</text><text x="85" y="116" fill="#dbe4ff" font-size="12">one header for S</text>
+<rect x="250" y="10" width="400" height="180" rx="14" fill="#f7f9fd" stroke="#9aa3b5"/><text x="450" y="32" fill="#334155" font-weight="bold">N users</text>
+<rect x="270" y="46" width="250" height="130" rx="12" fill="#effaf4" stroke="#21845b" stroke-width="2"/><text x="395" y="68" fill="#176746" font-weight="bold">set S (authorized)</text>
+</g>
+<g fill="#21845b"><circle cx="310" cy="105" r="14"/><circle cx="360" cy="105" r="14"/><circle cx="410" cy="105" r="14"/><circle cx="460" cy="105" r="14"/><circle cx="335" cy="148" r="14"/><circle cx="385" cy="148" r="14"/><circle cx="435" cy="148" r="14"/></g>
+<g fill="#c44747"><circle cx="565" cy="80" r="14"/><circle cx="600" cy="130" r="14"/></g>
+<g font-size="12.5" text-anchor="middle"><text x="585" y="168" fill="#a93434" font-weight="bold">revoked: can't</text><text x="585" y="184" fill="#a93434" font-size="11.5">even if they collude</text></g>
+<line x1="162" y1="100" x2="266" y2="110" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+<div class="note"><b>مثال: Naor-Pinkas في التلفزيون المدفوع.</b> مذيع له <b>10 ملايين</b> مشترك، وكل شهر يفقد بعضهم الوصول (لم يدفعوا). يجب تشفير الإشارة لكل غير الملغين دون إعادة توزيع المفاتيح. في Naor-Pinkas حجم الرأس يتناسب مع عدد <b>الملغين r</b>، لا مع <span class="en">N − r</span>، فهو فعّال عندما يكون الإلغاء نادراً. ونفس الفكرة لحماية تراخيص البرامج (DRM).</div>
+<div class="good"><b>مثال في البلوكشين: محتوى مقفل بالرموز (Token-gated).</b> منصة تعطي كل مشترك رمزاً، ولكل حامل رمز جزء مفتاح فريد. لإيصال المحتوى المميز لكل المشتركين الحاليين واستبعاد من باع رمزه، تحسب المنصة رأس تشفير بث يغطي كل الرموز الحالية، وترفقه بالمحتوى المشفّر المخزّن على IPFS. محفظة أي مشترك حالي تجمع جزء مفتاحها مع الرأس فتفك التشفير، والملغى لا يستطيع ولو تحالف مع ملغين آخرين. <b>البلوكشين</b> هو السجل الرسمي لمن يملك الرمز، و<b>تشفير البث</b> يفرض هذا السجل تشفيرياً على المحتوى.</div>
+<div class="note"><b>فكّر:</b> ما الفرق بين تشفير البث و ABE في تحديد من يصل؟<br><b>الجواب:</b> في تشفير البث الوصول <b>عضوية صريحة</b>: المرسل يسمّي من في S (أو من أُلغي). في ABE الوصول <b>تحقيق سياسة</b>: المرسل يضع شرطاً على الصفات، وأي أحد يحققه يفتح دون أن يعرفه المرسل. ABE أنسب للمجموعات الكبيرة المتغيرة، وتشفير البث أنسب عندما يريد المرسل تحكماً صريحاً في الأسماء.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">تشفير البث و Token-gated</span></div><video controls preload="metadata" playsinline src="videos12/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. IBE بالعتبة: توزيع الـ PKG — Threshold IBE</h2>
+<p class="lead">في IBE بعتبة <span class="en">(t, n)</span>: السر الرئيسي <span class="en">msk</span> مقسّم إلى <b>n</b> حصة Shamir على <b>n</b> خادم PKG. لإصدار مفتاح، يساهم <b>t</b> خوادم على الأقل كل منها بمفتاح جزئي من حصته، وتُجمع المفاتيح الجزئية (كالاستيفاء). مهاجم يخترق أقل من t خوادم لا يتعلم شيئاً عن <span class="en">msk</span> أو أي مفتاح، بأمان معلوماتي (الحصة 11).</p>
+<svg viewBox="0 0 660 250" role="img" aria-label="IBE بعتبة 3 من 5 لمنظمة بيانات طبية">
+<g font-size="13.5" text-anchor="middle">
+<rect x="200" y="6" width="260" height="56" rx="11" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="30" fill="#243d83" font-weight="bold">new doctor sends credential</text><text x="330" y="50" fill="#243d83" font-size="12">dr.martin@hospital.dz → DAO contract</text>
+<g fill="#21845b"><rect x="10" y="100" width="116" height="46" rx="9"/><rect x="140" y="100" width="116" height="46" rx="9"/><rect x="270" y="100" width="116" height="46" rx="9"/></g>
+<g fill="#9aa3b5"><rect x="400" y="100" width="116" height="46" rx="9"/><rect x="530" y="100" width="116" height="46" rx="9"/></g>
+<g fill="#fff" font-weight="bold" font-size="12.5"><text x="68" y="128">Institution 1</text><text x="198" y="128">Institution 2</text><text x="328" y="128">Institution 3</text><text x="458" y="128">Institution 4</text><text x="588" y="128">Institution 5</text></g>
+<rect x="110" y="182" width="230" height="58" rx="11" fill="#effaf4" stroke="#21845b"/><text x="225" y="206" fill="#176746" font-weight="bold">any 3 partial keys</text><text x="225" y="226" fill="#176746" font-size="12">submitted on-chain</text>
+<rect x="390" y="182" width="260" height="58" rx="11" fill="#243d83"/><text x="520" y="206" fill="#fff" font-weight="bold">doctor's key assembled</text><text x="520" y="226" fill="#dbe4ff" font-size="12">no institution can do it alone</text>
+</g>
+<g stroke="#3157c8" stroke-width="1.6"><line x1="330" y1="64" x2="68" y2="96" marker-end="url(#mb)"/><line x1="330" y1="64" x2="198" y2="96" marker-end="url(#mb)"/><line x1="330" y1="64" x2="328" y2="96" marker-end="url(#mb)"/></g>
+<g stroke="#21845b" stroke-width="1.6"><line x1="68" y1="148" x2="180" y2="178" marker-end="url(#mg)"/><line x1="198" y1="148" x2="220" y2="178" marker-end="url(#mg)"/><line x1="328" y1="148" x2="270" y2="178" marker-end="url(#mg)"/><line x1="342" y1="211" x2="386" y2="211" marker-end="url(#mg)"/></g>
+</svg>
+<p class="caption">لا مؤسسة تستطيع إصدار المفاتيح وحدها، ومع ذلك أي أحد يستطيع التشفير لـ dr.martin@hospital.dz دون شهادة مسبقة. هذا حل مشكلة الضمان المفتاحي.</p>
+</section>
+
+<section class="card"><h2>5. مقارنة الأنواع — Comparing the Variants</h2>
+<table><tr><th>النظام</th><th>يُشفَّر إلى</th><th>قاعدة فك التشفير</th><th>ضمان مفتاحي؟</th><th>أهم عيب</th></tr>
+<tr><td><b>Traditional PKE</b><br><span style="font-size:12px;color:#64748b">RSA, ECDH</span></td><td>مفتاح عام</td><td>يملك المفتاح الخاص</td><td>لا</td><td>إدارة الشهادات</td></tr>
+<tr><td><b>IBE</b><br><span style="font-size:12px;color:#64748b">Boneh-Franklin, Waters</span></td><td>نص هوية</td><td>يملك المفتاح المستخرج</td><td>نعم (PKG)</td><td>اختراق الـ PKG كارثي</td></tr>
+<tr><td><b>CP-ABE</b></td><td>صيغة سياسة</td><td>الصفات تحقق السياسة</td><td>نعم (PKG)</td><td>الإلغاء، وتوزيع مفاتيح ثقيل</td></tr>
+<tr><td><b>KP-ABE</b></td><td>مجموعة صفات</td><td>سياسة المفتاح محققة</td><td>نعم (PKG)</td><td>السياسة ثابتة عند إصدار المفتاح</td></tr>
+<tr><td><b>Broadcast Enc.</b><br><span style="font-size:12px;color:#64748b">Fiat-Naor, Naor-Pinkas</span></td><td>مجموعة مسمّاة</td><td>العضوية في S</td><td>يعتمد</td><td>النص يكبر مع |S| أو |R|</td></tr></table>
+<div class="good"><b>الخلاصة في سطر:</b> IBE يلغي إدارة الشهادات، و ABE يضيف الوصول بالسياسات، وتشفير البث يستهدف مجموعات صريحة مع إلغاء فعّال.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">IBE بالعتبة والمقارنة</span></div><video controls preload="metadata" playsinline src="videos12/part7.mp4"></video></div>
+</section>
+
+<h2 style="text-align:center;color:#243d83;margin-top:28px">B — بروتوكولات وأدوات MPC</h2>
+
+<section class="card"><h2>6. بروتوكولات MPC الشائعة — Popular MPC Protocols</h2>
+<table><tr><th>البروتوكول</th><th>السنة</th><th>الأطراف</th><th>الأمان</th><th>الفكرة الأساسية</th></tr>
+<tr><td><b>Yao</b></td><td>1986</td><td>2</td><td>فضولي؛ خبيث بإضافات</td><td>الدارات المشفّرة. <span class="en">Free XOR</span> و<span class="en">half-gates</span> (نصّان مشفّران لكل بوابة AND بدل 4) تجعلها سريعة</td></tr>
+<tr><td><b>GMW</b></td><td>1987</td><td>n</td><td>فضولي؛ خبيث بإثباتات ZK</td><td>دارة منطقية مقسّمة سرياً؛ كل بوابة AND تستعمل OT، وبوابات XOR مجانية</td></tr>
+<tr><td><b>BGW</b></td><td>1988</td><td>n</td><td>معلوماتي؛ <span class="en">t &lt; n/3</span> خبيث، <span class="en">t &lt; n/2</span> فضولي</td><td>مشاركة Shamir بلا تشفير مفتاح عام؛ الضرب يحتاج <b>خفض الدرجة</b> فالتواصل ثقيل</td></tr>
+<tr><td><b>VIFF</b></td><td>2008</td><td>n</td><td>فضولي</td><td>إطار Python بحصص Shamir؛ أظهر أن MPC يمكن برمجته بواجهة نظيفة (تاريخي)</td></tr>
+<tr><td><b>SPDZ</b></td><td>2012</td><td>n</td><td>خبيث، حتى مع أغلبية غير أمينة</td><td>فصل العمل إلى مرحلتين (أدناه)</td></tr></table>
+<h3>SPDZ: المرحلة المسبقة والمرحلة الفورية</h3>
+<svg viewBox="0 0 660 200" role="img" aria-label="مرحلتا SPDZ">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="300" height="170" rx="14" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="160" y="38" fill="#a85e17" font-weight="bold" font-size="16">Offline phase</text><text x="160" y="58" fill="#a85e17" font-size="12.5">expensive · before inputs are known</text>
+<rect x="40" y="76" width="240" height="56" rx="10" fill="#fff" stroke="#c87521"/><text x="160" y="100" fill="#a85e17" font-weight="bold">Beaver triples</text><text x="160" y="120" fill="#a85e17" font-size="12.5">[a], [b], [c] with c = a·b</text>
+<text x="160" y="160" fill="#64748b" font-size="12">made with threshold HE (or OT)</text>
+<rect x="350" y="10" width="300" height="170" rx="14" fill="#effaf4" stroke="#21845b" stroke-width="2"/><text x="500" y="38" fill="#176746" font-weight="bold" font-size="16">Online phase</text><text x="500" y="58" fill="#176746" font-size="12.5">cheap · uses the real inputs</text>
+<rect x="380" y="76" width="240" height="56" rx="10" fill="#fff" stroke="#21845b"/><text x="500" y="100" fill="#176746" font-weight="bold">1 multiplication =</text><text x="500" y="120" fill="#176746" font-size="12.5">1 triple + 1 round</text>
+<text x="500" y="160" fill="#64748b" font-size="12">MACs on shares → malicious security</text>
+</g>
+<line x1="312" y1="104" x2="346" y2="104" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+</svg>
+<p><b>SPDZ</b> (Damgård–Pastro–Smart–Zakarias، 2012) من أكثر البروتوكولات الآمنة ضد الخبيث استعمالاً. و<b>الرموز MAC المعلوماتية</b> على الحصص تعطي الأمان ضد الخبيث <b>دون إثباتات ZK</b>.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 8</b><span class="vt">بروتوكولات MPC و SPDZ</span></div><video controls preload="metadata" playsinline src="videos12/part8.mp4"></video></div>
+</section>
+
+<section class="card"><h2>7. أدوات تطبيق MPC — Implementation Tools</h2>
+<table><tr><th>الأداة</th><th>المصدر</th><th>أهم ميزاتها</th></tr>
+<tr><td><b>SCALE-MAMBA</b></td><td>KU Leuven، جامعة Bristol</td><td>إطار آمن ضد الخبيث مبني على SPDZ؛ لغة شبيهة بـ Python (MAMBA) تُترجم تلقائياً للبروتوكول</td></tr>
+<tr><td><b>MP-SPDZ</b></td><td>Marcel Keller</td><td>إطار بحثي فيه أكثر من 30 نوع بروتوكول خلف واجهة واحدة؛ نفس البرنامج يعمل ببروتوكول آخر بتغيير معامل واحد، فالمقارنة سهلة</td></tr>
+<tr><td><b>FRESCO</b></td><td>Alexandra Institute (الدنمارك)</td><td>إطار Java للمؤسسات</td></tr>
+<tr><td><b>ABY</b></td><td>TU Darmstadt</td><td>لطرفين؛ يمزج المشاركة الحسابية، والمشاركة المنطقية، ودارات Yao، ويبدّل بينها حسب العملية</td></tr></table>
+<div class="note"><b>لماذا البروتوكولات المختلطة مهمة؟</b> في الشبكات العصبية: <b>ضرب المصفوفات</b> رخيص بالمشاركة الحسابية، بينما دوال <b>ReLU والمقارنات</b> رخيصة كدارات منطقية. ABY يحوّل بين النوعين، فيكون أسرع من استعمال نوع واحد.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 9</b><span class="vt">أدوات تطبيق MPC و ABY</span></div><video controls preload="metadata" playsinline src="videos12/part9.mp4"></video></div>
+</section>
+
+<h2 style="text-align:center;color:#243d83;margin-top:28px">C — تطبيقات MPC في البلوكشين</h2>
+
+<section class="card"><h2>8. تطبيقات MPC في البلوكشين — MPC Applications</h2>
+<h3>المزاد المختوم بـ MPC — Sealed-Bid Auction</h3>
+<p>في المزاد المختوم العادي يرى المنظّم كل العروض وقد يتلاعب بالنتيجة. مع MPC:</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="مزاد مختوم بالحوسبة الآمنة متعددة الأطراف">
+<g font-size="13.5" text-anchor="middle">
+<rect x="6" y="20" width="140" height="70" rx="10" fill="#243d83"/><text x="76" y="48" fill="#fff" font-weight="bold">1. Before</text><text x="76" y="70" fill="#dbe4ff" font-size="12">commitment hashes</text><text x="76" y="84" fill="#dbe4ff" font-size="12">posted on-chain</text>
+<rect x="172" y="20" width="140" height="70" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="242" y="48" fill="#243d83" font-weight="bold">2. Share</text><text x="242" y="70" fill="#243d83" font-size="12">each bid split</text><text x="242" y="84" fill="#243d83" font-size="12">among n servers</text>
+<rect x="338" y="20" width="140" height="70" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="408" y="48" fill="#a85e17" font-weight="bold">3. Compute</text><text x="408" y="70" fill="#a85e17" font-size="12">max or Vickrey</text><text x="408" y="84" fill="#a85e17" font-size="12">no bid is seen</text>
+<rect x="504" y="20" width="150" height="70" rx="10" fill="#effaf4" stroke="#21845b"/><text x="579" y="48" fill="#176746" font-weight="bold">4. After</text><text x="579" y="70" fill="#176746" font-size="12">winner + price</text><text x="579" y="84" fill="#176746" font-size="12">+ ZKP on-chain</text>
+<text x="330" y="130" fill="#64748b" font-size="13">only outputs: the winner and the clearing price</text>
+</g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="148" y1="55" x2="168" y2="55" marker-end="url(#mb)"/><line x1="314" y1="55" x2="334" y2="55" marker-end="url(#mb)"/><line x1="480" y1="55" x2="500" y2="55" marker-end="url(#mb)"/></g>
+</svg>
+<div class="good"><b>مثال حقيقي: مزاد الشمندر السكري الدنماركي (2008).</b> مزارعو الشمندر في الدنمارك وشركة المعالجة Danisco استعملوا MPC لإجراء <b>مزاد مزدوج</b> على عقود الشمندر، والحساب نفّذته <b>3 خوادم مستقلة</b>، فلم يرَ أي منظّم مركزي أي عرض. من أوائل الاستعمالات الموثّقة لـ MPC في سوق حقيقي، وحُسب سعر التوازن دون كشف العروض الفردية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 10</b><span class="vt">المزاد المختوم ومزاد الشمندر الدنماركي</span></div><video controls preload="metadata" playsinline src="videos12/part10.mp4"></video></div>
+<h3>ماذا يراعي المطوّر عند اختيار أداة MPC؟</h3>
+<table><tr><th>المعيار</th><th>الاختيار</th></tr>
+<tr><td><b>1. نموذج الأمان</b></td><td>خبيث للمالية والطب (SPDZ، SCALE-MAMBA)؛ فضولي للبحث</td></tr>
+<tr><td><b>2. نوع الدارة</b></td><td>منطقية (مقارنة، ترتيب) ← الدارات المشفّرة؛ حسابية (تجميع، جبر خطي) ← SPDZ أو GMW الحسابي</td></tr>
+<tr><td><b>3. عدد الأطراف</b></td><td>Yao لطرفين؛ GMW و BGW و SPDZ لـ n طرف</td></tr>
+<tr><td><b>4. الشبكة</b></td><td>شبكة واسعة بطيئة ← بروتوكولات بجولات قليلة (Yao، المرحلة الفورية في SPDZ)</td></tr>
+<tr><td><b>5. اللغة</b></td><td>FRESCO لـ Java، و MP-SPDZ للبحث والكود الشبيه بـ Python</td></tr></table>
+<div class="note"><b>فكّر:</b> ما أكثر تطبيق مستقبلي يحتاج البلوكشين و MPC معاً؟<br><b>الجواب:</b> <b>الذكاء الاصطناعي اللامركزي الحافظ للخصوصية.</b> مستشفيات تدرّب نموذج تشخيص معاً، و MPC يحمي التدرّجات (Gradients) أثناء التجميع، فبيانات المرضى لا تغادر المستشفى. والبلوكشين يعطي طبقة التنسيق: تاريخ نموذج لا يتغيّر، وحوافز على السلسلة لمن يساهم بالبيانات، وحوكمة بالتصويت. MPC وحده ينقصه التحقق العلني والحوافز، والبلوكشين وحده لا يعطي خصوصية لبيانات التدريب.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 11</b><span class="vt">اختيار الأداة والذكاء الاصطناعي اللامركزي وختام المادة</span></div><video controls preload="metadata" playsinline src="videos12/part11.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ملخص المادة كلها — Course Summary</h2>
+<div class="grid">
+<div class="mini"><b>Blockchain (الحصص 1–10)</b><br>اللامركزية، الإجماع، الأسس التشفيرية، هيكل البلوكشين، العقود الذكية، التطبيقات اللامركزية، الأمان والخصوصية، التشغيل البيني.</div>
+<div class="mini"><b>MPC (الحصص 10–12)</b><br>الأمان المبني على المحاكاة، مشاركة الأسرار، الدارات المشفّرة و OT، الفضولي مقابل الخبيث، IBE، ABE، تشفير البث، بروتوكولات Yao و GMW و BGW و SPDZ، أدوات SCALE-MAMBA و MP-SPDZ و FRESCO و ABY، وتطبيقات مثل المزادات والتصويت والذكاء الاصطناعي الخاص.</div>
+</div></section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>IBE</td><td>أي نص = مفتاح عام؛ PKG يملك msk ويستخرج d_id؛ لا شهادات.</td></tr>
+<tr><td>Boneh-Franklin</td><td>اقتران ثنائي خطي؛ d_id = s·Q_id؛ e(s·Q, r·P) = e(Q, P_pub)^r.</td></tr>
+<tr><td>Key escrow</td><td>الـ PKG يفك كل شيء ← الحل Threshold IBE أو Hierarchical IBE.</td></tr>
+<tr><td>Timed-release</td><td>تاريخ مستقبلي كهوية؛ المفتاح غير موجود قبل يومه.</td></tr>
+<tr><td>CP-ABE</td><td>السياسة في النص، والصفات في المفتاح (مثال الأشعة).</td></tr>
+<tr><td>KP-ABE</td><td>الصفات في النص، والسياسة في المفتاح (سوق البيانات).</td></tr>
+<tr><td>ABE revocation</td><td>O(n) أو O(d)؛ انتهاء صلاحية الصفات أو إعادة التشفير بالوكيل؛ مسألة مفتوحة.</td></tr>
+<tr><td>Broadcast Enc.</td><td>مجموعة S تفك، وأي تحالف خارجها لا يفك؛ Naor-Pinkas: الرأس ∝ عدد الملغين r.</td></tr>
+<tr><td>Token-gated</td><td>البلوكشين يسجل من يملك الرمز، وتشفير البث يفرضه على المحتوى (IPFS).</td></tr>
+<tr><td>BE مقابل ABE</td><td>عضوية صريحة بالأسماء مقابل تحقيق سياسة على الصفات.</td></tr>
+<tr><td>Threshold IBE</td><td>msk مقسّم (t, n)؛ مثال DAO طبي (3, 5).</td></tr>
+<tr><td>Yao · GMW · BGW</td><td>2 أطراف، دارات مشفّرة · n، OT لكل AND · n، Shamir بلا تشفير، t &lt; n/3 أو n/2.</td></tr>
+<tr><td>VIFF · SPDZ</td><td>Python بحصص Shamir · Offline (Beaver triples) + Online رخيص + MACs.</td></tr>
+<tr><td>Tools</td><td>SCALE-MAMBA (SPDZ + MAMBA) · MP-SPDZ (30+ بروتوكول) · FRESCO (Java) · ABY (مختلط لطرفين).</td></tr>
+<tr><td>Sealed-bid auction</td><td>التزامات قبل، حساب على الحصص، الفائز والسعر + ZKP بعد.</td></tr>
+<tr><td>Danish sugar beet</td><td>2008، Danisco، 3 خوادم مستقلة، مزاد مزدوج.</td></tr>
+<tr><td>Choosing a tool</td><td>الأمان · نوع الدارة · عدد الأطراف · الشبكة · اللغة.</td></tr>
+<tr><td>Future app</td><td>ذكاء اصطناعي لامركزي خاص: MPC للتدرّجات، والبلوكشين للتنسيق.</td></tr></table>
+<div class="good"><b>طريقة المراجعة:</b> ركّز على المقارنات: <b>PKI</b> مقابل <b>IBE</b>، <b>CP-ABE</b> مقابل <b>KP-ABE</b>، <b>ABE</b> مقابل <b>تشفير البث</b>، <b>Offline</b> مقابل <b>Online</b> في SPDZ، واختيار الأداة بالمعايير الخمسة.</div>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 12 الأصلي: Session 12 — MPC II: IBE, ABE, Broadcast Encryption, Protocols &amp; Tools.</footer>
+</body></html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 10-11 | Interoperability &amp; MPC I</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 10–11</h1><p>Interoperability &amp; Secure Multi-Party Computation I — Blockchain &amp; Secure Multi-Party Computation</p><span class="tag">Master 2 · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">الحصص 1 إلى 9 درست كل بلوكشين وحدها. هذه الحصة من جزأين: <b>الجزء أ</b> كيف تنتقل القيمة من سلسلة إلى أخرى؟ و<b>الجزء ب</b> بداية التقنية الثانية في المادة: <b>الحوسبة الآمنة متعددة الأطراف (MPC)</b>، أي كيف يحسب عدة أشخاص نتيجة معاً دون أن يكشف أحد سرّه للآخرين.</p>
+<div class="grid">
+<div class="mini"><b>A · Interoperability</b><br>1. لماذا لا تتواصل السلاسل · 2. الجسور (قفل وسكّ) · 3. البدائل الأكثر أماناً والمعضلة الثلاثية · 4. لماذا هو صعب</div>
+<div class="mini"><b>B · MPC I</b><br>5. ما هو MPC · 6. مثال الرواتب · 7. التاريخ · 8. نماذج الخصم · 9–10. الأدوات · 11. MPC مع البلوكشين · 12. تطبيقات أخرى</div>
+</div></section>
+
+<h2 style="text-align:center;color:#243d83;margin-top:28px">الجزء أ — قابلية التشغيل البيني (Part A)</h2>
+
+<section class="card"><h2>1. لماذا لا تتواصل السلاسل؟ — Why Blockchains Cannot Talk</h2>
+<p class="lead">كل بلوكشين <b>جزيرة</b> لها قواعدها الخاصة في التحقق من الكتل. إيثريوم لا تستطيع "النظر" إلى بيتكوين ومعرفة ما حدث فيها. جعل السلاسل تعمل معاً اسمه <b>قابلية التشغيل البيني (Interoperability)</b>.</p>
+<svg viewBox="0 0 660 185" role="img" aria-label="سلسلتان معزولتان كجزيرتين">
+<g font-size="15" text-anchor="middle">
+<ellipse cx="140" cy="85" rx="125" ry="62" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="140" y="80" fill="#a85e17" font-weight="bold">Chain A (Bitcoin)</text><text x="140" y="102" fill="#a85e17" font-size="12.5">own rules · own validators</text>
+<ellipse cx="520" cy="85" rx="125" ry="62" fill="#edf2ff" stroke="#3157c8" stroke-width="2"/><text x="520" y="80" fill="#243d83" font-weight="bold">Chain B (Ethereum)</text><text x="520" y="102" fill="#243d83" font-size="12.5">own rules · own validators</text>
+<text x="330" y="70" fill="#a93434" font-weight="bold">?</text><text x="330" y="176" fill="#64748b" font-size="12.5">B cannot see what happened on A</text>
+</g>
+<line x1="270" y1="85" x2="390" y2="85" stroke="#c44747" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>
+<p>الحل الجيد يجب أن يحقق شيئين:</p>
+<div class="grid">
+<div class="mini"><b>Verifiability (قابلية التحقق)</b><br>السلسلة B تستطيع التحقق مما حدث على A <b>دون الثقة</b> بأي وسيط.</div>
+<div class="mini"><b>Atomicity (الذرّية)</b><br>التحويل إما يحدث كاملاً على السلسلتين، أو لا يحدث أبداً.</div>
+</div><div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">لماذا لا تتواصل السلاسل؟</span></div><video controls preload="metadata" playsinline src="videos1011/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. الجسور: القفل والسكّ — Bridges: Lock and Mint</h2>
+<p class="lead">لنقل 1 ETH من إيثريوم إلى Polygon: المستخدم <b>يقفل</b> 1 ETH في عقد على إيثريوم، وعقد التمرير (Relay) يؤكدون القفل، فـ Polygon <b>تسكّ</b> 1 "إيثر مغلّف" (wETH). وللرجوع: يُحرق الـ wETH ويُفك قفل الـ ETH الأصلي.</p>
+<div class="good"><b>تشبيه الملف: تذكرة غرفة المعاطف (Cloakroom).</b> التذكرة هي التي تتنقل بين الناس، بينما المعطف نفسه يبقى مقفلاً في الغرفة. الـ wETH هو التذكرة، والـ ETH المقفل هو المعطف.</div>
+<svg viewBox="0 0 660 260" role="img" aria-label="جسر القفل والسك">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="200" height="190" rx="14" fill="#edf2ff" stroke="#3157c8" stroke-width="2"/><text x="110" y="36" fill="#243d83" font-weight="bold" font-size="15">Chain A (Ethereum)</text>
+<rect x="28" y="52" width="164" height="44" rx="9" fill="#dbe4ff"/><text x="110" y="79" fill="#243d83" font-weight="bold">1. User locks 10 ETH</text>
+<rect x="28" y="112" width="164" height="70" rx="9" fill="#243d83"/><text x="110" y="140" fill="#fff" font-weight="bold">Bridge contract</text><text x="110" y="162" fill="#dbe4ff" font-size="12">holds locked ETH</text>
+<rect x="250" y="62" width="160" height="96" rx="12" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="330" y="90" fill="#a85e17" font-weight="bold">Bridge / Relay</text><text x="330" y="112" fill="#a85e17" font-size="12">observes the lock</text><text x="330" y="130" fill="#a85e17" font-size="12">attests to chain B</text><text x="330" y="148" fill="#a85e17" font-size="11">(multi-sig or ZK proof)</text>
+<rect x="450" y="10" width="200" height="190" rx="14" fill="#effaf4" stroke="#21845b" stroke-width="2"/><text x="550" y="36" fill="#176746" font-weight="bold" font-size="15">Chain B (Polygon)</text>
+<rect x="468" y="52" width="164" height="44" rx="9" fill="#d3f1e1"/><text x="550" y="79" fill="#176746" font-weight="bold">2. Mint 10 wETH</text>
+<rect x="468" y="112" width="164" height="70" rx="9" fill="#21845b"/><text x="550" y="140" fill="#fff" font-weight="bold">wETH contract</text><text x="550" y="162" fill="#e2f7ec" font-size="12">ERC-20 · backed 1:1</text>
+<text x="330" y="226" fill="#64748b" font-size="13">reverse: burn wETH on B → unlock ETH on A</text>
+<text x="330" y="250" fill="#a93434" font-size="13" font-weight="bold">weak point: all locked coins sit in one contract</text>
+</g>
+<g stroke-width="2"><line x1="212" y1="100" x2="246" y2="100" stroke="#3157c8" marker-end="url(#mb)"/><line x1="412" y1="100" x2="446" y2="100" stroke="#21845b" marker-end="url(#mg)"/></g>
+</svg>
+<div class="warn"><b>نقطة الضعف:</b> كل العملات المقفلة موجودة في <b>مكان واحد</b>، يحرسه عدد صغير من عقد التمرير. لو سيطر مهاجم على هذه العقد أخذ كل شيء دفعة واحدة. لذلك الجسور على رأس قائمة سرقات العملات المشفّرة.</div>
+<table><tr><th>الجسر</th><th>الخسارة</th></tr>
+<tr><td>Ronin</td><td>625 مليون دولار</td></tr>
+<tr><td>Poly Network</td><td>611 مليون دولار (أُعيدت لاحقاً)</td></tr>
+<tr><td>Wormhole</td><td>320 مليون دولار</td></tr>
+<tr><td>Nomad</td><td>190 مليون دولار</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">الجسور: القفل والسكّ وأكبر الخسائر</span></div><video controls preload="metadata" playsinline src="videos1011/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. البدائل الأكثر أماناً — Safer Alternatives</h2>
+<h3>المبادلة الذرّية — Atomic Swap (HTLC)</h3>
+<p>شخصان يتبادلان عملتين على سلسلتين <b>بلا جسر</b>:</p>
+<svg viewBox="0 0 660 300" role="img" aria-label="خطوات المبادلة الذرية">
+<g font-size="13.5" text-anchor="middle">
+<rect x="60" y="8" width="180" height="40" rx="10" fill="#243d83"/><text x="150" y="33" fill="#fff" font-weight="bold">Alice (has BTC)</text>
+<rect x="420" y="8" width="180" height="40" rx="10" fill="#21845b"/><text x="510" y="33" fill="#fff" font-weight="bold">Bob (has ETH)</text>
+</g>
+<g stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="5 4"><line x1="150" y1="50" x2="150" y2="290"/><line x1="510" y1="50" x2="510" y2="290"/></g>
+<g font-size="13">
+<rect x="50" y="62" width="200" height="40" rx="8" fill="#edf2ff"/><text x="150" y="80" text-anchor="middle" fill="#243d83" font-weight="bold">1. picks secret s</text><text x="150" y="96" text-anchor="middle" fill="#243d83">publishes H(s)</text>
+<line x1="252" y1="82" x2="504" y2="82" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="378" y="76" text-anchor="middle" fill="#3157c8">H(s)</text>
+<rect x="50" y="118" width="200" height="40" rx="8" fill="#fff5e9"/><text x="150" y="136" text-anchor="middle" fill="#a85e17" font-weight="bold">2. locks BTC</text><text x="150" y="152" text-anchor="middle" fill="#a85e17">opens with s</text>
+<rect x="410" y="118" width="200" height="40" rx="8" fill="#fff5e9"/><text x="510" y="136" text-anchor="middle" fill="#a85e17" font-weight="bold">3. locks ETH</text><text x="510" y="152" text-anchor="middle" fill="#a85e17">opens with s</text>
+<line x1="252" y1="190" x2="504" y2="190" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="378" y="182" text-anchor="middle" fill="#3157c8">4. takes ETH → reveals s publicly</text>
+<line x1="504" y1="230" x2="252" y2="230" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="378" y="222" text-anchor="middle" fill="#176746">5. Bob uses s → takes BTC</text>
+<rect x="160" y="252" width="340" height="38" rx="9" fill="#fff0ed" stroke="#c44747"/><text x="330" y="276" text-anchor="middle" fill="#a93434" font-weight="bold">someone stops? deadlines refund both</text>
+</g></svg>
+<div class="good"><b>النتيجة:</b> إمّا يأخذ الاثنان، أو لا يأخذ أحد شيئاً. لا يوجد طرف وسيط يمكن سرقته.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">المبادلة الذرّية HTLC</span></div><video controls preload="metadata" playsinline src="videos1011/part3.mp4"></video></div>
+<h3>مقاربات أخرى (سطر لكل واحدة)</h3>
+<table><tr><th>المقاربة</th><th>الفكرة</th></tr>
+<tr><td><b>IBC (Cosmos)</b></td><td>كل سلسلة تشغّل <b>عميلاً خفيفاً</b> للأخرى، فالرسائل يُتحقق منها رياضياً، والمرحِّلون لا يحتاجون ثقة.</td></tr>
+<tr><td><b>XCM (Polkadot)</b></td><td>السلاسل تتشارك <b>طبقة أمان واحدة</b>، وتتراسل عبرها.</td></tr>
+<tr><td><b>LayerZero</b></td><td>طرفان مستقلان، <b>أوراكل</b> و<b>مرحِّل</b>، يجب أن يتفقا على الرسالة.</td></tr>
+<tr><td><b>ZK-bridges</b></td><td><b>إثبات تشفيري</b> يحل محل المرحِّل الموثوق.</td></tr></table>
+<h3>المعضلة الثلاثية للتشغيل البيني — Interoperability Trilemma</h3>
+<svg viewBox="0 0 640 340" role="img" aria-label="المعضلة الثلاثية للتشغيل البيني">
+<polygon points="320,50 80,280 560,280" fill="#edf2ff" stroke="#4564bd" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="320" y="24" font-size="17" font-weight="bold" fill="#243d83">Trustlessness</text><text x="320" y="40" font-size="12" fill="#64748b">no extra trusted party</text>
+<text x="80" y="306" font-size="17" font-weight="bold" fill="#21845b">Extensibility</text><text x="80" y="324" font-size="12" fill="#64748b">works with any chain</text>
+<text x="560" y="306" font-size="17" font-weight="bold" fill="#a85e17">Generality</text><text x="560" y="324" font-size="12" fill="#64748b">any message, not only tokens</text>
+<rect x="355" y="150" width="170" height="46" rx="9" fill="#fff" stroke="#3157c8"/><text x="440" y="170" font-size="13" font-weight="bold" fill="#243d83">IBC</text><text x="440" y="187" font-size="12" fill="#a93434">loses extensibility</text>
+<rect x="115" y="150" width="170" height="46" rx="9" fill="#fff" stroke="#3157c8"/><text x="200" y="170" font-size="13" font-weight="bold" fill="#243d83">Atomic swaps</text><text x="200" y="187" font-size="12" fill="#a93434">lose generality</text>
+<rect x="235" y="216" width="170" height="46" rx="9" fill="#fff" stroke="#3157c8"/><text x="320" y="236" font-size="13" font-weight="bold" fill="#243d83">Trusted bridges</text><text x="320" y="253" font-size="12" fill="#a93434">lose trustlessness</text>
+</g></svg>
+<p class="caption">لا يوجد حل حقق الثلاثة معاً حتى الآن: كل حل يخسر واحداً.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">مقاربات أخرى والمعضلة الثلاثية</span></div><video controls preload="metadata" playsinline src="videos1011/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. لماذا هو صعب؟ — Why It Is Hard</h2>
+<table><tr><th>السبب</th><th>الشرح</th></tr>
+<tr><td><b>سرعات نهائية مختلفة</b></td><td>بيتكوين آمنة بعد حوالي 60 دقيقة، وإيثريوم بعد حوالي 15 دقيقة، وبعض السلاسل بعد ثوانٍ. الجسر يجب أن ينتظر <b>الأبطأ</b> قبل إصدار الرمز المغلّف.</td></tr>
+<tr><td><b>نماذج بيانات مختلفة</b></td><td>بيتكوين تتبع العملات غير المنفقة (UTXO)، وإيثريوم تتبع أرصدة الحسابات، فـ"نفس التحويل" معناه مختلف.</td></tr>
+<tr><td><b>إجماع مختلف</b></td><td>للتحقق من سلسلة أخرى يجب إعادة برمجة دوال تجزئتها وتوقيعاتها داخل سلسلتك، وهذا مكلف.</td></tr></table>
+<div class="note"><b>فكّر:</b> لماذا لا نضع كل شيء على سلسلة واحدة ونتجنب الجسور؟<br><b>الجواب:</b> لا توجد سلسلة الأفضل في كل شيء: بيتكوين فيها القيمة الأكثر ثقة، وإيثريوم فيها أغنى منظومة عقود، وغيرها أسرع بكثير. والقيمة والمستخدمون موزّعون أصلاً على سلاسل كثيرة، فالجسور رابط <b>ضروري لكنه غير مثالي</b>.</div>
+<div class="good"><b>الخلاصة:</b> السلاسل المتعددة ستبقى، فالجسور ضرورية، لكنها أخطر جزء في المنظومة. لهذا يتجه البحث إلى التحقق المبني على <b>الإثباتات (ZK)</b>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">لماذا التشغيل البيني صعب؟</span></div><video controls preload="metadata" playsinline src="videos1011/part5.mp4"></video></div>
+</section>
+
+<h2 style="text-align:center;color:#243d83;margin-top:28px">الجزء ب — الحوسبة الآمنة متعددة الأطراف (Part B)</h2>
+
+<section class="card"><h2>5. ما هو MPC؟ — Secure Multi-Party Computation</h2>
+<p class="lead">عدة أطراف، لكل واحد مدخل خاص <span class="en">x<sub>i</sub></span>، يحسبون معاً النتيجة <span class="en">f(x<sub>1</sub>, …, x<sub>n</sub>)</span> مع إبقاء مدخلاتهم <b>سرية</b>.</p>
+<div class="grid">
+<div class="mini"><b>1. Correctness (الصحة)</b><br>النتيجة هي القيمة الحقيقية للدالة f.</div>
+<div class="mini"><b>2. Privacy (الخصوصية)</b><br>لا أحد يعرف شيئاً عن مدخل غيره، إلا ما تكشفه النتيجة نفسها.</div>
+<div class="mini"><b>3. Independence of inputs (استقلال المدخلات)</b><br>لا أحد يستطيع اختيار مدخله بعد رؤية مدخلات الآخرين.</div>
+</div>
+<div class="note"><b>فكّر:</b> لماذا لا نعطي كل شيء لطرف ثالث موثوق يحسب النتيجة؟<br><b>الجواب:</b> غالباً لا يوجد طرف يثق به الجميع: الشركات المتنافسة لن تعطي بياناتها لخادم لا تتحكم فيه، والدول المتنافسة لن تتبادل معلوماتها عبر خادم إحداها. في MPC الحساب موزّع على الأطراف أنفسهم، فلا أحد يملك كل المدخلات أبداً.</div>
+<h3>المراحل الثلاث لمعظم بروتوكولات MPC</h3>
+<svg viewBox="0 0 660 130" role="img" aria-label="المراحل الثلاث في MPC">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="20" width="190" height="90" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="105" y="50" fill="#243d83" font-weight="bold" font-size="16">1. Share</text><text x="105" y="74" fill="#334155" font-size="12.5">split each input into</text><text x="105" y="92" fill="#334155" font-size="12.5">random-looking pieces</text>
+<rect x="235" y="20" width="190" height="90" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="330" y="50" fill="#a85e17" font-weight="bold" font-size="16">2. Compute</text><text x="330" y="74" fill="#334155" font-size="12.5">work on the pieces,</text><text x="330" y="92" fill="#334155" font-size="12.5">never on raw inputs</text>
+<rect x="460" y="20" width="190" height="90" rx="12" fill="#effaf4" stroke="#21845b"/><text x="555" y="50" fill="#176746" font-weight="bold" font-size="16">3. Reveal</text><text x="555" y="74" fill="#334155" font-size="12.5">rebuild and publish</text><text x="555" y="92" fill="#334155" font-size="12.5">only the final result</text>
+</g>
+<g stroke="#3157c8" stroke-width="2"><line x1="202" y1="65" x2="231" y2="65" marker-end="url(#mb)"/><line x1="427" y1="65" x2="456" y2="65" marker-end="url(#mb)"/></g>
+</svg>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">ما هو MPC؟ ومراحله الثلاث</span></div><video controls preload="metadata" playsinline src="videos1011/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>6. مثال أول: حساب مجموع بشكل خاص — Salary Example</h2>
+<p class="lead">أليس وبوب وكارول يريدون معرفة <b>متوسط رواتبهم</b> دون أن يكشف أحد راتبه. لو أعلنوها تضيع الخصوصية، ولو أضافوا ضجيجاً تصبح النتيجة خاطئة. MPC يعطي النتيجة <b>بالضبط</b> ويبقي الرواتب سرية.</p>
+<p><b>البروتوكول:</b> أليس تختار رقمين عشوائيين <span class="en">r<sub>1</sub>, r<sub>2</sub></span> وتحسب حصتها <span class="en">a<sub>1</sub> = s<sub>1</sub> − r<sub>1</sub> − r<sub>2</sub> (mod p)</span>، ثم ترسل <span class="en">r<sub>1</sub></span> لبوب و<span class="en">r<sub>2</sub></span> لكارول، وتحتفظ بـ <span class="en">a<sub>1</sub></span>. بوب وكارول يفعلان نفس الشيء. ثم كل واحد يجمع الحصص الثلاث التي عنده ويعلن المجموع الجزئي.</p>
+<svg viewBox="0 0 660 300" role="img" aria-label="تقسيم الرواتب إلى حصص وجمعها">
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="10" width="180" height="50" rx="10" fill="#243d83"/><text x="110" y="32" fill="#fff" font-weight="bold">Alice · 50</text><text x="110" y="50" fill="#dbe4ff" font-size="12">= 25 + 17 + 8</text>
+<rect x="240" y="10" width="180" height="50" rx="10" fill="#c87521"/><text x="330" y="32" fill="#fff" font-weight="bold">Bob · 60</text><text x="330" y="50" fill="#fff5e9" font-size="12">= 15 + 40 + 5</text>
+<rect x="460" y="10" width="180" height="50" rx="10" fill="#21845b"/><text x="550" y="32" fill="#fff" font-weight="bold">Carol · 70</text><text x="550" y="50" fill="#e2f7ec" font-size="12">= 40 + 10 + 20</text>
+<rect x="20" y="130" width="180" height="70" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="110" y="152" fill="#243d83" font-size="12.5">Alice holds</text><text x="110" y="176" fill="#243d83" font-weight="bold">25 + 40 + 10</text><text x="110" y="194" fill="#243d83" font-weight="bold">= 75</text>
+<rect x="240" y="130" width="180" height="70" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="330" y="152" fill="#a85e17" font-size="12.5">Bob holds</text><text x="330" y="176" fill="#a85e17" font-weight="bold">15 + 17 + 20</text><text x="330" y="194" fill="#a85e17" font-weight="bold">= 52</text>
+<rect x="460" y="130" width="180" height="70" rx="10" fill="#effaf4" stroke="#21845b"/><text x="550" y="152" fill="#176746" font-size="12.5">Carol holds</text><text x="550" y="176" fill="#176746" font-weight="bold">40 + 8 + 5</text><text x="550" y="194" fill="#176746" font-weight="bold">= 53</text>
+<rect x="150" y="236" width="360" height="54" rx="12" fill="#243d83"/><text x="330" y="259" fill="#fff" font-weight="bold">75 + 52 + 53 = 180 = 50 + 60 + 70</text><text x="330" y="279" fill="#dbe4ff" font-size="12.5">average = 180 ÷ 3 = 60</text>
+</g>
+<g stroke-width="1.6">
+<line x1="110" y1="62" x2="110" y2="126" stroke="#3157c8" marker-end="url(#mb)"/><line x1="140" y1="62" x2="300" y2="126" stroke="#3157c8" marker-end="url(#mb)"/><line x1="170" y1="62" x2="520" y2="126" stroke="#3157c8" marker-end="url(#mb)"/>
+<line x1="330" y1="62" x2="330" y2="126" stroke="#c87521" marker-end="url(#mo)"/><line x1="300" y1="62" x2="140" y2="126" stroke="#c87521" marker-end="url(#mo)"/><line x1="360" y1="62" x2="550" y2="126" stroke="#c87521" marker-end="url(#mo)"/>
+<line x1="550" y1="62" x2="580" y2="126" stroke="#21845b" marker-end="url(#mg)"/><line x1="500" y1="62" x2="80" y2="126" stroke="#21845b" marker-end="url(#mg)"/><line x1="520" y1="62" x2="360" y2="126" stroke="#21845b" marker-end="url(#mg)"/>
+<line x1="330" y1="202" x2="330" y2="232" stroke="#243d83" marker-end="url(#mb)"/>
+</g></svg>
+<table><tr><th></th><th>أليس (50)</th><th>بوب (60)</th><th>كارول (70)</th></tr>
+<tr><td>الحصة المحفوظة</td><td>25</td><td>15</td><td>40</td></tr>
+<tr><td>الحصص المرسلة</td><td>17 لبوب، 8 لكارول</td><td>40 لأليس، 5 لكارول</td><td>10 لأليس، 20 لبوب</td></tr>
+<tr><td>ما يعلنه</td><td>25+40+10 = <b>75</b></td><td>15+17+20 = <b>52</b></td><td>40+8+5 = <b>53</b></td></tr></table>
+<div class="note"><b>لماذا يعطي المجموع الصحيح؟</b> لأن كل رقم عشوائي <b>يُضاف مرة ويُطرح مرة</b>، فتختفي كلها، ويبقى مجموع الرواتب فقط.</div>
+<div class="good"><b>لماذا الخصوصية مضمونة؟</b> انظر من جهة بوب: يستلم من أليس رقماً عشوائياً، ومن كارول حصة من راتبها. لا يرى حصة أليس المحفوظة ولا رقمها الآخر. ما يراه <b>لا يمكن تمييزه</b> إحصائياً عن رقم عشوائي، فلا يعرف شيئاً عن راتب أليس. ونفس الكلام لكل طرف. فقط المجموع النهائي يكشف معلومة، وهذا ما اتفق عليه الجميع.</div>
+<div class="note"><b>هل يُستعمل في الواقع؟</b> نعم: في <b>بوسطن</b> استعمل أصحاب العمل MPC للمساهمة ببيانات الرواتب في دراسة على مستوى المدينة عن فجوة الأجور بين الجنسين. حصل المحللون على الإحصاءات الإجمالية، ولم تكشف أي شركة رواتبها.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">مثال الرواتب: مجموع بلا كشف</span></div><video controls preload="metadata" playsinline src="videos1011/part7.mp4"></video></div>
+</section>
+
+<section class="card"><h2>7. تاريخ مختصر — A Short History</h2>
+<p><b>مسألة المليونيرين لـ Yao (1982):</b> مليونيران يريدان معرفة من الأغنى دون أن يخبر أحدهما الآخر بثروته. أثبت Yao أن هذا ممكن، واخترع <b>الدارات المشفّرة (Garbled circuits)</b>، وهي فكرة ما زالت مستعملة. هذه أول مسألة MPC.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="الخط الزمني لتاريخ MPC">
+<line x1="30" y1="60" x2="630" y2="60" stroke="#3157c8" stroke-width="3"/>
+<g font-size="13" text-anchor="middle">
+<circle cx="60" cy="60" r="9" fill="#243d83"/><text x="60" y="38" fill="#243d83" font-weight="bold">1982</text><text x="60" y="88" fill="#334155">Yao</text><text x="60" y="106" fill="#64748b" font-size="11.5">2 parties</text>
+<circle cx="190" cy="60" r="9" fill="#243d83"/><text x="190" y="38" fill="#243d83" font-weight="bold">1987</text><text x="190" y="88" fill="#334155">GMW</text><text x="190" y="106" fill="#64748b" font-size="11.5">any function,</text><text x="190" y="122" fill="#64748b" font-size="11.5">many parties</text>
+<circle cx="320" cy="60" r="9" fill="#243d83"/><text x="320" y="38" fill="#243d83" font-weight="bold">1988</text><text x="320" y="88" fill="#334155">BGW</text><text x="320" y="106" fill="#64748b" font-size="11.5">secure vs unlimited</text><text x="320" y="122" fill="#64748b" font-size="11.5">computing power</text>
+<circle cx="450" cy="60" r="9" fill="#c87521"/><text x="450" y="38" fill="#a85e17" font-weight="bold">2012</text><text x="450" y="88" fill="#334155">SPDZ</text><text x="450" y="106" fill="#64748b" font-size="11.5">practical vs</text><text x="450" y="122" fill="#64748b" font-size="11.5">cheating parties</text>
+<circle cx="590" cy="60" r="9" fill="#21845b"/><text x="590" y="38" fill="#176746" font-weight="bold">Today</text><text x="590" y="88" fill="#334155">contacts · wallets</text><text x="590" y="106" fill="#64748b" font-size="11.5">joint machine</text><text x="590" y="122" fill="#64748b" font-size="11.5">learning</text>
+</g></svg>
+<div class="note"><b>فكّر:</b> MPC من 1982، فلماذا لم يُستعمل عملياً حتى العقد الثاني من الألفية؟<br><b>الجواب:</b> كان <b>بطيئاً جداً</b>: البروتوكولات الأولى تحتاج عملية تشفير ثقيلة لكل بوابة في الدارة، والحساب الواقعي فيه ملايين البوابات. في العقد الثاني ساعدت 3 أشياء: دارات مشفّرة أسرع، وبروتوكولات مثل SPDZ تقوم بالعمل المكلف <b>مسبقاً (Offline)</b> فيصبح الحساب الحقيقي <b>(Online)</b> رخيصاً، وعتاد أسرع.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 8</b><span class="vt">تاريخ مختصر: من Yao إلى اليوم</span></div><video controls preload="metadata" playsinline src="videos1011/part8.mp4"></video></div>
+</section>
+
+<section class="card"><h2>8. إلى أي حد نثق بالأطراف؟ — Two Adversary Models</h2>
+<table><tr><th></th><th>Semi-honest (أمين لكن فضولي)</th><th>Malicious (خبيث)</th></tr>
+<tr><td>السلوك</td><td>يتبع البروتوكول <b>بالضبط</b>، لكنه يدرس كل ما يراه ليحاول معرفة الأسرار</td><td>قد يفعل <b>أي شيء</b>: رسائل خاطئة، الانسحاب في المنتصف، تغيير مدخله، التحالف مع آخرين</td></tr>
+<tr><td>المطلوب من البروتوكول</td><td>ألا يكشف ما يراه شيئاً</td><td>حماية مدخلات الجميع رغم الغش؛ أقصى ما يفعله الغشاش هو <b>إيقاف الحساب</b></td></tr>
+<tr><td>الكلفة</td><td>أرخص</td><td>أغلى</td></tr>
+<tr><td>مثال</td><td>زملاء يحسبون متوسط الرواتب: فضوليون لكن يتبعون التعليمات</td><td>مفتاح بنك مقسّم على 5 خوادم: لو اختُرق خادم، سيغش المهاجم بكل طريقة</td></tr></table>
+<div class="note"><b>فكّر:</b> هل يمكن ترقية بروتوكول يقاوم الفضوليين فقط ليقاوم الغشاشين؟<br><b>الجواب:</b> نعم: نُلزم كل طرف بإرفاق <b>إثبات بالمعرفة الصفرية</b> أن كل رسالة حُسبت بشكل صحيح. الغشاش لا يستطيع إنتاج إثبات صحيح، فيلاحظ الأمناء ويتوقفون. هذا يصلح لأي بروتوكول لكنه مكلف، لذلك البروتوكولات العملية مثل SPDZ تستعمل فحوصاً أخف.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 9</b><span class="vt">Semi-honest و Malicious</span></div><video controls preload="metadata" playsinline src="videos1011/part9.mp4"></video></div>
+</section>
+
+<section class="card"><h2>9. الأدوات الأساسية — The Main Tools</h2>
+<h3>9.1 مشاركة الأسرار لـ Shamir — Shamir (t, n) Secret Sharing</h3>
+<p>السر يُقسَّم إلى <b>n</b> حصة، بحيث <b>أي t حصص</b> تعيد بناءه، لكن <b>t − 1</b> حصة لا تكشف شيئاً أبداً. السر مخفي كنقطة على كثير حدود عشوائي من الدرجة <b>t − 1</b>، وكل حصة نقطة أخرى عليه.</p>
+<div class="good"><b>أصغر حالة: t = 2، أي خط مستقيم.</b> السر = 7. نختار خطاً عشوائياً يمر بالنقطة (0, 7)، مثلاً <span class="en">f(x) = 7 + 2x</span>. نوزّع النقاط (1, 9) و(2, 11) و(3, 13). أي نقطتين تحددان الخط، والخط يقطع المحور العمودي عند 7. لكن نقطة واحدة مثل (1, 9) لا تفيد: لكل سر ممكن يوجد خط من (0, s) إلى (1, 9).</div>
+<svg viewBox="0 0 660 300" role="img" aria-label="مشاركة شامير بخط مستقيم">
+<line x1="80" y1="260" x2="620" y2="260" stroke="#334155" stroke-width="1.5" marker-end="url(#mb)"/><line x1="80" y1="260" x2="80" y2="20" stroke="#334155" stroke-width="1.5" marker-end="url(#mb)"/>
+<g font-size="12" fill="#64748b" text-anchor="middle"><text x="200" y="278">1</text><text x="320" y="278">2</text><text x="440" y="278">3</text><text x="615" y="278">x</text></g>
+<line x1="80" y1="190" x2="500" y2="70" stroke="#21845b" stroke-width="3"/>
+<line x1="80" y1="240" x2="200" y2="170" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="6 4"/><line x1="80" y1="120" x2="200" y2="170" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="80" cy="190" r="8" fill="#c44747"/><circle cx="200" cy="170" r="7" fill="#3157c8"/><circle cx="320" cy="150" r="7" fill="#3157c8"/><circle cx="440" cy="130" r="7" fill="#3157c8"/>
+<g font-size="13.5">
+<text x="92" y="210" fill="#a93434" font-weight="bold">secret (0, 7)</text>
+<text x="210" y="196" fill="#243d83" font-weight="bold">(1, 9)</text><text x="328" y="176" fill="#243d83" font-weight="bold">(2, 11)</text><text x="448" y="156" fill="#243d83" font-weight="bold">(3, 13)</text>
+<text x="450" y="60" fill="#176746" font-weight="bold">f(x) = 7 + 2x</text>
+<text x="230" y="40" fill="#64748b">one point alone: a line to any secret</text>
+<text x="230" y="58" fill="#64748b">fits (grey) → reveals nothing</text>
+</g></svg>
+<p><b>مثال الملف الأكبر (t = 3، n = 5):</b> السر 42، والقطع المكافئ <span class="en">f(x) = 42 + 7x + 3x²</span>. الحصص: <span class="en">f(1)=52، f(2)=68، f(3)=90، f(4)=118، f(5)=152</span>. أي 3 حصص تحدد القطع المكافئ، فنستخرج <span class="en">f(0) = 42</span> بالاستيفاء (Lagrange interpolation). أما حصتان فقط فيمر بهما قطع مكافئ لكل سر ممكن.</p>
+<div class="warn"><b>أمان معلوماتي (Information-theoretic):</b> هذا الأمان لا يعتمد على قوة الحاسوب. حتى مهاجم بموارد غير محدودة لا يتعلم شيئاً من t − 1 حصة.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 10</b><span class="vt">مشاركة الأسرار لـ Shamir</span></div><video controls preload="metadata" playsinline src="videos1011/part10.mp4"></video></div>
+<h3>9.2 الدارات المشفّرة والنقل الغافل — Garbled Circuits &amp; Oblivious Transfer</h3>
+<p><b>الدارات المشفّرة (Yao):</b> أليس تحوّل الحساب إلى دارة من بوابات منطقية بسيطة، وتقفل كل بوابة: لكل سلك تخترع <b>علامتين عشوائيتين</b> (واحدة تعني 0 وأخرى تعني 1)، وتشفّر جدول الصدق لكل بوابة بها. بوب يستلم الدارة المقفلة وعلامات المدخلات، ويفتح <b>صفاً واحداً</b> في كل بوابة. يحصل على النتيجة النهائية، لكنه لا يعرف معنى العلامات الوسيطة، ولا يرى مدخل أليس أبداً.</p>
+<svg viewBox="0 0 660 230" role="img" aria-label="بوابة AND مقفلة بأربعة صناديق">
+<g font-size="13.5" text-anchor="middle">
+<text x="330" y="22" fill="#243d83" font-weight="bold" font-size="15">one locked AND gate · 4 shuffled boxes</text>
+<rect x="20" y="42" width="140" height="80" rx="10" fill="#f1f1f1" stroke="#9aa3b5"/><text x="90" y="72" fill="#64748b">🔒 box</text><text x="90" y="96" fill="#64748b" font-size="12">opens with (1,0)</text>
+<rect x="180" y="42" width="140" height="80" rx="10" fill="#effaf4" stroke="#21845b" stroke-width="2.5"/><text x="250" y="72" fill="#176746" font-weight="bold">🔓 opened</text><text x="250" y="96" fill="#176746" font-size="12">(1,1) → output label</text>
+<rect x="340" y="42" width="140" height="80" rx="10" fill="#f1f1f1" stroke="#9aa3b5"/><text x="410" y="72" fill="#64748b">🔒 box</text><text x="410" y="96" fill="#64748b" font-size="12">opens with (0,0)</text>
+<rect x="500" y="42" width="140" height="80" rx="10" fill="#f1f1f1" stroke="#9aa3b5"/><text x="570" y="72" fill="#64748b">🔒 box</text><text x="570" y="96" fill="#64748b" font-size="12">opens with (0,1)</text>
+<rect x="160" y="160" width="340" height="56" rx="12" fill="#243d83"/><text x="330" y="184" fill="#fff" font-weight="bold">Bob holds exactly 1 label per input</text><text x="330" y="204" fill="#dbe4ff" font-size="12.5">→ opens exactly 1 box → learns only the output label</text>
+</g>
+<line x1="280" y1="158" x2="255" y2="126" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+<p><b>النقل الغافل (Oblivious Transfer — OT):</b> بوب يحتاج علامات بتات مدخله <b>دون أن تعرف أليس</b> ما هي بتاته. عند أليس رسالتان <span class="en">m<sub>0</sub>, m<sub>1</sub></span>، وبوب يختار إحداهما ببت سري <span class="en">b</span>، فيستلم <span class="en">m<sub>b</sub></span> فقط، وأليس لا تعرف <span class="en">b</span>. اسمه "غافل" لأن أليس لا تعرف أي رسالة أخذ بوب.</p>
+<svg viewBox="0 0 660 180" role="img" aria-label="النقل الغافل كظرفين">
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="30" width="200" height="120" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="120" y="56" fill="#243d83" font-weight="bold">Alice</text>
+<rect x="40" y="72" width="70" height="56" rx="6" fill="#fff" stroke="#3157c8"/><text x="75" y="106" fill="#243d83" font-weight="bold">✉ m₀</text>
+<rect x="130" y="72" width="70" height="56" rx="6" fill="#fff" stroke="#3157c8"/><text x="165" y="106" fill="#243d83" font-weight="bold">✉ m₁</text>
+<rect x="440" y="30" width="200" height="120" rx="12" fill="#effaf4" stroke="#21845b"/><text x="540" y="56" fill="#176746" font-weight="bold">Bob · secret bit b</text><text x="540" y="92" fill="#176746" font-weight="bold">gets only m_b</text><text x="540" y="118" fill="#334155" font-size="12.5">never sees the other</text>
+<text x="330" y="80" fill="#3157c8" font-size="13">picks one envelope</text>
+<text x="330" y="160" fill="#a93434" font-weight="bold">Alice does not learn which one Bob took</text>
+</g>
+<line x1="222" y1="90" x2="436" y2="90" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+</section>
+
+<section class="card"><h2>10. لبنتان إضافيتان — Two More Building Blocks</h2>
+<h3>التشفير المتماثل الشكل: الحساب على بيانات مقفلة — Homomorphic Encryption</h3>
+<p>بعض أنظمة التشفير تسمح بالحساب مباشرة على النصوص المشفرة. مع نظام جمعي مثل <b>Paillier</b>: <b>ضرب</b> نصّين مشفرين يعطي تشفير <b>مجموع</b> العددين. وفي MPC يكون مفتاح فك التشفير مقسّماً أيضاً (مثل Shamir)، فلا يستطيع خادم واحد فك التشفير وحده.</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="عد الأصوات على بطاقات مشفرة">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="120" height="40" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="35" fill="#243d83" font-weight="bold">Enc(1)</text>
+<rect x="10" y="64" width="120" height="40" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="89" fill="#243d83" font-weight="bold">Enc(0)</text>
+<rect x="10" y="118" width="120" height="40" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="143" fill="#243d83" font-weight="bold">Enc(1)</text>
+<rect x="210" y="54" width="170" height="60" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="295" y="80" fill="#a85e17" font-weight="bold">multiply ciphertexts</text><text x="295" y="100" fill="#a85e17" font-size="12.5">= Enc(1 + 0 + 1)</text>
+<rect x="450" y="40" width="200" height="88" rx="12" fill="#243d83"/><text x="550" y="68" fill="#fff" font-weight="bold">servers decrypt</text><text x="550" y="88" fill="#dbe4ff" font-size="12.5">only the total</text><text x="550" y="112" fill="#ffd666" font-weight="bold">2 votes in favour</text>
+</g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="132" y1="30" x2="206" y2="70" marker-end="url(#mb)"/><line x1="132" y1="84" x2="206" y2="84" marker-end="url(#mb)"/><line x1="132" y1="138" x2="206" y2="98" marker-end="url(#mb)"/><line x1="382" y1="84" x2="446" y2="84" marker-end="url(#mb)"/></g>
+</svg>
+<p class="caption">النتيجة معروفة، ولا تُفتح أي بطاقة تصويت فردية أبداً.</p>
+<h3>الإثباتات بالمعرفة الصفرية: إثبات الأمانة — Zero-Knowledge Proofs</h3>
+<p>في MPC تسمح لطرف أن يثبت أنه اتبع القواعد (مثلاً: بطاقته صحيحة، أو له حق التصويت) دون كشف السر نفسه. وهي <b>السبب الرئيسي</b> في أن البروتوكولات الآمنة ضد الغشاشين أغلى من الآمنة ضد الفضوليين فقط.</p>
+<div class="warn"><b>فكّر:</b> طالب يقترح اختصاراً: الكل يشفّر مدخله لخادم واحد، يفك التشفير، يحسب، وينشر النتيجة فقط. ما المشكلة؟<br><b>الجواب:</b> ذلك الخادم يرى كل المدخلات بوضوح، فكل شيء يعتمد على أن يكون أميناً ولا يُخترق ولا يُجبر قانونياً ولا ينحاز. الاختصار يعيد <b>الطرف الثالث الموثوق</b> الذي جاء MPC ليلغيه. في MPC لا يرى أي طرف وحده المدخلات.</div>
+<h3>10.1 أي أداة لأي مهمة؟</h3>
+<table><tr><th>الأداة</th><th>ماذا تفعل</th><th>الاستعمال المعتاد</th></tr>
+<tr><td><b>Secret sharing</b></td><td>تقسّم السر لقطع، وعدد عتبة منها يعيد بناءه</td><td>المجاميع، حماية المفاتيح، محافظ العتبة</td></tr>
+<tr><td><b>Garbled circuits</b></td><td>تسمح لطرفين بتقييم دارة مقفلة</td><td>المقارنات، قرارات نعم/لا بين طرفين</td></tr>
+<tr><td><b>Oblivious transfer</b></td><td>تعطي رسالة من اثنتين دون كشف الاختيار</td><td>إيصال علامات مدخل بوب في الدارات المشفرة</td></tr>
+<tr><td><b>Homomorphic encryption</b></td><td>تحسب على بيانات مشفرة</td><td>عدّ الأصوات، التجميع المشفّر</td></tr>
+<tr><td><b>Zero-knowledge proofs</b></td><td>تثبت أن خطوة نُفذت صحيحاً دون كشف المدخل</td><td>كشف الغشاشين في MPC الآمن ضد الخبيث</td></tr></table>
+<div class="good"><b>مسألة المليونيرين بالأدوات:</b> نبني دارة صغيرة تقارن عددين وتعطي بتاً واحداً ("أليس أغنى" أو لا). أليس تشفّر الدارة، وبوب يأخذ علامات ثروته بالنقل الغافل، ثم يقيّم الدارة. الشيء الوحيد الذي يعرفانه هو <b>البت الواحد</b> الناتج.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 11</b><span class="vt">الدارات المشفّرة، النقل الغافل، والتشفير المتماثل</span></div><video controls preload="metadata" playsinline src="videos1011/part11.mp4"></video></div>
+</section>
+
+<section class="card"><h2>11. MPC والبلوكشين معاً — MPC and Blockchain Together</h2>
+<h3>توقيعات العتبة للمحافظ — Threshold Signatures</h3>
+<svg viewBox="0 0 660 210" role="img" aria-label="توقيع العتبة 3 من 5">
+<g font-size="13.5" text-anchor="middle">
+<text x="330" y="20" fill="#243d83" font-weight="bold" font-size="15">exchange key split into 5 shares on 5 servers</text>
+<g fill="#21845b"><rect x="20" y="40" width="100" height="50" rx="9"/><rect x="140" y="40" width="100" height="50" rx="9"/><rect x="260" y="40" width="100" height="50" rx="9"/></g>
+<g fill="#c44747"><rect x="420" y="40" width="100" height="50" rx="9"/><rect x="540" y="40" width="100" height="50" rx="9"/></g>
+<g fill="#fff" font-weight="bold"><text x="70" y="70">Server 1</text><text x="190" y="70">Server 2</text><text x="310" y="70">Server 3</text><text x="470" y="70">Server 4</text><text x="590" y="70">Server 5</text></g>
+<text x="530" y="112" fill="#a93434" font-size="12.5" font-weight="bold">hacked 2 servers → gets nothing</text>
+<rect x="110" y="132" width="200" height="58" rx="11" fill="#effaf4" stroke="#21845b"/><text x="210" y="156" fill="#176746" font-weight="bold">any 3 run MPC</text><text x="210" y="176" fill="#176746" font-size="12.5">full key never in one place</text>
+<rect x="380" y="132" width="250" height="58" rx="11" fill="#243d83"/><text x="505" y="156" fill="#fff" font-weight="bold">signature on blockchain</text><text x="505" y="176" fill="#dbe4ff" font-size="12.5">checked publicly</text>
+</g>
+<g stroke="#21845b" stroke-width="1.8"><line x1="70" y1="92" x2="170" y2="128" marker-end="url(#mg)"/><line x1="190" y1="92" x2="200" y2="128" marker-end="url(#mg)"/><line x1="310" y1="92" x2="240" y2="128" marker-end="url(#mg)"/><line x1="312" y1="161" x2="376" y2="161" marker-end="url(#mg)"/></g>
+</svg>
+<p><b>تصويت سري بنتيجة علنية:</b> الناخبون يشفّرون بطاقاتهم، وعدة خوادم تعدّها معاً بـ MPC دون رؤية أي صوت فردي. النتيجة و<b>إثبات صحة العدّ</b> يُنشران على السلسلة، فأي أحد يستطيع التحقق، لكن لا أحد يرى كيف صوّت شخص ما.</p>
+<div class="note"><b>فكّر:</b> البلوكشين علني و MPC يخفي البيانات، فلماذا نستعمل الاثنين؟<br><b>الجواب:</b> يحلّان مشكلتين مختلفتين. البلوكشين يعطي <b>الاتفاق</b>: الجميع يرى نفس النتيجة ولا يمكن تغييرها لاحقاً. و MPC يعطي <b>الخصوصية</b>: لا أحد مضطر لكشف مدخله. معاً: النتيجة قابلة للتحقق والمدخلات سرية.</div>
+</section>
+
+<section class="card"><h2>12. تطبيقات أخرى — Other Applications</h2>
+<div class="grid">
+<div class="mini"><b>Private set intersection</b><br>طرفان يجدان العناصر المشتركة دون كشف الباقي. مثال: تطبيق مراسلة يعرف أي جهات اتصالك تستعمله، دون معرفة قائمتك كاملة.</div>
+<div class="mini"><b>Joint machine learning</b><br>عدة مستشفيات تدرّب نموذجاً واحداً، وتحديثات التعلم مقسّمة سرياً، فالخادم يرى مجموعها فقط لا مرضى أي مستشفى.</div>
+<div class="mini"><b>Secure auctions</b><br>يُحسب الفائز والسعر دون أن يرى أحد، ولا حتى منظّم المزاد، العروض الخاسرة.</div>
+</div>
+<div class="note"><b>لماذا تقاطع المجموعات الخاص صعب بدون MPC؟</b> بدونه هناك خياران فقط: طرف يرسل قائمته كاملة للآخر (فيخسر خصوصيته)، أو الاثنان يرسلان لطرف ثالث (فيعرف كل شيء). مع MPC: كل طرف يشفّر قائمته، تُتبادل القوائم وتُشفّر <b>مرة ثانية</b>، فالعنصر الموجود في القائمتين ينتهي بنفس <b>التشفير المزدوج</b>. والعناصر الموجودة في قائمة واحدة لا تطابق شيئاً، فلا تكشف شيئاً.</div>
+<div class="good"><b>ما الفرق بين MPC والتشفير العادي؟</b> التشفير يحمي البيانات وهي <b>مخزّنة أو مرسلة</b>، من الغرباء. و MPC يحمي البيانات وهي <b>مستعملة في حساب</b>، حتى من الأطراف الذين يحسبون. التشفير يدافع عن السر ضد المتنصّت، و MPC يدافع عنه ضد من يحسبون به.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 12</b><span class="vt">توقيعات العتبة وتطبيقات MPC</span></div><video controls preload="metadata" playsinline src="videos1011/part12.mp4"></video></div>
+<h3>نقاط يجب تذكّرها — Key Points</h3>
+<ul>
+<li>MPC يحمي <b>الحساب</b>: المدخلات سرية حتى عن باقي المشاركين.</li>
+<li>النتيجة <b>دقيقة</b>، ولا يُكشف شيء أكثر من النتيجة نفسها.</li>
+<li>الحصص تبدو <b>عشوائية</b>، فقليل منها لا يكشف شيئاً.</li>
+<li>مقاومة الفضوليين سهلة؛ الغشاشون يحتاجون إثباتات أو فحوصاً إضافية.</li>
+<li>MPC يعطي الخصوصية، والبلوكشين يعطي الاتفاق والتحقق العلني.</li>
+</ul>
+<h3>جرّب بنفسك — Try It Yourself</h3>
+<ol>
+<li>أعد مثال الرواتب بالرواتب 40 و55 و85 وبأرقامك العشوائية الخاصة، وتأكد أن المجاميع الثلاثة المعلنة مجموعها 180.</li>
+<li>Shamir مع t = 2: الحصتان (1, 12) و(3, 20). أوجد الخط وأعط السر. <b>(الجواب من الملف: f(x) = 8 + 4x، والسر = 8.)</b></li>
+<li>لماذا جسر القفل والسك هدف أفضل للمخترقين من محفظة مستخدم واحد؟ <b>(تلميح من القسم 2: كل العملات المقفلة في مكان واحد، يحرسه عدد قليل من العقد.)</b></li>
+</ol>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Interoperability</td><td>جعل السلاسل المعزولة تعمل معاً؛ المطلوب: Verifiability + Atomicity.</td></tr>
+<tr><td>Bridge (lock &amp; mint)</td><td>قفل على A، سكّ wETH على B؛ للرجوع حرق ثم فك القفل (تذكرة المعاطف).</td></tr>
+<tr><td>خطر الجسور</td><td>كل العملات في عقد واحد: Ronin 625، Poly 611، Wormhole 320، Nomad 190 مليون دولار.</td></tr>
+<tr><td>Atomic swap (HTLC)</td><td>سر s وبصمته H(s)؛ الأخذ يكشف s؛ المهل الزمنية تعيد المال.</td></tr>
+<tr><td>IBC · XCM · LayerZero · ZK</td><td>عميل خفيف · أمان مشترك · أوراكل + مرحِّل · إثبات تشفيري.</td></tr>
+<tr><td>Interop trilemma</td><td>Trustlessness · Extensibility · Generality: كل حل يخسر واحداً.</td></tr>
+<tr><td>صعوبات</td><td>نهائية مختلفة (60 د / 15 د / ثوانٍ) · UTXO مقابل الحسابات · إجماع مختلف.</td></tr>
+<tr><td>MPC</td><td>حساب f على مدخلات سرية: Correctness · Privacy · Independence.</td></tr>
+<tr><td>3 phases</td><td>Share → Compute → Reveal.</td></tr>
+<tr><td>Additive sharing</td><td>رواتب 50، 60، 70 ← إعلان 75، 52، 53 ← 180، المتوسط 60؛ بوسطن.</td></tr>
+<tr><td>History</td><td>Yao 1982 · GMW 1987 · BGW 1988 · SPDZ 2012؛ تأخر لأنه كان بطيئاً.</td></tr>
+<tr><td>Semi-honest / Malicious</td><td>يتبع البروتوكول ويتجسس / يفعل أي شيء؛ الترقية بإثباتات ZK.</td></tr>
+<tr><td>Shamir (t, n)</td><td>t حصص تبني السر، t − 1 لا تكشف شيئاً؛ أمان معلوماتي.</td></tr>
+<tr><td>Garbled circuits + OT</td><td>بوابات مقفلة، صندوق واحد يُفتح؛ ظرف واحد دون معرفة أليس.</td></tr>
+<tr><td>Homomorphic (Paillier)</td><td>ضرب المشفّرات = تشفير المجموع؛ عدّ الأصوات.</td></tr>
+<tr><td>MPC + blockchain</td><td>محفظة عتبة 3 من 5 · تصويت سري بنتيجة علنية.</td></tr>
+<tr><td>Applications</td><td>تقاطع المجموعات الخاص · تعلّم آلي مشترك · مزادات آمنة.</td></tr>
+<tr><td>MPC مقابل التشفير</td><td>التشفير يحمي البيانات المخزّنة والمرسلة؛ MPC يحميها أثناء الحساب.</td></tr></table>
+<div class="good"><b>طريقة المراجعة:</b> ركّز على المقارنات: <b>الجسر</b> مقابل <b>المبادلة الذرّية</b>، <b>الفضولي</b> مقابل <b>الخبيث</b>، <b>Shamir</b> مقابل <b>الدارات المشفّرة</b>، و<b>MPC</b> مقابل <b>التشفير العادي</b>. وأعد حساب مثال الرواتب ومثال Shamir بيدك.</div>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 10–11 الأصلي: Session 10–11 — Interoperability &amp; Secure Multi-Party Computation I.</footer>
+</body></html>
