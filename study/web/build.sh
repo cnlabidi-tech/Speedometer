@@ -11,4 +11,7 @@ for f in "$OUT"/s/*.html; do
   # load a video only when it is played (a page has 10+ videos), show a still image until then
   perl -pi -e 's#preload="metadata" playsinline src="([^"]+)\.mp4"#preload="none" playsinline poster="$1.jpg" src="$1.mp4"#g' "$f"
 done
+# browsers keep pages up to 10 minutes; a version tag on the lesson links makes them load the new copy after each update
+V=$(git rev-parse --short HEAD 2>/dev/null || date +%s)
+sed -i -E "s#(d|r):\"(s/[a-z0-9_]+\.html)\"#\1:\"\2?v=$V\"#g" "$OUT"/index.html
 echo "web version built in $OUT"
