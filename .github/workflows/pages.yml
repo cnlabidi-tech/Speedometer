@@ -1,0 +1,31 @@
+name: Study web version
+on:
+  push:
+    branches: [main]
+    paths: ['study/src/main/assets/**', 'study/web/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash study/web/build.sh "$GITHUB_WORKSPACE/_site"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: d
+        uses: actions/deploy-pages@v4
+  zip:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash study/web/build.sh "$GITHUB_WORKSPACE/_site" && (cd _site && zip -q -r -0 ../Study_web.zip .)
+      - uses: softprops/action-gh-release@v2
+        with: { tag_name: study-web, name: Study (web), files: Study_web.zip, make_latest: false }
