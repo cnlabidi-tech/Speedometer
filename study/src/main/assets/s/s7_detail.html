@@ -4,7 +4,8 @@
 
 :root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
 
-</style></head><body>
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
 <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
@@ -46,6 +47,7 @@
 </svg>
 <p class="caption">المستخدم يتعامل دائماً مع عنوان الوكيل، والوكيل يحوّل الطلب إلى نسخة الكود الحالية. لإصلاح خطأ نبدّل النسخة. الحل الآخر: نشر نسخة جديدة ونقل المستخدمين إليها.</p>
 <div class="note"><b>التوتر الأساسي:</b> عدم القابلية للتغيير (Immutability) خاصية أساسية في البلوكشين، لكنها تتعارض مع الحاجة لإصلاح الأخطاء.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">ما هو العقد الذكي؟ The DAO والترقية</span></div><video controls preload="metadata" playsinline src="videos/part1.mp4"></video></div>
 </section>
 
 <section class="card"><h2>2. خصائص العقود الذكية — Characteristics</h2>
@@ -77,6 +79,7 @@
 <tr><td>مقاوم للرقابة (Censorship-resistant)</td><td>غاز مرتفع للمنطق المعقد</td></tr>
 <tr><td>عام وقابل للتدقيق</td><td>لا تعديل إلا بنمط ترقية مبني مسبقاً</td></tr></table>
 <div class="warn"><b>مثال: bZx (فبراير 2020).</b> استعمل المهاجمون <span class="en">flash loans</span> (قروض تُسدَّد داخل نفس المعاملة) للتلاعب بأوراكل السعر، واستخرجوا حوالي <b>مليون دولار</b>. العقود نفّذت كودها "بشكل صحيح"، لكن منطق الكود كان قابلاً للاستغلال. لهذا صار <b>التدقيق (Audit)</b> من شركات مثل OpenZeppelin و Trail of Bits إجراءً معتاداً قبل نشر العقود عالية القيمة.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">الخصائص وكيف يُنفَّذ العقد، و bZx</span></div><video controls preload="metadata" playsinline src="videos/part2.mp4"></video></div>
 </section>
 
 <section class="card"><h2>3. مقدمة في Solidity</h2>
@@ -101,6 +104,7 @@
 <text x="495" y="64" fill="#a85e17">setMessage(_msg)</text><text x="495" y="88" fill="#334155" font-size="13">needs a transaction</text><text x="495" y="108" fill="#334155" font-size="13">every node executes it</text><text x="495" y="128" fill="#a85e17" font-weight="bold">costs gas</text>
 </g></svg>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">تشريح عقد Solidity: القراءة مقابل الكتابة</span></div><video controls preload="metadata" playsinline src="videos/part3.mp4"></video></div>
 <h3>3.2 أنواع البيانات — Data Types</h3>
 <table><tr><th>النوع</th><th>المعنى</th></tr>
 <tr><td><span class="en">uint8</span></td><td>عدد صحيح موجب، 8 بت: من 0 إلى 255</td></tr>
@@ -114,6 +118,7 @@
 <div class="warn"><b>انتبه:</b> <span class="en">private</span> يخفي المتغير عن <b>العقود الأخرى</b> فقط، لكنه <b>مقروء على السلسلة</b> لأي أحد. لا تضع أسراراً في العقد.</div>
 <div class="note"><b>لماذا uint256 افتراضياً؟</b> لأن حجم الكلمة الأساسية في الـ EVM هو 256 بت. الأنواع الأصغر لا توفّر غازاً لمتغير واحد، بل تفيد فقط عند جمع عدة متغيرات في خانة تخزين واحدة داخل <span class="en">struct</span>. ولا توجد أعداد عشرية (Floating-point) لأن الإجماع يحتاج حساباً حتمياً تماماً.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">أنواع البيانات والرؤية، و private</span></div><video controls preload="metadata" playsinline src="videos/part4.mp4"></video></div>
 <h3>3.3 العمليات الحسابية وحماية الفيض — Overflow</h3>
 <table><tr><th>العملية</th><th>النتيجة</th><th>ملاحظة</th></tr>
 <tr><td><span class="en">7 / 2</span></td><td>3</td><td>قسمة صحيحة، لا 3.5</td></tr>
@@ -134,6 +139,7 @@
 </svg>
 <div class="warn"><b>مثال: BeautyChain BEC (أبريل 2018).</b> الدالة <span class="en">batchTransfer</span> ضربت عدد المستلمين في المبلغ لكل مستلم، ففاض الناتج وصار 0. فنجح فحص رصيد المرسل، بينما حصل كل مستلم على مبلغ ضخم، وأوقفت المنصات تداول الرمز. العقود القديمة كانت تستعمل مكتبة <span class="en">SafeMath</span> لإضافة الفحوص يدوياً.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">الحساب والفيض، وحادثة BEC</span></div><video controls preload="metadata" playsinline src="videos/part5.mp4"></video></div>
 <h3>3.4 البنى والمصفوفات والربط — Structs, Arrays, Mappings</h3>
 <div class="grid">
 <div class="mini"><b>struct</b><br>نوع مركّب، مثل <span class="en">Voter</span> فيه: هل صوّت، رقم الصوت، المفوَّض.</div>
@@ -158,6 +164,7 @@
 </svg>
 <p>الخطوات: تحقق من رصيد المرسل، اطرح من خانته، أضف إلى خانة المستلم. ويتابع العقد أيضاً <span class="en">totalSupply</span>، ويطلق حدث <span class="en">Transfer</span>. وجدول الموافقات ربط متداخل: <span class="en">mapping(address =&gt; mapping(address =&gt; uint256))</span>.</p>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">Struct و Array و Mapping، و ERC-20</span></div><video controls preload="metadata" playsinline src="videos/part6.mp4"></video></div>
 <h3>3.5 الدوال والرؤية والمعدِّلات — Modifiers</h3>
 <p><b>المعدِّل (Modifier):</b> فحص شرط قابل لإعادة الاستعمال. الرمز <span class="en">_;</span> هو مكان جسم الدالة: يُنفَّذ فقط إذا نجح الفحص.</p>
 <svg viewBox="0 0 660 170" role="img" aria-label="تسلسل فحوص المعدلات قبل جسم الدالة">
@@ -182,6 +189,7 @@
 </ul>
 <div class="note"><b>مثال:</b> منصات مثل Dune Analytics و The Graph تفهرس أحداث <span class="en">Swap</span> التي تطلقها Uniswap، لتبني لوحات التداول ورسوم الأسعار دون تخزين أي شيء إضافي على البلوكشين.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">msg.sender و Modifiers و Events</span></div><video controls preload="metadata" playsinline src="videos/part7.mp4"></video></div>
 <h3>3.7 استقبال الإيثر — payable و receive</h3>
 <ul>
 <li><span class="en">payable</span>: الدالة تستطيع استقبال الإيثر.</li>
@@ -202,6 +210,7 @@
 </svg>
 <div class="warn"><b>من يقرر أن المنتج وصل فعلاً؟</b> العقد لا يستطيع التحقق من العالم الحقيقي، فهذه <b>مشكلة الأوراكل</b> مرة أخرى. يجب أن يؤكد طرف ثالث (حَكَم Arbiter) التسليم على السلسلة قبل تحرير المال. هذا يضيف ثقة في الحَكَم. والتحكيم اللامركزي مثل <span class="en">Kleros</span> (محلّفون يُحفَّزون بالرموز) يقلّل هذه الثقة، لكنه يضيف تعقيداً ولا يناسب كل النزاعات.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 8</b><span class="vt">payable والضمان ومشكلة الحَكَم</span></div><video controls preload="metadata" playsinline src="videos/part8.mp4"></video></div>
 <h3>3.8 الحلقات والغاز — Loops and Gas</h3>
 <p>حلقة <span class="en">for</span> على مصفوفة متغيرة الحجم تكبر كلفتها مع حجم المصفوفة. إذا كبرت كثيراً <b>تتجاوز حد غاز الكتلة</b> فتفشل المعاملة دائماً، وتتعطل الدالة <b>للأبد</b>. ويستطيع المهاجم تضخيم المصفوفة (مثل قائمة استرداد) عمداً.</p>
 <svg viewBox="0 0 660 190" role="img" aria-label="الدفع للجميع مقابل السحب الفردي">
@@ -222,6 +231,7 @@
 </svg>
 <div class="good"><b>الحلول:</b> استعمال <span class="en">mapping</span> للبحث بكلفة ثابتة O(1)، أو تقسيم العمليات الكبيرة إلى دفعات، أو نمط <b>Pull over Push</b>: كل مستخدم يسحب أمواله بنفسه بدل التوزيع على الجميع دفعة واحدة.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 9</b><span class="vt">الحلقات والغاز: Pull مقابل Push</span></div><video controls preload="metadata" playsinline src="videos/part9.mp4"></video></div>
 <h3>3.9 جمع كل شيء: رمز بسيط — Minimal Token</h3>
 <p>عقد الرمز هو "Hello World" الخاص بـ Solidity. مثال الملف <span class="en">SimpleToken</span> فيه:</p>
 <ul>
@@ -231,6 +241,7 @@
 </ul>
 <div class="note">هذا <b>جوهر</b> ERC-20 فقط. المعيار الكامل يحتاج أيضاً: <span class="en">symbol · decimals · approve · allowance · transferFrom</span>.</div>
 <div class="warn"><b>والخصوصية؟</b> كل الأرصدة <b>عامة بالكامل</b>: أي أحد يستدعي <span class="en">balanceOf(addr)</span> لأي عنوان، ويتتبع كل تحويل في تاريخ أحداث <span class="en">Transfer</span>. لذلك تستعمل الأنظمة الخاصة (Zcash، و RingCT في Monero، و Aztec) تقنيات مثل <span class="en">Pedersen commitments</span> و <span class="en">zero-knowledge proofs</span> لإخفاء المبالغ والأطراف.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 10</b><span class="vt">الرمز البسيط والخصوصية</span></div><video controls preload="metadata" playsinline src="videos/part10.mp4"></video></div>
 </section>
 
 <section class="card"><h2>ورقة المراجعة السريعة</h2>

@@ -57,7 +57,7 @@ const S=[
   d:"s/s6_detail.html",r:"s/s6_remind.html",dl:"الملخص التفصيلي",rl:"الملخص المختصر"},
  {id:"s7",n:"7",t:"العقود الذكية 1",en:"Smart Contracts & DApps I",
   topics:"تعريف العقد الذكي، خصائصه، أساسيات لغة سوليديتي، الصلاحيات، الأحداث، الحلقات والغاز",
-  d:"s/s7_detail.html",r:"s/s7_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع"},
+  d:"s/s7_detail.html",r:"s/s7_remind.html",dl:"الملخص التفصيلي",v:"مع 10 فيديوهات شرح",rl:"التذكير السريع"},
  {id:"s89",n:"8-9",t:"التطبيقات والأمان والخصوصية",en:"dApps, Security & Privacy",
   topics:"التطبيقات اللامركزية، التمويل اللامركزي، صانع السوق الآلي، الثغرات الأمنية، الخصوصية",
   d:"s/s89_detail.html",r:"s/s89_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع"}
@@ -72,7 +72,7 @@ function render(){
     const c=document.createElement("div");c.className="card"+(done[s.id]?" done":"");
     c.innerHTML=`<div class="top"><div class="num">${s.n}</div><div><h2>الحصة ${s.n}: ${s.t}</h2><span class="en">${s.en.replace("&","&amp;")}</span></div></div>
     <div class="topics">${s.topics}</div>
-    <div class="row"><a class="btn d" href="${s.d}" data-l="${s.id}|d">${s.dl}<small>للفهم أول مرة</small></a>
+    <div class="row"><a class="btn d" href="${s.d}" data-l="${s.id}|d">${s.dl}<small>${s.v?"▶ "+s.v:"للفهم أول مرة"}</small></a>
     <a class="btn r" href="${s.r}" data-l="${s.id}|r">${s.rl}<small>للمراجعة السريعة</small></a></div>
     <label class="chk"><input type="checkbox" ${done[s.id]?"checked":""} data-id="${s.id}"> أنهيت مراجعة هذه الحصة</label>`;
     list.appendChild(c);
