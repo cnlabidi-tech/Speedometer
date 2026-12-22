@@ -2,7 +2,7 @@ name: Study web version
 on:
   push:
     branches: [main]
-    paths: ['study/src/main/assets/**', 'study/web/**', '.github/workflows/pages.yml']
+    paths: ['study/src/main/assets/**', 'study/web/**', 'security/src/main/assets/**', 'security/web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
-      - run: bash study/web/build.sh "$GITHUB_WORKSPACE/_site"
+      - run: bash study/web/build.sh "$GITHUB_WORKSPACE/_site" && bash security/web/build.sh "$GITHUB_WORKSPACE/_site/security"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
@@ -29,3 +29,11 @@ jobs:
       - run: bash study/web/build.sh "$GITHUB_WORKSPACE/_site" && (cd _site && zip -q -r -0 ../Study_web.zip .)
       - uses: softprops/action-gh-release@v2
         with: { tag_name: study-web, name: Study (web), files: Study_web.zip, make_latest: false }
+  zip-security:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash security/web/build.sh "$GITHUB_WORKSPACE/_sec" && (cd _sec && zip -q -r -0 ../Security_web.zip .)
+      - uses: softprops/action-gh-release@v2
+        with: { tag_name: security-web, name: Security (web), files: Security_web.zip, make_latest: false }

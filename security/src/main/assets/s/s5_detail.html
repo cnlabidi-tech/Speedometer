@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 5 | Cryptography IV</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 5</h1><p>Cryptography IV: Specialized Cryptographic Techniques — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">هذه الحصة تُغلق كتلة التشفير (الحصص 2 إلى 5) بأربع تقنيات خاصة لا تدخل بسهولة تحت "التشفير" أو "التوقيع" فقط.</p>
+<div class="grid">
+<div class="mini"><b>1 · <bdi>One-Time Pad</bdi></b><br>سرية تامة، أقوى من كل ما درسناه.</div>
+<div class="mini"><b>2 · Watermarking &amp; Steganography</b><br>إخفاء المعلومة، لا حمايتها فقط.</div>
+<div class="mini"><b>3 · <bdi>White-box crypto</bdi></b><br>حماية المفتاح حتى لو تحكّم المهاجم في بيئة التنفيذ.</div>
+<div class="mini"><b>4 · <bdi>Post-quantum</bdi></b><br>تحضير الأنظمة للحواسيب الكمومية.</div>
+</div></section>
+
+<section class="card"><h2>1. الوسادة لمرة واحدة — <bdi>The One-Time Pad</bdi> (OTP)</h2>
+<p class="lead">لرسالة <span class="en">m</span> طولها n بت، نختار مفتاحاً <b>عشوائياً حقاً</b> <span class="en">k</span> بنفس الطول، ويُستعمل <b>مرة واحدة فقط</b>.</p>
+<div class="note" style="text-align:center;font-size:18px"><span class="en">c = m ⊕ k</span> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="en">m = c ⊕ k</span></div>
+<p><b>السرية التامة (Perfect Secrecy) — Shannon:</b> رؤية النص المشفر لا تعطي الخصم، ولو كانت قدرته الحسابية <b>غير محدودة</b>، أي معلومة عن النص الأصلي: <span class="en">Pr[M = m | C = c] = Pr[M = m]</span>. أثبت Shannon أن OTP يحقق هذا بشرط أن يكون المفتاح عشوائياً حقاً، وبطول الرسالة، ويُستعمل مرة واحدة، ويبقى سرياً.</p>
+<svg viewBox="0 0 660 200" role="img" aria-label="لماذا السرية تامة في OTP">
+<g font-size="14" text-anchor="middle">
+<rect x="250" y="70" width="160" height="56" rx="10" fill="#243d83"/><text x="330" y="96" fill="#fff" font-weight="bold">ciphertext c</text><text x="330" y="114" fill="#dbe4ff" font-size="12">observed</text>
+<rect x="10" y="10" width="200" height="50" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="110" y="32" fill="#243d83" font-weight="bold">"urgent shutdown"</text><text x="110" y="50" fill="#64748b" font-size="11.5">key k₁ = c ⊕ m₁</text>
+<rect x="10" y="136" width="200" height="50" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="110" y="158" fill="#243d83" font-weight="bold">"routine telemetry"</text><text x="110" y="176" fill="#64748b" font-size="11.5">key k₂ = c ⊕ m₂</text>
+<rect x="450" y="73" width="200" height="50" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="550" y="95" fill="#243d83" font-weight="bold">any other message</text><text x="550" y="113" fill="#64748b" font-size="11.5">one matching key each</text>
+</g>
+<g stroke="#9aa3b5" stroke-width="1.8" stroke-dasharray="5 4"><line x1="212" y1="40" x2="250" y2="80"/><line x1="212" y1="160" x2="250" y2="118"/><line x1="412" y1="98" x2="448" y2="98"/></g>
+</svg>
+<p class="caption">لكل رسالة ممكنة يوجد مفتاح واحد بالضبط يعطي نفس النص المشفر، والمفتاح عشوائي، فكل الرسائل محتملة بنفس الدرجة.</p>
+<div class="note"><b>فكّر:</b> AES و RSA يعتمدان على صعوبة حسابية، و OTP لا يعتمد على أي افتراض. فلماذا لا يُستعمل عملياً تقريباً، ولا في IoT؟<br><b>الجواب:</b> المفتاح يجب أن يكون بطول الرسالة، وعشوائياً حقاً (لا شبه عشوائي)، ويُستعمل مرة واحدة، ويوزَّع على الطرفين مسبقاً عبر قناة آمنة. لجهاز IoT يرسل قياسات باستمرار، هذا يعني توليد وتوزيع كميات ضخمة من العشوائية لكل جهاز، وهي مشكلة أسوأ من مشكلة توزيع المفاتيح نفسها. لذلك تستعمل الأجهزة المحدودة تشفيراً آمناً حسابياً مثل AES.</div>
+<div class="warn"><b>الوسادة لمرتين (<bdi>Two-time pad)</bdi>:</b> لو أُعيد نفس المفتاح لرسالتين، يحسب المتنصّت <span class="en">c₁ ⊕ c₂ = m₁ ⊕ m₂</span>، وهي نفس ثغرة تشفير التدفق في الحصة 2. السرية التامة تعتمد كلياً على شرط "مرة واحدة".<br><b>مثال تاريخي:</b> في الأربعينيات، أُعيد استعمال بعض مواد المفاتيح السوفييتية، فاستطاع محللو مشروع <b>Venona</b> الأمريكي فك جزء من الرسائل الاستخباراتية بعد سنوات.</div>
+<div class="good"><b>استعمال ضيق في IoT:</b> أسرار تُستعمل مرة واحدة تُوضع عند التصنيع، لتشغيل أول جلسة آمنة فقط، ثم ينتقل الجهاز إلى مفاتيح طويلة المدى آمنة حسابياً تُتفق عليها ببروتوكولات تبادل المفاتيح (الحصة 3).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">الوسادة لمرة واحدة</span></div><video controls preload="metadata" playsinline src="videos5/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. العلامة المائية وإخفاء المعلومات — Watermarking &amp; Steganography</h2>
+<table><tr><th></th><th>Watermarking (العلامة المائية)</th><th>Steganography (إخفاء المعلومات)</th></tr>
+<tr><td>ماذا يُضمَّن؟</td><td>معلومة هوية أو ملكية</td><td>رسالة سرية</td></tr>
+<tr><td>في ماذا؟</td><td>صورة، صوت، برنامج ثابت، نموذج مدرَّب</td><td>غلاف (صورة، صوت...)</td></tr>
+<tr><td>الهدف</td><td>إثبات الأصل أو الملكية لاحقاً، <b>حتى لو كان وجودها معروفاً</b></td><td>جعل <b>وجود الرسالة نفسه</b> غير قابل للكشف</td></tr>
+<tr><td>الخاصية المطلوبة</td><td><b>المتانة</b>: تبقى رغم التعديل</td><td><b>الإخفاء</b>، لا المتانة</td></tr></table>
+<h3>2.1 إخفاء المعلومات: استبدال البت الأقل أهمية — LSB Substitution</h3>
+<p>في صورة غلاف، نستبدل <b>البت الأقل أهمية (LSB)</b> في كل بكسل مختار ببت واحد من الرسالة السرية. التغيير في قيمة البكسل <b>1 على الأكثر</b> من 256 قيمة، فلا تراه العين.</p>
+<svg viewBox="0 0 660 230" role="img" aria-label="إخفاء بت في البت الأقل أهمية للبكسل">
+<g font-size="15" text-anchor="middle" font-weight="bold">
+<text x="200" y="22" fill="#243d83" font-size="14">cover pixel (byte)</text>
+<g fill="#edf2ff" stroke="#3157c8"><rect x="40" y="32" width="40" height="40" rx="4"/><rect x="80" y="32" width="40" height="40" rx="4"/><rect x="120" y="32" width="40" height="40" rx="4"/><rect x="160" y="32" width="40" height="40" rx="4"/><rect x="200" y="32" width="40" height="40" rx="4"/><rect x="240" y="32" width="40" height="40" rx="4"/><rect x="280" y="32" width="40" height="40" rx="4"/></g>
+<rect x="320" y="32" width="40" height="40" rx="4" fill="#fff5e9" stroke="#c87521" stroke-width="2"/>
+<g fill="#243d83"><text x="60" y="58">1</text><text x="100" y="58">0</text><text x="140" y="58">1</text><text x="180" y="58">1</text><text x="220" y="58">0</text><text x="260" y="58">0</text><text x="300" y="58">1</text></g><text x="340" y="58" fill="#a85e17">0</text>
+<text x="200" y="134" fill="#243d83" font-size="14">stego pixel (byte)</text>
+<g fill="#edf2ff" stroke="#3157c8"><rect x="40" y="144" width="40" height="40" rx="4"/><rect x="80" y="144" width="40" height="40" rx="4"/><rect x="120" y="144" width="40" height="40" rx="4"/><rect x="160" y="144" width="40" height="40" rx="4"/><rect x="200" y="144" width="40" height="40" rx="4"/><rect x="240" y="144" width="40" height="40" rx="4"/><rect x="280" y="144" width="40" height="40" rx="4"/></g>
+<rect x="320" y="144" width="40" height="40" rx="4" fill="#effaf4" stroke="#21845b" stroke-width="2"/>
+<g fill="#243d83"><text x="60" y="170">1</text><text x="100" y="170">0</text><text x="140" y="170">1</text><text x="180" y="170">1</text><text x="220" y="170">0</text><text x="260" y="170">0</text><text x="300" y="170">1</text></g><text x="340" y="170" fill="#176746">1</text>
+</g>
+<g font-size="13">
+<text x="380" y="58" fill="#a85e17">← least significant bit</text>
+<rect x="420" y="88" width="220" height="40" rx="9" fill="#fff5e9" stroke="#c87521"/><text x="530" y="113" text-anchor="middle" fill="#a85e17" font-weight="bold">secret bit to hide: 1</text>
+<text x="200" y="212" text-anchor="middle" fill="#64748b">visually identical — value changed by at most 1</text>
+<rect x="420" y="150" width="220" height="56" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="530" y="172" text-anchor="middle" fill="#243d83">not encryption: the message's</text><text x="530" y="192" text-anchor="middle" fill="#243d83">very existence is hidden</text>
+</g>
+<line x1="340" y1="76" x2="340" y2="140" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/>
+</svg>
+<div class="warn"><b>سلاح ذو حدّين:</b> المهاجم يستطيع استعماله <b>لتهريب البيانات</b> المسروقة من شبكة IoT مخترقة عبر جدران الحماية التي تبحث عن توقيعات ملفات خبيثة معروفة، لا عن بكسلات معدّلة قليلاً في صورة تبدو عادية. فالمدافع يجب أن يراه <b>تهديداً</b> أيضاً.</div>
+<div class="note"><b>فكّر:</b> نظام كشف تسلل يفحص حجم الملف، ونوعه، وتوقيعات البرامج الخبيثة. لماذا يتجاوز LSB الثلاثة معاً؟<br><b>الجواب:</b> الحجم والنوع لا يتغيران تقريباً (صورة PNG معدّلة البتات تبقى PNG صالحة بنفس الحجم)، ولا يوجد توقيع خبيث لأن الحمولة ليست كوداً تنفيذياً بنمط معروف، بل بيانات داخل قيم البكسلات. كشفها يحتاج <b>تحليلاً إحصائياً (Steganalysis)</b> لتوزيع قيم LSB، وهي قدرة أندر بكثير.</div>
+<div class="good"><b>مثال واقعي للعلامة المائية:</b> قنوات التلفزيون تضع إشارة غير مسموعة أو غير مرئية تحدد القناة والوقت، لتتبع إعادة البث غير المرخص والقرصنة. وتستعمل تضميناً متيناً في مجال الترددات، لا LSB الهش.</div>
+<h3>2.2 العلامة المائية: بديل متين — Spread-Spectrum Watermarking</h3>
+<p>تقنيات LSB <b>هشة</b>: إعادة ضغط الصورة أو تغيير حجمها يُتلف البيانات، لأن الضغط مع فقد يحذف هذه التفاصيل الدقيقة أولاً. لذلك تستعمل العلامة المائية طريقة أخرى:</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">C′ᵢ = Cᵢ + α · wᵢ</span></div>
+<ul>
+<li><span class="en">Cᵢ</span>: معاملات مجال الترددات للغلاف (مثل معاملات DCT المستعملة في JPEG نفسه).</li>
+<li><span class="en">wᵢ ∈ {−1, +1}</span>: تسلسل العلامة شبه العشوائي، و <span class="en">α</span>: قوة تضمين صغيرة.</li>
+<li><b>الكشف:</b> نحسب ارتباط معاملات الملف المشبوه مع التسلسل <span class="en">w</span> المعروف. ولأن العلامة <b>موزّعة على معاملات كثيرة</b>، تبقى رغم الضغط المتوسط والقص والضجيج.</li>
+</ul>
+<div class="good"><b>مثال: علامة مائية في نموذج تعلم آلي على أجهزة IoT.</b> شركة درّبت نموذجاً لكشف الشذوذ على آلاف الكاميرات. تدرّبه ليعطي مخرجاً <b>غريباً محدداً</b> لمجموعة صغيرة من <b>مدخلات سرية</b> لا علاقة لها بعمله العادي. لو شكّت أن منافساً سرق النموذج، تسأله بهذه المدخلات: إعادة نفس الردود الغريبة دليل على النسخ، وقد تبقى حتى بعد ضبط خفيف (لكن التعديل القوي قد يزيلها).</div>
+<div class="note"><b>فكّر:</b> لماذا تفضّل علامة حماية البرنامج الثابت في صورة الإقلاع الانتشار الطيفي على LSB؟<br><b>الجواب:</b> لأن الهدف إثبات الملكية <b>حتى بعد</b> إعادة ترميز الصورة أو تغيير حجمها من طرف السارق، وهذا يُتلف LSB لكن الانتشار الطيفي مصمم لتحمّله. ميزة LSB (إخفاء شبه تام وسعة كبيرة) تهم إخفاء المعلومات أكثر من متانة العلامة المائية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">العلامة المائية وإخفاء المعلومات</span></div><video controls preload="metadata" playsinline src="videos5/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. التشفير بالصندوق الأبيض — White-Box Cryptography</h2>
+<p class="lead">كل ما درسناه يفترض نموذج <b>الصندوق الأسود</b>: المهاجم يرى المدخلات والمخرجات فقط. أجهزة IoT كثيراً ما تكسر هذا الافتراض.</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="الصندوق الأسود مقابل الصندوق الأبيض">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="310" height="170" rx="14" fill="#f7f9fd" stroke="#9aa3b5"/><text x="165" y="34" fill="#334155" font-weight="bold" font-size="15">Black-box model</text>
+<rect x="105" y="62" width="120" height="70" rx="8" fill="#334155"/><text x="165" y="102" fill="#fff" font-weight="bold">cipher + key</text>
+<text x="55" y="102" fill="#243d83">input</text><text x="280" y="102" fill="#243d83">output</text>
+<text x="165" y="160" fill="#64748b" font-size="12.5">attacker sees only input / output</text>
+<rect x="340" y="10" width="310" height="170" rx="14" fill="#fff0ed" stroke="#c44747"/><text x="495" y="34" fill="#a93434" font-weight="bold" font-size="15">White-box model</text>
+<rect x="420" y="52" width="150" height="88" rx="8" fill="#fff" stroke="#c44747" stroke-dasharray="5 4"/><text x="495" y="78" fill="#a93434" font-size="12.5">memory visible</text><text x="495" y="98" fill="#a93434" font-size="12.5">single-step execution</text><text x="495" y="118" fill="#a93434" font-size="12.5">modify values</text>
+<text x="495" y="164" fill="#a93434" font-size="12.5">goal: still hide the key</text>
+</g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="78" y1="97" x2="102" y2="97" marker-end="url(#mb)"/><line x1="228" y1="97" x2="252" y2="97" marker-end="url(#mb)"/></g>
+</svg>
+<p><b>تعريف نموذج هجوم الصندوق الأبيض:</b> للخصم رؤية وتحكّم <b>كاملان</b> في بيئة التنفيذ: يفحص الذاكرة، ينفّذ خطوة خطوة، يغيّر القيم الوسيطة. ومع ذلك الهدف هو منعه من استخراج المفتاح.</p>
+<div class="warn"><b>لماذا يحتاجه IoT؟</b> جهاز بلا وحدة أمان عتادية (Secure element أو بيئة تنفيذ موثوقة) يخزّن مفاتيحه في ذاكرة برمجية عادية. ومهاجم يملك الجهاز فعلياً (وهذا محتمل جداً في IoT: قفل ذكي مسروق، حساس صناعي متقاعد) يستطيع نسخ الذاكرة واستخراج المفتاح بسهولة.</div>
+<p><b>التنفيذ بالجداول (Table-based obfuscation):</b> بدل حساب AES بالمفتاح مباشرة في كل جولة، نحسب مسبقاً <b>جداول بحث كبيرة</b> تدمج مادة المفتاح داخل تحويلات التشفير، مع ترميزات عشوائية قابلة للعكس بين الجولات. فالمفتاح <b>لا يظهر أبداً</b> كقيمة صريحة في الذاكرة، بل يكون موزّعاً ضمنياً داخل الجداول.</p>
+<div class="warn"><b>ليس غير قابل للكسر:</b> على عكس ضمان OTP المعلوماتي، يعطي الصندوق الأبيض فقط <b>رفعاً للصعوبة</b>، لا إثباتاً للأمان. تصاميم AES المنشورة كُسرت مراراً بهجمات جبرية وهجمات الأخطاء (مثل <b>Differential Fault Analysis</b>).</div>
+<div class="note"><b>فكّر:</b> إذا كانت تُكسر، فلماذا يختارها المصنّع بدل ترك المفتاح في الذاكرة؟<br><b>الجواب:</b> رفع المهارة والجهد المطلوبين له قيمة: يستبعد المهاجمين العاديين وقليلي الموارد، ويكسب وقتاً قبل اختراق طراز الجهاز على نطاق واسع، ويمكن دمجه مع طبقات أخرى (الدفاع المتعدد الطبقات من الحصة 1) مثل التحقق عن بعد وتدوير المفاتيح السريع. أما المفتاح في الذاكرة الواضحة فلا يقاوم أبداً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">التشفير بالصندوق الأبيض</span></div><video controls preload="metadata" playsinline src="videos5/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. التشفير ما بعد الكمومي — Post-Quantum Cryptography</h2>
+<table><tr><th>الخوارزمية الكمومية</th><th>تكسر</th><th>الأثر</th><th>الرد</th></tr>
+<tr><td><b>Shor</b></td><td>التحليل إلى عوامل (RSA) واللوغاريتم المنفصل (DH، ECC)</td><td>انهيار شبه كل التشفير بالمفتاح العام المستعمل اليوم</td><td>خوارزميات جديدة</td></tr>
+<tr><td><b>Grover</b></td><td>البحث في التشفير المتناظر (AES)</td><td>يقسم طول المفتاح الفعلي على 2 تقريباً</td><td>مفاتيح أطول (<bdi>AES-256</bdi> بدل <bdi>AES-128)</bdi></td></tr></table>
+<h3>تهديد "احصد الآن، فك لاحقاً" — Harvest Now, Decrypt Later</h3>
+<svg viewBox="0 0 660 190" role="img" aria-label="الخط الزمني لتهديد احصد الآن فك لاحقا">
+<line x1="40" y1="70" x2="620" y2="70" stroke="#243d83" stroke-width="3" marker-end="url(#mb)"/>
+<rect x="80" y="62" width="420" height="16" rx="4" fill="#fff0ed" stroke="#c44747"/>
+<g font-size="13.5" text-anchor="middle">
+<circle cx="80" cy="70" r="10" fill="#243d83"/><text x="80" y="40" fill="#243d83" font-weight="bold">Today</text>
+<circle cx="500" cy="70" r="10" fill="#c44747"/><text x="500" y="40" fill="#a93434" font-weight="bold">quantum computer arrives</text>
+<text x="80" y="104" fill="#334155">attacker records</text><text x="80" y="122" fill="#334155">RSA/ECC IoT traffic</text>
+<text x="500" y="104" fill="#334155">Shor breaks the</text><text x="500" y="122" fill="#334155">recorded traffic</text>
+<text x="290" y="100" fill="#a93434" font-size="12.5">data recorded today is at risk</text>
+<rect x="90" y="140" width="480" height="40" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="165" fill="#243d83" font-weight="bold">10+ year devices must migrate before deployment</text>
+</g></svg>
+<p class="caption">البيانات المشفرة اليوم بـ RSA أو ECC تُسجَّل الآن وتُفك لاحقاً، فالعجلة لا تعتمد على موعد وصول الحاسوب الكمومي بالضبط.</p>
+<h3>4.1 التشفير المبني على الشبكات — <bdi>Lattice-Based</bdi> (LWE)</h3>
+<p><b>مسألة التعلم مع الأخطاء (Learning With Errors):</b> لدينا متجه سري <span class="en">s</span>، ومصفوفة عامة <span class="en">A</span>، وعينات <span class="en">bᵢ = ⟨Aᵢ, s⟩ + eᵢ mod q</span> مع أخطاء صغيرة عشوائية <span class="en">eᵢ</span>. المطلوب من الخصم استرجاع <span class="en">s</span> (أو تمييز العينات عن العشوائية) من <span class="en">A</span> و <span class="en">bᵢ</span> فقط. <b>لا توجد خوارزمية كمومية فعّالة معروفة</b> لهذه المسألة، فالأنظمة المبنية عليها (ومتغيراتها <bdi>Ring-LWE</bdi> و <bdi>Module-LWE)</bdi> هي المرشحة الأقوى.</p>
+<table><tr><th>معيار NIST (أغسطس 2024)</th><th>الأصل</th><th>الوظيفة</th><th>الأساس</th></tr>
+<tr><td><b><bdi>ML-KEM</bdi></b> (<bdi>FIPS 203)</bdi></td><td><bdi>CRYSTALS-Kyber</bdi></td><td>تغليف المفاتيح</td><td>شبكات</td></tr>
+<tr><td><b><bdi>ML-DSA</bdi></b> (<bdi>FIPS 204)</bdi></td><td><bdi>CRYSTALS-Dilithium</bdi></td><td>التوقيع الرقمي</td><td>شبكات</td></tr>
+<tr><td><b><bdi>SLH-DSA</bdi></b> (<bdi>FIPS 205)</bdi></td><td>SPHINCS+</td><td>التوقيع الرقمي</td><td>دوال التجزئة (بديل محافظ ومفهوم أكثر)</td></tr></table>
+<div class="note"><b>فكّر:</b> مفاتيح وتوقيعات الشبكات أكبر بعدة مرات من RSA و ECC. لماذا هذه مشكلة أكبر لـ IoT من خادم الويب؟<br><b>الجواب:</b> أجهزة IoT المحدودة لها ميزانيات ضيقة وثابتة من الذاكرة والتخزين وطاقة الإرسال لكل رسالة (الإرسال اللاسلكي غالباً أغلى عملية طاقة في الحساس). الخادم يتحمّل كيلوبايتات إضافية في كل مصافحة TLS، لكنها قد تكون جزءاً كبيراً من ذاكرة الجهاز أو من عمر بطاريته في كل اتصال.</div>
+<h3>4.2 استراتيجية الانتقال: الأنظمة الهجينة — Hybrid Schemes</h3>
+<p>لماذا لا ننتقل فوراً وحصرياً؟ لأن الخوارزميات ما بعد الكمومية <b>أحدث</b> وفُحصت أقل من RSA و ECC اللذين صمدا عقوداً. لذلك يُنصح بـ <b>تبادل مفاتيح هجين</b>:</p>
+<svg viewBox="0 0 660 140" role="img" aria-label="تبادل المفاتيح الهجين">
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="200" height="50" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="110" y="40" fill="#243d83" font-weight="bold">classical ECDH</text>
+<rect x="10" y="80" width="200" height="50" rx="10" fill="#effaf4" stroke="#21845b"/><text x="110" y="110" fill="#176746" font-weight="bold">post-quantum ML-KEM</text>
+<rect x="290" y="40" width="160" height="60" rx="12" fill="#243d83"/><text x="370" y="66" fill="#fff" font-weight="bold">session key</text><text x="370" y="86" fill="#dbe4ff" font-size="12">derived from both</text>
+<rect x="500" y="35" width="150" height="70" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="575" y="62" fill="#a85e17" font-weight="bold">secure if</text><text x="575" y="84" fill="#a85e17" font-size="12.5">either one holds</text>
+</g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="212" y1="35" x2="286" y2="60" marker-end="url(#mb)"/><line x1="212" y1="105" x2="286" y2="80" marker-end="url(#mb)"/><line x1="452" y1="70" x2="496" y2="70" marker-end="url(#mb)"/></g>
+</svg>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">التشفير ما بعد الكمومي</span></div><video controls preload="metadata" playsinline src="videos5/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>5. مقارنة التقنيات — Comparing the Techniques</h2>
+<table><tr><th>التقنية</th><th>الهدف الأساسي</th><th>سياق IoT المعتاد</th></tr>
+<tr><td><b><bdi>One-Time Pad</bdi></b></td><td>سرية تامة معلوماتية</td><td>نادر؛ فقط القنوات عالية الأمان وقليلة الحجم تتحمل كلفة المفاتيح</td></tr>
+<tr><td><b>Steganography</b></td><td>إخفاء وجود الرسالة</td><td>قنوات خفية (أو خطر تهريب بيانات يجب مراقبته)</td></tr>
+<tr><td><b>Watermarking</b></td><td>إثبات الملكية لاحقاً</td><td>حماية البرامج الثابتة أو نماذج التعلم الآلي من السرقة</td></tr>
+<tr><td><b><bdi>White-box crypto</bdi></b></td><td>حماية المفاتيح تحت رؤية كاملة للمهاجم</td><td>أجهزة بلا عنصر آمن، معرّضة للوصول الفعلي</td></tr>
+<tr><td><b><bdi>Post-quantum</bdi></b></td><td>مقاومة التحليل الكمومي المستقبلي</td><td>أجهزة طويلة العمر حيث خطر "احصد الآن" كبير</td></tr></table>
+<h3>قائمة الاستعداد ما بعد الكمومي</h3>
+<ol>
+<li><b>الجرد:</b> أي خوارزميات وأحجام مفاتيح مستعملة في الأسطول؟</li>
+<li><b>قابلية التحديث:</b> أي الأجهزة تقبل تحديث البرنامج الثابت؟ الجهاز الذي لا يُحدَّث لن يصبح مقاوماً للكم لاحقاً.</li>
+<li><b>الأولوية:</b> تبادل مفاتيح هجين لكل تصميم جديد.</li>
+<li><b>الميزانية:</b> ذاكرة وتخزين ونطاق إضافي للمفاتيح والتوقيعات الأكبر.</li>
+</ol>
+<div class="note"><b>فكّر:</b> ماذا يحتاج جهاز منزل ذكي استهلاكي (يُستبدل كل 3 سنوات، بكلفة ضيقة)؟<br><b>الجواب:</b> على الأكثر التشفير المتناظر وغير المتناظر العادي (الحصتان 2 و3) مع حماية بسيطة ضد العبث. أما OTP والعلامة المائية والصندوق الأبيض والانتقال ما بعد الكمومي فتعالج مخاطر تكبر مع <b>قيمة الجهاز وأهميته وعمره</b>: جهاز بـ 3 سنوات ليس مثل نظام تحكم صناعي بـ 20 سنة أو جهاز طبي مزروع.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">مقارنة التقنيات</span></div><video controls preload="metadata" playsinline src="videos5/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td><bdi>One-Time Pad</bdi></td><td><bdi>c = m</bdi> ⊕ k؛ مفتاح عشوائي حقاً، بطول الرسالة، مرة واحدة.</td></tr>
+<tr><td>Perfect secrecy</td><td>Shannon: النص المشفر لا يكشف شيئاً حتى لقدرة غير محدودة.</td></tr>
+<tr><td><bdi>Two-time pad</bdi></td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂؛ مثال Venona.</td></tr>
+<tr><td>Watermarking</td><td>إثبات الملكية؛ متين؛ وجوده قد يكون معروفاً.</td></tr>
+<tr><td>Steganography</td><td>إخفاء وجود الرسالة؛ LSB يغيّر البكسل بـ 1 على الأكثر؛ خطر تهريب.</td></tr>
+<tr><td>Steganalysis</td><td>كشف إحصائي لتوزيع LSB؛ نادر مقارنة بالتوقيعات.</td></tr>
+<tr><td><bdi>Spread-spectrum</bdi></td><td><bdi>C′ = C</bdi> + α·w في معاملات DCT؛ يتحمل الضغط والقص.</td></tr>
+<tr><td>ML watermark</td><td>مدخلات سرية تعطي ردوداً غريبة = دليل النسخ.</td></tr>
+<tr><td><bdi>White-box</bdi></td><td>المهاجم يرى الذاكرة؛ جداول تدمج المفتاح؛ يرفع الصعوبة فقط (DFA).</td></tr>
+<tr><td><bdi>Shor / Grover</bdi></td><td>يكسر RSA و DH و ECC / يقسم طول مفتاح AES على 2.</td></tr>
+<tr><td>Harvest now, decrypt later</td><td>التسجيل اليوم والفك لاحقاً ← الانتقال قبل النشر.</td></tr>
+<tr><td>LWE</td><td>b = ⟨A, s⟩ + e؛ لا خوارزمية كمومية فعّالة معروفة.</td></tr>
+<tr><td><bdi>NIST 2024</bdi></td><td><bdi>ML-KEM</bdi> (Kyber) · <bdi>ML-DSA</bdi> (Dilithium) · <bdi>SLH-DSA</bdi> (<bdi>SPHINCS+)</bdi>.</td></tr>
+<tr><td>Hybrid</td><td><bdi>ECDH + ML-KEM</bdi>؛ آمن إذا صمد أحدهما.</td></tr></table>
+<div class="good"><b>طريقة المراجعة:</b> ركّز على المقارنات: <b>العلامة المائية</b> مقابل <b>إخفاء المعلومات</b>، <b>LSB</b> مقابل <b>الانتشار الطيفي</b>، <b>الصندوق الأسود</b> مقابل <b>الأبيض</b>، و<b>Shor</b> مقابل <b>Grover</b>.</div>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 5 الأصلي: <bdi>Session 5</bdi> — Cryptography IV: Specialized Cryptographic Techniques.</footer>
+</body></html>

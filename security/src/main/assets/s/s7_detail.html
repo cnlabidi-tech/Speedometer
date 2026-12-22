@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 7 | Anonymization & Verification</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 7</h1><p>Anonymization &amp; Cryptographic Verification — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">موضوعان مستقلان ومهمان بنفس الدرجة:</p>
+<div class="grid">
+<div class="mini"><b>النصف الأول · Anonymization</b><br>مشاركة البيانات أو تحليلها دون كشف صاحبها: Pseudonymization، <bdi>k-anonymity</bdi>، ℓ-diversity، Differential privacy، Synthetic data.</div>
+<div class="mini"><b>النصف الثاني · Cryptographic Verification</b><br>كيف <b>نثبت رياضياً</b> أن البروتوكول أو التنفيذ صحيح وآمن فعلاً؟ هرم من 5 مستويات.</div>
+</div>
+<div class="note">السؤال الضمني الذي يجيب عنه النصف الثاني: كيف نعرف أن المخططات التي درسناها في الحصص 2 إلى 6 تحقق فعلاً خصائص الأمان المزعومة؟</div>
+</section>
+
+<section class="card"><h2>1. إخفاء الهوية — Anonymization</h2>
+<table><tr><th></th><th>Anonymization (إخفاء الهوية)</th><th>Pseudonymization (الاسم المستعار)</th></tr>
+<tr><td>ماذا يفعل؟</td><td>يزيل أو يحوّل المعلومات المعرِّفة <b>بلا رجعة</b></td><td>يستبدلها بمعرّف بديل ثابت (اسم مستعار)</td></tr>
+<tr><td>إعادة التعرف؟</td><td>مستحيلة لأي أحد، حتى المتحكم بالبيانات</td><td>ممكنة لمن يملك جدول الربط</td></tr>
+<tr><td>GDPR</td><td>خارج نطاق التنظيم</td><td>تبقى <b>بيانات شخصية منظّمة</b> (الخطر نقص فقط)</td></tr></table>
+<div class="good"><b>مثال:</b> منصة IoT تستبدل الرقم التسلسلي للجهاز برمز عشوائي، لكنها تحتفظ بجدول يربط الرموز بالأرقام: هذا <b>اسم مستعار</b>، لا إخفاء هوية.</div>
+
+<h3>1.1 <bdi>k-Anonymity</bdi> و ℓ-Diversity</h3>
+<p><b>المعرّفات شبه المباشرة (<bdi>Quasi-identifiers)</bdi>:</b> قيم لا تعرّف وحدها (الرمز البريدي، العمر، الجنس) لكنها معاً تضيّق الدائرة على شخص.</p>
+<p><b><bdi>k-anonymity</bdi>:</b> لكل تركيبة من المعرّفات شبه المباشرة يوجد <b>k سجلات على الأقل</b> تشترك فيها، فلا يتميز أي فرد عن <b>k − 1</b> آخرين على الأقل.</p>
+<svg viewBox="0 0 660 210" role="img" aria-label="التعميم لتحقيق k-anonymity">
+<g font-size="13" text-anchor="middle">
+<text x="150" y="20" fill="#243d83" font-weight="bold">raw smart-meter records</text>
+<rect x="10" y="30" width="280" height="30" rx="6" fill="#fff0ed" stroke="#c44747"/><text x="150" y="50" fill="#a93434">12 Palm St · 14:07 · 3.2 kWh</text>
+<rect x="10" y="66" width="280" height="30" rx="6" fill="#fff0ed" stroke="#c44747"/><text x="150" y="86" fill="#a93434">15 Palm St · 15:42 · 2.8 kWh</text>
+<rect x="10" y="102" width="280" height="30" rx="6" fill="#fff0ed" stroke="#c44747"/><text x="150" y="122" fill="#a93434">3 Oak Ave · 17:55 · 4.1 kWh</text>
+<text x="150" y="152" fill="#a93434" font-size="12">each household unique → re-identifiable</text>
+<text x="505" y="20" fill="#176746" font-weight="bold">generalized</text>
+<rect x="370" y="30" width="280" height="102" rx="8" fill="#effaf4" stroke="#21845b"/><text x="510" y="62" fill="#176746" font-weight="bold">District 7 · 12:00–18:00</text><text x="510" y="86" fill="#176746">≥ k = 20 households</text><text x="510" y="110" fill="#64748b" font-size="12">share this combination</text>
+<rect x="150" y="170" width="360" height="34" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="192" fill="#243d83">address → postal district · timestamp → 6-hour window</text></g>
+<line x1="294" y1="81" x2="366" y2="81" stroke="#21845b" stroke-width="2.2" marker-end="url(#mg)"/></svg>
+<p class="caption">يصعب تمييز منزل بعينه، وتبقى البيانات مفيدة لدراسة الاتجاهات الإقليمية (مع أن السلاسل الزمنية الدقيقة قد تكشف الهوية بطرق أخرى).</p>
+<div class="note"><b>فكّر:</b> ما شكل <b>هجوم التجانس (Homogeneity attack)</b> رغم تحقق <bdi>k-anonymity</bdi> تماماً؟<br><b>الجواب:</b> إذا اشتركت كل السجلات الـ k في المجموعة في <b>نفس القيمة الحساسة</b> (مثلاً كل المنازل تُظهر استهلاكاً مرتفعاً يدل على أجهزة طبية)، فالمهاجم الذي يعرف أن شخصاً ما ضمن المجموعة يعرف قيمته الحساسة <b>بيقين</b>. حجم المجموعة لا يفيد إذا كان الجميع متشابهين.</div>
+<svg viewBox="0 0 660 150" role="img" aria-label="هجوم التجانس والتنوع">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="10" width="305" height="130" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="162" y="32" fill="#a93434" font-weight="bold">k-anonymous group (k = 4)</text>
+<g fill="#c44747"><rect x="30" y="50" width="60" height="36" rx="6"/><rect x="100" y="50" width="60" height="36" rx="6"/><rect x="170" y="50" width="60" height="36" rx="6"/><rect x="240" y="50" width="60" height="36" rx="6"/></g>
+<g fill="#fff" font-size="11.5"><text x="60" y="73">HIGH</text><text x="130" y="73">HIGH</text><text x="200" y="73">HIGH</text><text x="270" y="73">HIGH</text></g>
+<text x="162" y="116" fill="#a93434" font-size="12">all same sensitive value → leaked</text>
+<rect x="345" y="10" width="305" height="130" rx="12" fill="#effaf4" stroke="#21845b"/><text x="497" y="32" fill="#176746" font-weight="bold">ℓ-diverse group (ℓ = 3)</text>
+<rect x="365" y="50" width="60" height="36" rx="6" fill="#c44747"/><rect x="435" y="50" width="60" height="36" rx="6" fill="#21845b"/><rect x="505" y="50" width="60" height="36" rx="6" fill="#c87521"/><rect x="575" y="50" width="60" height="36" rx="6" fill="#21845b"/>
+<g fill="#fff" font-size="11.5"><text x="395" y="73">HIGH</text><text x="465" y="73">LOW</text><text x="535" y="73">MID</text><text x="605" y="73">LOW</text></g>
+<text x="497" y="116" fill="#176746" font-size="12">≥ ℓ distinct values → uncertain</text></g></svg>
+<p><b>ℓ-diversity:</b> كل مجموعة تشترك في تركيبة المعرّفات شبه المباشرة تحتوي على الأقل <b>ℓ قيم مختلفة وممثَّلة جيداً</b> لكل سمة حساسة، وهذا يرقّع هجوم التجانس مباشرة بفرض تنوع حقيقي، لا حجماً كبيراً فقط.</p>
+<div class="note"><b>فكّر:</b> حتى ℓ-diversity لها حدود (هجمات الانحراف والتشابه، التي أدت إلى <b><bdi>t-closeness</bdi></b>). ما الدرس العام؟<br><b>الجواب:</b> هذه الضمانات معرّفة <b>بالنسبة لنموذج هجوم محدد</b>، ويمكن اكتشاف هجمات جديدة خارجها. أما <b>الخصوصية التفاضلية</b> فتعطي حداً رسمياً قابلاً للقياس يصمد <b>مهما كانت معرفة المهاجم المسبقة</b>، ولهذا تُفضَّل في الأنظمة الأحدث.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">الاسم المستعار و k-anonymity</span></div><video controls preload="metadata" playsinline src="videos7/part1.mp4"></video></div>
+<h3>1.2 الخصوصية التفاضلية — Differential Privacy</h3>
+<p>آلية عشوائية <span class="en">M</span> تحقق <span class="en">(ε, δ)</span>-DP إذا كان لأي مجموعتي بيانات <span class="en">D₁</span> و <span class="en">D₂</span> تختلفان في <b>سجل شخص واحد بالضبط</b>، ولأي مجموعة مخرجات <span class="en">S</span>:</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">Pr[M(<bdi>D₁</bdi>) ∈ S] ≤ e^ε · Pr[M(<bdi>D₂</bdi>) ∈ S] + δ</span></div>
+<p>الحالة النقية <span class="en">ε</span>-DP تضع <span class="en">δ = 0</span>. وجود أو غياب أي فرد يغيّر توزيع المخرجات بعامل محدود <span class="en">e^ε</span> على الأكثر، فيصعب إحصائياً معرفة هل بيانات شخص معيّن مُدرجة أصلاً.</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="آلية لابلاس">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="60" width="140" height="50" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="82" fill="#243d83" font-weight="bold">true count</text><text x="80" y="100" fill="#64748b" font-size="11.5">anomalies = 37</text>
+<rect x="200" y="60" width="160" height="50" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="280" y="82" fill="#a85e17" font-weight="bold">+ noise Lap(S/ε)</text><text x="280" y="100" fill="#64748b" font-size="11.5">S = 1 (one sensor)</text>
+<rect x="410" y="60" width="130" height="50" rx="10" fill="#243d83"/><text x="475" y="82" fill="#fff" font-weight="bold">released</text><text x="475" y="100" fill="#dbe4ff" font-size="11.5">e.g. 38.6</text>
+<text x="160" y="150" fill="#176746" font-weight="bold">small ε → more noise → stronger privacy</text>
+<text x="500" y="150" fill="#a93434" font-weight="bold">large ε → less noise → weaker privacy</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="152" y1="85" x2="196" y2="85" marker-end="url(#mb)"/><line x1="362" y1="85" x2="406" y2="85" marker-end="url(#mb)"/></g>
+<path d="M560 110 C580 70 590 30 600 20 C610 30 620 70 640 110" fill="none" stroke="#c87521" stroke-width="2"/><text x="600" y="128" font-size="11" fill="#a85e17" text-anchor="middle">Laplace</text></svg>
+<p><b>الحساسية (Sensitivity) S:</b> أقصى تغيّر في جواب الاستعلام عند تغيير فرد واحد. في سؤال "كم حساساً أبلغ عن شذوذ اليوم؟" نجد <span class="en">S = 1</span>.</p>
+<div class="good"><b>البيانات الاصطناعية (Synthetic data):</b> بدل نشر سجلات حقيقية مُخفاة، ندرّب نموذجاً إحصائياً أو تعلم آلي على البيانات الحساسة (غالباً بضمانات DP أثناء التدريب)، ثم نولّد سجلات <b>اصطناعية</b> تحفظ الخصائص الإحصائية دون أن يقابل أي سجل شخصاً حقيقياً. تتجاوز شرط حجم المجموعة في <bdi>k-anonymity</bdi>، لكن الدقة تعتمد على مدى التقاط النموذج لبنية البيانات.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">الخصوصية التفاضلية والبيانات الاصطناعية</span></div><video controls preload="metadata" playsinline src="videos7/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. التحقق التشفيري: لماذا البراهين ضرورية؟ — Cryptographic Verification</h2>
+<p>تصميم بروتوكول أو تنفيذ تشفير <b>لا يكفي</b> وحده. التاريخ مليء بمخططات بدت سليمة ثم كُسرت بعيوب دقيقة في التصميم أو التنفيذ أو الافتراضات. التحقق التشفيري يعطي أدوات <b>لإثبات</b> (لا مجرد الجدال) أن النظام يحقق خصائصه.</p>
+<h3>هرم الضمان التشفيري — Assurance Hierarchy</h3>
+<svg viewBox="0 0 660 290" role="img" aria-label="هرم الضمان بخمسة مستويات">
+<g font-size="13" text-anchor="middle">
+<rect x="170" y="8" width="320" height="48" rx="8" fill="#243d83"/><text x="330" y="28" fill="#fff" font-weight="bold">Level 5 · Symbolic protocol verification</text><text x="330" y="46" fill="#dbe4ff" font-size="12">ProVerif · Tamarin</text>
+<rect x="135" y="62" width="390" height="48" rx="8" fill="#3157c8"/><text x="330" y="82" fill="#fff" font-weight="bold">Level 4 · Game-based computational proofs</text><text x="330" y="100" fill="#dbe4ff" font-size="12">EasyCrypt · CryptoVerif</text>
+<rect x="100" y="116" width="460" height="48" rx="8" fill="#21845b"/><text x="330" y="136" fill="#fff" font-weight="bold">Level 3 · Verified implementation</text><text x="330" y="154" fill="#d1fae5" font-size="12">F* · HACL* · Jasmin</text>
+<rect x="65" y="170" width="530" height="48" rx="8" fill="#c87521"/><text x="330" y="190" fill="#fff" font-weight="bold">Level 2 · Side-channel analysis</text><text x="330" y="208" fill="#fff3e0" font-size="12">ctgrind · dudect</text>
+<rect x="30" y="224" width="600" height="48" rx="8" fill="#c44747"/><text x="330" y="244" fill="#fff" font-weight="bold">Level 1 · Test vectors</text><text x="330" y="262" fill="#ffe4e1" font-size="12">NIST ACVP · Wycheproof</text>
+<text x="70" y="30" fill="#243d83" font-weight="bold">stronger</text><text x="70" y="48" fill="#64748b" font-size="11">more effort</text>
+<text x="600" y="30" fill="#c44747" font-weight="bold">easier</text><text x="600" y="48" fill="#64748b" font-size="11">↓ base</text></g></svg>
+<p class="caption">نشر ناضج يستهدف المستويين 1 و2 على الأقل؛ الأنظمة عالية الضمان (البنى الحرجة، IoT طويل العمر) تستهدف المستويات 3 إلى 5.</p>
+<div class="note"><b>فكّر:</b> الحصص 2 إلى 5 ذكرت خصائص الأمان (<bdi>IND-CPA</bdi>، <bdi>IND-CCA2</bdi>، عدم التزوير) دون برهان. لماذا لا يكفي ذكرها لملايين الأجهزة؟<br><b>الجواب:</b> الادعاء غير المُبرهن قد يقوم على حدس خاطئ، فيكسره خصم لم يتوقعه المصمم. <b>برهان الاختزال (Reduction)</b> يجعل سطح الهجوم صريحاً: يحدد بدقة الافتراضات التي يستند إليها الأمان، فعند مراجعتها (كالتهديد الكمومي في الحصة 5) نقيّم أثرها بصرامة لا بالتخمين.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">لماذا البراهين؟ وهرم الضمان</span></div><video controls preload="metadata" playsinline src="videos7/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. التحقق الرمزي من البروتوكولات — Symbolic Protocol Verification · <bdi>Level 5</bdi></h2>
+<p><b>نموذج المهاجم <bdi>Dolev-Yao</bdi>:</b> الشبكة مهاجم واحد كلّي القدرة يتحكم في كل رسالة: يعترض، يحجب، يعيد، يعيد الترتيب، ويحقن. لكن <b>البدائيات التشفيرية صناديق سوداء مثالية</b>: لا يكسر التشفير ولا يزوّر التوقيعات، بل يركّب ويفكك أي رسالة يملكها بحرية.</p>
+<svg viewBox="0 0 660 140" role="img" aria-label="نموذج دولف ياو">
+<g font-size="13.5" text-anchor="middle" font-weight="bold">
+<rect x="10" y="45" width="120" height="44" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="72" fill="#243d83">Alice</text>
+<rect x="530" y="45" width="120" height="44" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="590" y="72" fill="#243d83">Bob</text>
+<rect x="215" y="30" width="230" height="74" rx="12" fill="#c44747"/><text x="330" y="56" fill="#fff">Dolev-Yao attacker = network</text><text x="330" y="76" fill="#ffe4e1" font-size="11.5">intercept · block · replay · reorder · inject</text><text x="330" y="94" fill="#ffe4e1" font-size="11.5">cannot break crypto</text></g>
+<g stroke="#c44747" stroke-width="1.8"><line x1="132" y1="67" x2="211" y2="67" marker-end="url(#mr)"/><line x1="449" y1="67" x2="526" y2="67" marker-end="url(#mr)"/></g>
+<text x="330" y="128" font-size="12.5" fill="#64748b" text-anchor="middle">every message passes through the attacker</text></svg>
+<div class="grid">
+<div class="mini"><b>ProVerif</b><br><b>النمذجة:</b> <bdi>applied pi-calculus</bdi>؛ الأطراف الصادقة عمليات ترسل وتستقبل على قنوات يتحكم فيها الخصم.<br><b>الحل:</b> الخصائص استعلامات وصول أو تطابق، تُترجم إلى <b>Horn clauses</b> وتُحل آلياً. لا اشتقاق لحقيقة "سيئة" = الخاصية مُثبتة؛ وإلا يحاول بناء أثر هجوم ملموس (التحليل تقريبي، فقد يقول "لا يمكن الإثبات").<br><b>مثال:</b> <b><bdi>TLS 1.3</bdi></b>: إثبات السرية الأمامية والمصادقة، وكشف عيوب في المسودات.</div>
+<div class="mini"><b>Tamarin</b><br><b>النمذجة:</b> قواعد إعادة كتابة متعددة المجموعات (Multiset rewriting) على حالة من الحقائق، والخصم مدمج.<br><b>ميزات:</b> وضع آلي + <b>برهان تفاعلي</b> (المستخدم يوجّه شجرة البرهان ويضيف مبرهنات عند توقف الأتمتة)، نظريات المساواة (جبر DH، XOR)، و<b>التكافؤ الرصدي</b> لخصائص الخصوصية مثل عدم الربط.<br><b>مثال:</b> <b>5G AKA</b>: كشف <b>قابلية الربط (Linkability)</b>، أي أن مهاجماً نشطاً يتعرف على نفس الجهاز عبر الجلسات دون كسر أي بدائية.</div>
+</div>
+<p><b>السرية الأمامية (Forward secrecy):</b> مفاتيح الجلسات السابقة تبقى سرية حتى لو كُشف المفتاح طويل المدى لاحقاً (مرتبطة بـ ECDHE في الحصة 3).</p>
+<div class="note"><b>فكّر:</b> بما أن الأداتين تفترضان استحالة كسر البدائيات، ما فئة الهجمات التي لا تستطيعان كشفها بنيوياً؟<br><b>الجواب:</b> كل هجوم يستغل ضعفاً في <b>البدائية أو تنفيذها</b> لا في منطق البروتوكول: قنوات التوقيت الجانبية في تنفيذ AES، هجوم Padding oracle (الحصة 2)، مولّد أعداد عشوائية ضعيف يعطي nonce متوقعة. هذه تتجاوز البروتوكول كلياً، والأقسام التالية تسد هذه الثغرة.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">Dolev-Yao و ProVerif و Tamarin</span></div><video controls preload="metadata" playsinline src="videos7/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. البراهين الحسابية المبنية على الألعاب — <bdi>Game-Based Proofs</bdi> · <bdi>Level 4</bdi></h2>
+<p><b>لعبة الأمان (Security game):</b> تفاعل رسمي بين <b>المتحدّي (Challenger)</b> الذي يشغّل المخطط و<b>الخصم (Adversary)</b> الذي يحاول كسره. اللعبة تشفّر خاصية معيّنة (مثلاً <bdi>IND-CPA</bdi>: لا خصم فعّال يميّز تشفير رسالتين اختارهما بأفضلية غير مهملة).</p>
+<p><b>الاختزال (Reduction):</b> نثبت أن أي خصم فعّال يربح اللعبة بأفضلية غير مهملة يمكن استعماله كإجراء فرعي <b>لحل مسألة صعبة</b>، فيرتبط أمان المخطط بافتراض صعوبة محدد.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="قفزات الألعاب">
+<g font-size="12.5" text-anchor="middle">
+<rect x="5" y="40" width="145" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="77" y="64" fill="#243d83" font-weight="bold">Game 0</text><text x="77" y="84" fill="#334155">real AES-GCM</text>
+<rect x="172" y="40" width="145" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="244" y="64" fill="#243d83" font-weight="bold">Game 1</text><text x="244" y="84" fill="#334155">AES → random perm.</text>
+<rect x="339" y="40" width="145" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="411" y="64" fill="#243d83" font-weight="bold">Game 2</text><text x="411" y="84" fill="#334155">bound GHASH forgery</text>
+<rect x="506" y="40" width="149" height="62" rx="10" fill="#effaf4" stroke="#21845b"/><text x="580" y="64" fill="#176746" font-weight="bold">Ideal game</text><text x="580" y="84" fill="#176746">trivially secure</text>
+<text x="160" y="30" fill="#a85e17">+ PRP/PRF bound</text><text x="328" y="30" fill="#a85e17">+ bound</text><text x="495" y="30" fill="#a85e17">+ bound</text>
+<text x="330" y="134" fill="#243d83" font-weight="bold">real scheme secure up to the sum of the bounds</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="152" y1="71" x2="168" y2="71" marker-end="url(#mb)"/><line x1="319" y1="71" x2="335" y2="71" marker-end="url(#mb)"/><line x1="486" y1="71" x2="502" y2="71" marker-end="url(#mb)"/></g></svg>
+<table><tr><th>الأداة</th><th>الدور</th></tr>
+<tr><td><b>EasyCrypt</b></td><td>مساعد برهان: المشفّر يكتب البروتوكول والألعاب والاختزال، ثم يبني برهاناً <b>يدوياً</b> تتحقق منه الآلة؛ كل قفزة مبرَّرة رسمياً.</td></tr>
+<tr><td><b>CryptoVerif</b></td><td>يُؤتمت <b>البحث عن القفزات</b>: المستخدم يحدد البروتوكول والخصائص، والأداة تبحث عن سلسلة قفزات توصل للعبة مثالية. استُعمل لتحليل <bdi>TLS 1.3</bdi> و Signal و SSH.</td></tr></table>
+<div class="note"><b>فكّر:</b> البراهين الحسابية لا تفترض تشفيراً مثالياً، فلماذا وُضعت الأدوات الرمزية أعلى منها في الهرم؟<br><b>الجواب:</b> الهرم يعكس <b>النطاق</b> لا القوة المطلقة. براهين الألعاب تثبت أمان بدائيات محددة وتركيبها، عادة لتفاعل واحد محدود. الأدوات الرمزية تستدل على تنفيذات <b>كاملة متعددة الجلسات</b> ضد خصم كلي القدرة عبر كل تسلسلات الرسائل. هما <b>متكاملتان</b>: الألعاب تثبت سلامة لبنات البناء، والرمزية تثبت سلامة منطق البروتوكول.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">البراهين بالألعاب والاختزال</span></div><video controls preload="metadata" playsinline src="videos7/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>5. التنفيذات المُتحقَّق منها — Verified Implementations · <bdi>Level 3</bdi></h2>
+<p>حتى تصميم مُبرهن قد يكسره <b>تنفيذ معيب</b>: فيضان ذاكرة، حد حلقة خاطئ، أو تفرّع يعتمد على السر.</p>
+<p><b>التعريف:</b> كود يثبت برهان تتحقق منه الآلة أن <b>سلوكه الفعلي يطابق مواصفة رسمية</b>، أي لا يوجد أي مدخل يجعله ينحرف عن المواصفة (لا مجرد اجتياز الاختبارات).</p>
+<table><tr><th>الأداة</th><th>ما هي؟</th></tr>
+<tr><td><b><bdi>F*</bdi></b></td><td>لغة برمجة بأنواع تابعة (<bdi>Dependently-typed)</bdi> تُكتب فيها البرامج مع براهين صحتها وأمانها، وتُستخرج إلى C أو تجميع.</td></tr>
+<tr><td><b><bdi>HACL*</bdi></b></td><td>مكتبة بدائيات (<bdi>ChaCha20-Poly1305</bdi>، <bdi>Curve25519</bdi>، <bdi>Ed25519</bdi>، <bdi>SHA-2...)</bdi> مكتوبة ومُتحقق منها في <bdi>F*</bdi>: صحة وظيفية، أمان الذاكرة، و<b>استقلال عن السر</b>. مستعملة في Firefox (عبر NSS) ونواة Linux.</td></tr>
+<tr><td><b>Jasmin</b></td><td>لغة ومترجم لكود تشفير على مستوى التجميع مع براهين. مهم لأن مترجمات C قد تحوّل كود C ثابت الزمن إلى تجميع <b>غير ثابت الزمن</b> (بإدخال تفرعات أثناء التحسين)؛ مترجم Jasmin يحفظ الخاصية فيشمل الضمان الكود المُولَّد.</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">F* و HACL* و Jasmin</span></div><video controls preload="metadata" playsinline src="videos7/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>6. أدوات تحليل القنوات الجانبية — Side-Channel Analysis · <bdi>Level 2</bdi></h2>
+<table><tr><th></th><th>ctgrind</th><th>dudect</th></tr>
+<tr><td>الأساس</td><td>إطار Valgrind للتجهيز الديناميكي</td><td>إحصائي</td></tr>
+<tr><td>الطريقة</td><td>المدخلات السرية تُعلَّم "غير معرّفة"؛ يبلّغ عن أي شرط تفرّع أو عنوان ذاكرة يعتمد عليها</td><td>تشغيل الدالة مراراً بفئتين من المدخلات، ثم <b>اختبار Welch t</b> على توزيعات التوقيت</td></tr>
+<tr><td>يرى</td><td>التفرعات والوصول للذاكرة المعتمدة على السر في الملف التنفيذي</td><td>التنفيذ الفعلي على العتاد (الذاكرة المخبئية، متنبئ التفرع)</td></tr>
+<tr><td>يحتاج</td><td>استدعاءات تعليم فقط</td><td>لا تجهيز أبداً</td></tr></table>
+<div class="good">الأداتان <b>متكاملتان</b>: ctgrind يلتقط التفرعات في الملف التنفيذي، و dudect يكشف تسربات التوقيت من تأثيرات العتاد التي لا يراها نموذج ctgrind.</div>
+<div class="warn"><b>مثال واقعي — Lucky Thirteen:</b> هجوم على وضع CBC في TLS (MAC ثم التشفير) استغل فرقاً صغيراً جداً في توقيت فحص MAC يعتمد على طول الحشو. صعب الكشف بمراجعة الكود، لكنه بالضبط ما يكشفه القياس الإحصائي. ساهم في تحوّل الصناعة نحو أوضاع <b>AEAD</b> (الحصة 2).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">ctgrind و dudect و Lucky 13</span></div><video controls preload="metadata" playsinline src="videos7/part7.mp4"></video></div>
+</section>
+
+<section class="card"><h2>7. متجهات الاختبار — Test Vectors · <bdi>Level 1</bdi></h2>
+<p><b>متجه الاختبار (Test vector):</b> زوج مدخل ومخرج موثّق يجب أن يعيد إنتاجه أي تنفيذ صحيح بالضبط. يتحقق من <b>الصحة الوظيفية</b> (هل الجواب صحيح؟) لا من <b>الأمان</b> (هل يُحسب بأمان ودون تسرب؟).</p>
+<table><tr><th></th><th>NIST ACVP</th><th>Wycheproof (Google)</th></tr>
+<tr><td>ما هو؟</td><td>بروتوكول عبر الإنترنت لاختبار التنفيذات آلياً ضد خوارزميات NIST</td><td>مجموعة اختبار مفتوحة المصدر بآلاف المتجهات</td></tr>
+<tr><td>كيف؟</td><td>التنفيذ يسجّل عند خادم ACVP، يستقبل متجهات مولَّدة، منها اختبارات <b>Monte Carlo</b> (إعادة المخرجات كمدخلات لكشف أخطاء إدارة الحالة)</td><td>متجهات تلتقط مزالق معروفة: حشو RSA مشوّه (Bleichenbacher)، توقيعات ECDSA حدّية، نقاط منحنى غير صالحة في ECDH، حالات nonce و tag في GCM</td></tr>
+<tr><td>يختبر</td><td>الصحة على المدخلات <b>العادية</b></td><td>المتانة ضد المدخلات <b>العدائية</b></td></tr>
+<tr><td>أهمية</td><td>شرط مسبق لـ <b><bdi>FIPS 140-3</bdi></b> ← مطلوب عملياً للحكومة الأمريكية</td><td>كل فئة تقابل أخطاء تاريخية حقيقية</td></tr></table>
+</section>
+
+<section class="card"><h2>8. مقارنة المستويات الخمسة — Comparing the Five Levels</h2>
+<table><tr><th>المستوى</th><th>الأدوات</th><th>ماذا يُثبت</th><th>الحد الأساسي</th></tr>
+<tr><td>1</td><td>ACVP, Wycheproof</td><td>مخرج صحيح لمدخلات عادية وعدائية</td><td>لا يثبت أمان التوقيت ولا خصائص أعمق</td></tr>
+<tr><td>2</td><td>ctgrind, dudect</td><td>لا تفرعات ولا وصول ذاكرة يعتمد على السر (مُلاحظ)</td><td>لا يثبت منطق البروتوكول ولا الصحة الوظيفية</td></tr>
+<tr><td>3</td><td><bdi>F*</bdi>, <bdi>HACL*</bdi>, Jasmin</td><td>الكود يطابق المواصفة؛ آمن الذاكرة؛ مستقل عن السر</td><td>تغطية الخوارزميات ما زالت ناقصة</td></tr>
+<tr><td>4</td><td>EasyCrypt, CryptoVerif</td><td>الأمان يُختزل إلى افتراض صعوبة</td><td>عادة تفاعل واحد، لا بروتوكولات متعددة الجلسات</td></tr>
+<tr><td>5</td><td>ProVerif, Tamarin</td><td>خصائص البروتوكول لكل التنفيذات تحت <bdi>Dolev-Yao</bdi></td><td>تشفير صندوق أسود؛ لا يكشف ضعف البدائيات</td></tr></table>
+<div class="warn">لا مستوى يغني عن الآخر: بروتوكول مُتحقق منه رمزياً فوق تنفيذ غير مُتحقق منه وغير ثابت الزمن يحقق أقل بكثير مما يوحي به الهرم، لأن السلسلة <b>بقوة أضعف حلقاتها</b>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 8</b><span class="vt">متجهات الاختبار والهرم كاملاً</span></div><video controls preload="metadata" playsinline src="videos7/part8.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Anonymization / Pseudonymization</td><td>بلا رجعة وخارج GDPR / قابل للعكس بجدول ربط وما زال منظماً.</td></tr>
+<tr><td><bdi>Quasi-identifiers</bdi></td><td>رمز بريدي، عمر، جنس: لا تعرّف وحدها، تعرّف معاً.</td></tr>
+<tr><td><bdi>k-anonymity</bdi></td><td>كل تركيبة تتكرر k مرات على الأقل؛ بالتعميم.</td></tr>
+<tr><td>Homogeneity attack</td><td>نفس القيمة الحساسة لكل المجموعة ← تُكشف.</td></tr>
+<tr><td>ℓ-diversity / t-closeness</td><td>ℓ قيم حساسة مختلفة / تحسين ضد الانحراف والتشابه.</td></tr>
+<tr><td>Differential privacy</td><td>Pr[M(<bdi>D₁</bdi>)∈S] ≤ e^ε·Pr[M(<bdi>D₂</bdi>)∈S] + δ؛ مستقلة عن معرفة المهاجم.</td></tr>
+<tr><td>Laplace mechanism</td><td>العدد + <bdi>Lap(S/ε)</bdi>؛ ε صغير = ضجيج أكثر = خصوصية أقوى.</td></tr>
+<tr><td>Synthetic data</td><td>نموذج يولّد سجلات مصطنعة بنفس الإحصاءات.</td></tr>
+<tr><td><bdi>Dolev-Yao</bdi></td><td>الخصم هو الشبكة؛ التشفير صندوق أسود مثالي.</td></tr>
+<tr><td><bdi>ProVerif / Tamarin</bdi></td><td><bdi>pi-calculus</bdi> و Horn clauses / multiset rewriting وبرهان تفاعلي؛ <bdi>TLS 1.3 / 5G AKA</bdi>.</td></tr>
+<tr><td>Security game + reduction</td><td>Challenger مقابل Adversary؛ الكسر ← حل مسألة صعبة؛ قفزات ألعاب.</td></tr>
+<tr><td>EasyCrypt / CryptoVerif</td><td>برهان يدوي تتحقق منه الآلة / بحث آلي عن القفزات.</td></tr>
+<tr><td><bdi>F*</bdi>, <bdi>HACL*</bdi>, Jasmin</td><td>كود مُثبت؛ <bdi>HACL*</bdi> في Firefox و Linux؛ Jasmin يحفظ ثبات الزمن في التجميع.</td></tr>
+<tr><td><bdi>ctgrind / dudect</bdi></td><td>Valgrind وتعليم السر / اختبار Welch t على العتاد؛ Lucky Thirteen.</td></tr>
+<tr><td><bdi>ACVP / Wycheproof</bdi></td><td>مدخلات عادية و Monte Carlo و <bdi>FIPS 140-3</bdi> / مدخلات عدائية.</td></tr>
+<tr><td>Weakest link</td><td>السلسلة بقوة أضعف مستوى.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 7 الأصلي: <bdi>Session 7</bdi> — Anonymization &amp; Cryptographic Verification.</footer>
+</body></html>

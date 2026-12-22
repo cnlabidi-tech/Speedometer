@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 6 | IAM I</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 6</h1><p>Identity &amp; Access Management I — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">بعد بناء صندوق أدوات التشفير (الحصص 2 إلى 5)، نطبّقه على سؤال يومي: <b>من</b> (أو أي جهاز) يُسمح له أن يفعل <b>ماذا</b>؟</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="خريطة إدارة الهوية والوصول">
+<g font-size="14" text-anchor="middle" font-weight="bold">
+<rect x="230" y="8" width="200" height="44" rx="12" fill="#243d83"/><text x="330" y="35" fill="#fff">IAM</text>
+<rect x="5" y="92" width="150" height="50" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="114" fill="#243d83">1. Authentication</text><text x="80" y="132" fill="#64748b" font-size="11.5">who are you?</text>
+<rect x="170" y="92" width="150" height="50" rx="10" fill="#effaf4" stroke="#21845b"/><text x="245" y="114" fill="#176746">2. Authorization</text><text x="245" y="132" fill="#64748b" font-size="11.5">what may you do?</text>
+<rect x="335" y="92" width="150" height="50" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="410" y="114" fill="#a85e17">3. Identity mgmt</text><text x="410" y="132" fill="#64748b" font-size="11.5">lifecycle</text>
+<rect x="500" y="92" width="155" height="50" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="577" y="114" fill="#a93434">4. Certificates</text><text x="577" y="132" fill="#64748b" font-size="11.5">fleet scale</text>
+</g><g stroke="#3157c8" stroke-width="1.6" fill="none"><path d="M330 52 L80 90" marker-end="url(#mb)"/><path d="M330 52 L245 90" marker-end="url(#mb)"/><path d="M330 52 L410 90" marker-end="url(#mb)"/><path d="M330 52 L577 90" marker-end="url(#mb)"/></g></svg>
+</section>
+
+<section class="card"><h2>1. المصادقة — Authentication</h2>
+<table><tr><th>المصادقة (Authentication)</th><th>التفويض (Authorization)</th></tr>
+<tr><td>"من أنت؟" — التحقق من هوية مُدّعاة</td><td>"ماذا يُسمح لك؟" — منح أو منع أفعال لهوية مُصادَق عليها</td></tr></table>
+<div class="warn">الاثنان <b>مستقلان منطقياً</b>: يمكن مصادقة مستخدم بقوة وعدم السماح له بشيء، أو مصادقته بضعف وإعطاؤه صلاحيات واسعة (وهذه تركيبة <b>خطيرة</b>).</div>
+<h3>العوامل الثلاثة — Multi-Factor Authentication</h3>
+<svg viewBox="0 0 660 200" role="img" aria-label="عوامل المصادقة الثلاثة">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="8" width="205" height="120" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="107" y="32" fill="#243d83" font-weight="bold" font-size="14.5">Something you KNOW</text><text x="107" y="56" fill="#334155">password · PIN</text><text x="107" y="76" fill="#334155">security question</text><text x="107" y="108" fill="#a93434" font-size="12">guessed, phished, leaked</text>
+<rect x="228" y="8" width="205" height="120" rx="12" fill="#effaf4" stroke="#21845b"/><text x="330" y="32" fill="#176746" font-weight="bold" font-size="14.5">Something you HAVE</text><text x="330" y="56" fill="#334155">token · TOTP app</text><text x="330" y="76" fill="#334155">smart card · device key</text><text x="330" y="108" fill="#a93434" font-size="12">lost, stolen, cloned</text>
+<rect x="450" y="8" width="205" height="120" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="552" y="32" fill="#a85e17" font-weight="bold" font-size="14.5">Something you ARE</text><text x="552" y="56" fill="#334155">fingerprint · iris</text><text x="552" y="76" fill="#334155">face · voice</text><text x="552" y="108" fill="#a93434" font-size="12">cannot be revoked</text>
+<rect x="215" y="152" width="230" height="42" rx="12" fill="#243d83"/><text x="330" y="171" fill="#fff" font-weight="bold">2FA / MFA</text><text x="330" y="187" fill="#dbe4ff" font-size="11.5">2+ factors from different categories</text>
+</g><g stroke="#3157c8" stroke-width="1.6"><line x1="107" y1="130" x2="250" y2="152" marker-end="url(#mb)"/><line x1="330" y1="130" x2="330" y2="150" marker-end="url(#mb)"/><line x1="552" y1="130" x2="410" y2="152" marker-end="url(#mb)"/></g></svg>
+<p class="caption">القوة تأتي من الجمع بين عوامل من <b>فئات مختلفة</b>، لا من نفس الفئة مرتين (كلمتا سر ليستا مصادقة متعددة).</p>
+
+<h3>1.1 المصادقة البسيطة — <bdi>Single-Factor</bdi></h3>
+<p>تفحص عاملاً واحداً، غالباً شيئاً تعرفه. في IoT تتضخم كل نقاط ضعفها:</p>
+<ul><li>المصنّعون يشحنون <b>نفس كلمة السر الافتراضية</b> لكل خط الإنتاج (Mirai، الحصة 1).</li>
+<li>الأجهزة بلا واجهة عملية لإدخال كلمة سر قوية وفريدة.</li>
+<li>المستخدمون نادراً ما يغيّرون كلمة السر الافتراضية.</li></ul>
+
+<h3>1.2 المصادقة المتبادلة — Mutual Authentication (mTLS)</h3>
+<p>في المصادقة <b>أحادية الاتجاه</b> يثبت طرف واحد هويته (المتصفح يتحقق من شهادة الخادم فقط). في <b>المتبادلة</b> يثبت <b>الطرفان</b> هويتهما قبل اعتبار الجلسة قائمة.</p>
+<svg viewBox="0 0 660 270" role="img" aria-label="مصافحة mTLS">
+<g font-size="14" text-anchor="middle" font-weight="bold">
+<rect x="20" y="8" width="130" height="40" rx="10" fill="#243d83"/><text x="85" y="33" fill="#fff">Device</text>
+<rect x="510" y="8" width="130" height="40" rx="10" fill="#21845b"/><text x="575" y="33" fill="#fff">Server</text></g>
+<g stroke="#9aa3b5" stroke-width="2" stroke-dasharray="4 4"><line x1="85" y1="50" x2="85" y2="232"/><line x1="575" y1="50" x2="575" y2="232"/></g>
+<g font-size="13" text-anchor="middle" fill="#243d83">
+<line x1="88" y1="72" x2="570" y2="72" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="66">1. ClientHello</text>
+<line x1="572" y1="106" x2="90" y2="106" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="100" fill="#176746">2. ServerHello + server certificate</text>
+<line x1="572" y1="140" x2="90" y2="140" stroke="#c87521" stroke-width="2" marker-end="url(#mo)"/><text x="330" y="134" fill="#a85e17">3. CertificateRequest (asks for client cert)</text>
+<line x1="88" y1="174" x2="570" y2="174" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="168">4. device certificate + proof of private key</text>
+<text x="330" y="204" fill="#334155">5. both verify each other's certificate chain</text>
+<rect x="150" y="236" width="360" height="30" rx="9" fill="#effaf4" stroke="#21845b"/><text x="330" y="256" fill="#176746" font-weight="bold">mutually authenticated session</text></g></svg>
+<div class="warn"><b>لماذا تحتاجها بوابات IoT؟</b> خلفية سحابية تثبت هويتها فقط (TLS أحادي، مثل تصفح الويب) تترك الباب مفتوحاً لجهاز <b>مزيّف</b> يتصل ويحقن قياسات كاذبة، لأنها لم تتحقق من هوية الجهاز أصلاً. في IoT الصناعي والبنى الحرجة، الاتجاهان مهمان بنفس الدرجة.</div>
+<div class="note"><b>فكّر:</b> جهاز أكمل مصافحة mTLS بنجاح. ماذا يُثبت هذا وماذا لا يُثبت؟<br><b>الجواب:</b> يثبت أن الطرف <b>يملك المفتاح الخاص</b> لشهادة صادرة عن جهة موثوقة. ولا يثبت أن البرنامج الثابت سليم الآن، ولا أن الجهاز لم يُعبث به فعلياً بعد إصدار الشهادة، ولا أن الشهادة لم تُلغَ (إلا إذا فُحص الإلغاء منفصلاً). المصادقة تثبت الهوية <b>في لحظة</b>، لا الثقة المستمرة، لذلك يُضاف <b>التحقق عن بعد (Remote attestation)</b> فوقها، لا بدلاً منها.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">المصادقة: العوامل الثلاثة و mTLS</span></div><video controls preload="metadata" playsinline src="videos6/part1.mp4"></video></div>
+<h3>1.3 المصادقة البيومترية — Biometric &amp; Fuzzy Extractor</h3>
+<p>القراءات البيومترية <b>لا تتطابق أبداً بتاً ببت</b> بين التسجيل والتحقق (ضجيج الحساس والتغير الطبيعي). الحل هو <b>المستخرج الضبابي (Fuzzy extractor)</b>:</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="المستخرج الضبابي">
+<g font-size="13.5" text-anchor="middle">
+<text x="70" y="22" fill="#243d83" font-weight="bold">Enrollment</text>
+<rect x="10" y="32" width="120" height="44" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="59" fill="#243d83" font-weight="bold">reading w</text>
+<rect x="190" y="32" width="140" height="44" rx="9" fill="#243d83"/><text x="260" y="59" fill="#fff" font-weight="bold">Fuzzy extractor</text>
+<rect x="390" y="10" width="120" height="36" rx="9" fill="#effaf4" stroke="#21845b"/><text x="450" y="33" fill="#176746" font-weight="bold">stable key R</text>
+<rect x="390" y="60" width="120" height="36" rx="9" fill="#fff5e9" stroke="#c87521"/><text x="450" y="83" fill="#a85e17" font-weight="bold">helper data P</text>
+<rect x="540" y="30" width="115" height="50" rx="9" fill="#f7f9fd" stroke="#9aa3b5"/><text x="597" y="52" fill="#334155" font-size="12.5">store only</text><text x="597" y="70" fill="#334155" font-size="12.5">P + hash(R)</text>
+<text x="70" y="122" fill="#243d83" font-weight="bold">Verification</text>
+<rect x="10" y="132" width="120" height="44" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="153" fill="#243d83" font-weight="bold">noisy w′ ≈ w</text><text x="70" y="169" fill="#64748b" font-size="11">w′ ≠ w exactly</text>
+<rect x="190" y="132" width="140" height="44" rx="9" fill="#243d83"/><text x="260" y="159" fill="#fff" font-weight="bold">reconstruct</text>
+<rect x="390" y="136" width="120" height="36" rx="9" fill="#effaf4" stroke="#21845b"/><text x="450" y="159" fill="#176746" font-weight="bold">same R ✓</text>
+</g><g stroke="#3157c8" stroke-width="1.8" fill="none"><line x1="132" y1="54" x2="186" y2="54" marker-end="url(#mb)"/><line x1="332" y1="46" x2="386" y2="30" marker-end="url(#mb)"/><line x1="332" y1="62" x2="386" y2="78" marker-end="url(#mb)"/><line x1="132" y1="154" x2="186" y2="154" marker-end="url(#mb)"/><line x1="332" y1="154" x2="386" y2="154" marker-end="url(#mb)"/><path d="M450 98 C450 120 300 110 270 130" stroke="#c87521" stroke-dasharray="5 4" marker-end="url(#mo)"/></g></svg>
+<p>بيانات المساعدة <span class="en">P</span> وحدها تكشف قدراً <b>صغيراً ومحدوداً</b> فقط عن <span class="en">R</span> أو <span class="en">w</span>.</p>
+<div class="warn"><b>لا تخزّن البصمة الخام أبداً:</b> البصمة لا يمكن <b>تغييرها</b> كما تُغيَّر كلمة السر، فللإنسان عدد ثابت من البصمات مدى الحياة. تخزين الصور الخام = خطر دائم لا يُلغى عند التسريب. المستخرج الضبابي يخزّن فقط <span class="en">P</span> وتجزئة <span class="en">R</span>، فالتسريب لا يكشف نسخة قابلة للاستعمال من بصمة أحد.</div>
+
+<h3>1.4 التحدي والاستجابة وكلمات السر لمرة واحدة</h3>
+<p><b>بروتوكول التحدي والاستجابة (<bdi>Challenge-Response)</bdi>:</b> خطوة أعلى من سر ثابت، دون آلية mTLS غير المتناظرة كاملة.</p>
+<svg viewBox="0 0 660 160" role="img" aria-label="التحدي والاستجابة">
+<g font-size="14" text-anchor="middle" font-weight="bold">
+<rect x="20" y="8" width="150" height="40" rx="10" fill="#21845b"/><text x="95" y="33" fill="#fff">Verifier (K)</text>
+<rect x="490" y="8" width="150" height="40" rx="10" fill="#243d83"/><text x="565" y="33" fill="#fff">Claimant (K)</text></g>
+<g font-size="13.5" text-anchor="middle">
+<line x1="172" y1="70" x2="486" y2="70" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="63" fill="#176746">fresh random challenge c</text>
+<line x1="486" y1="104" x2="172" y2="104" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="97" fill="#243d83">r = MAC(K, c)</text>
+<rect x="130" y="120" width="400" height="34" rx="9" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="142" fill="#243d83">verifier computes MAC(K, c) and compares with r</text></g></svg>
+<div class="good">لأن <span class="en">c</span> جديد وغير متوقع في كل مرة، لا يمكن <b>إعادة تشغيل (Replay)</b> استجابة مسجّلة. لو أعاد المتحقق استعمال <span class="en">c</span> لتحوّل المخطط إلى اعتماد ثابت قابل للإعادة.</div>
+<p><b>كلمة السر لمرة واحدة المبنية على الوقت (TOTP):</b> سر مشترك <span class="en">K</span> يُتفق عليه مرة واحدة عند التسجيل، ثم:</p>
+<div class="note" style="text-align:center;font-size:16px"><span class="en">C = ⌊(T − T₀) / X⌋</span> &nbsp;(<bdi>X = 30 s)</bdi><br><span class="en">OTP = Truncate(HMAC(K, C)) mod 10ᵈ</span> &nbsp;(<bdi>d = 6)</bdi></div>
+<p>رمز قصير يتغير كل <span class="en">X</span> ثانية، ويحسبه أي طرف يملك <span class="en">K</span> وساعة متزامنة، <b>دون أي اتصال شبكي</b> عند التحقق.</p>
+<div class="good"><b>مثال IoT:</b> تقني في الميدان يأذن بإرجاع البرنامج الثابت لنسخة سابقة: هاتفه والجهاز يحسبان نفس الرمز من السر المشترك والساعات المتزامنة، وهذا مناسب لأجهزة متصلة بشكل متقطع.</div>
+<div class="note"><b>فكّر:</b> مهاجم اخترق قاعدة بيانات أسرار TOTP لكل المستخدمين. ما الفرق عن اختراق قاعدة كلمات سر؟<br><b>الجواب:</b> يستطيع توليد رموز صحيحة لكل الحسابات <b>إلى الأبد</b>، لأن <span class="en">K</span> سر متناظر لا تجزئة أحادية. أما قاعدة كلمات سر مجزّأة جيداً فتسمح في أسوأ الحالات بالتخمين دون اتصال، لا بانتحال مباشر. لذلك تحتاج أسرار TOTP نفس حماية أي مفتاح متناظر طويل المدى (تشفير عند التخزين، وصول مقيّد).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">البصمة، التحدي والاستجابة، و TOTP</span></div><video controls preload="metadata" playsinline src="videos6/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. التفويض — Authorization</h2>
+<h3>التحكم في الوصول المبني على الأدوار — RBAC</h3>
+<p>الصلاحيات لا تُعطى للأفراد مباشرة، بل <b>للأدوار</b>، والأفراد يُسنَدون إلى أدوار.</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="الهويات والأدوار والصلاحيات">
+<g font-size="13.5" text-anchor="middle">
+<text x="95" y="18" fill="#243d83" font-weight="bold">Identities I</text><text x="330" y="18" fill="#176746" font-weight="bold">Roles R</text><text x="565" y="18" fill="#a85e17" font-weight="bold">Permissions P</text>
+<rect x="20" y="30" width="150" height="34" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="95" y="52" fill="#243d83">technician 1</text>
+<rect x="20" y="74" width="150" height="34" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="95" y="96" fill="#243d83">technician 2</text>
+<rect x="20" y="118" width="150" height="34" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="95" y="140" fill="#243d83">… 50 technicians</text>
+<rect x="240" y="68" width="180" height="44" rx="10" fill="#21845b"/><text x="330" y="95" fill="#fff" font-weight="bold">Firmware Administrator</text>
+<rect x="490" y="50" width="150" height="34" rx="8" fill="#fff5e9" stroke="#c87521"/><text x="565" y="72" fill="#a85e17">push firmware</text>
+<rect x="490" y="98" width="150" height="34" rx="8" fill="#f7f9fd" stroke="#9aa3b5" stroke-dasharray="4 3"/><text x="565" y="120" fill="#94a3b8">✗ billing / delete fleet</text></g>
+<g stroke="#21845b" stroke-width="1.6" fill="none"><line x1="172" y1="47" x2="238" y2="82" marker-end="url(#mg)"/><line x1="172" y1="91" x2="238" y2="91" marker-end="url(#mg)"/><line x1="172" y1="135" x2="238" y2="100" marker-end="url(#mg)"/><line x1="422" y1="84" x2="488" y2="68" stroke="#c87521" marker-end="url(#mo)"/></g></svg>
+<p class="formula" style="text-align:center"><span class="en">role_perms : R → 2ᴾ · identity_roles : I → 2ᴿ</span><br>الهوية <span class="en">i</span> تملك الصلاحية <span class="en">p</span> إذا كانت <span class="en">p</span> ضمن صلاحيات دور من أدوارها.</p>
+<div class="good"><b>مثال:</b> بدل إعطاء "دفع التحديثات" لخمسين تقنياً واحداً واحداً، ننشئ دوراً ونسند إليه التقنيين. عند انتقال تقني لفريق آخر، نغيّر دوره فقط. مع <b>مبدأ أقل صلاحية (Least privilege)</b>: كل دور يحمل الحد الأدنى فقط (التقني لا يعدّل الفواتير ولا يحذف الأساطيل).</div>
+<div class="note"><b>فكّر:</b> ماذا يعجز RBAC عن التعبير عنه بوضوح؟<br><b>الجواب:</b> الشروط <b>السياقية والدقيقة</b>، مثل "يدفع التحديثات فقط لأجهزة منطقته، وفقط في نوافذ الصيانة". في RBAC يحتاج هذا عدداً هائلاً من الأدوار الضيقة. <b>ABAC</b> (المبني على السمات) يقيّم سياسات على سمات المستخدم والمورد والسياق، فيعبّر عنها بشكل طبيعي.</div>
+
+<h3>2.1 التفويض بالرموز — <bdi>OAuth 2.0</bdi></h3>
+<p><b>رمز الوصول (Access token):</b> يصدره <b>خادم التفويض</b> بعد المصادقة والموافقة، ويحمل <b>نطاقات (Scopes)</b> محددة و<b>وقت انتهاء</b>. إذا كان موقّعاً ومكتفياً بذاته (مثل JWT)، يتحقق منه <b>خادم الموارد</b> محلياً دون الرجوع لخادم التفويض في كل طلب.</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="تدفق OAuth للقفل الذكي">
+<g font-size="13.5" text-anchor="middle" font-weight="bold">
+<rect x="10" y="70" width="130" height="50" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="75" y="100" fill="#243d83">Homeowner</text>
+<rect x="265" y="10" width="150" height="50" rx="10" fill="#21845b"/><text x="340" y="32" fill="#fff">Lock platform</text><text x="340" y="50" fill="#d1fae5" font-size="11">authorization server</text>
+<rect x="265" y="130" width="150" height="50" rx="10" fill="#243d83"/><text x="340" y="160" fill="#fff">Mobile app</text>
+<rect x="520" y="70" width="130" height="50" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="585" y="92" fill="#a85e17">Lock API</text><text x="585" y="110" fill="#a85e17" font-size="11">resource server</text></g>
+<g font-size="12" fill="#334155" text-anchor="middle">
+<line x1="142" y1="80" x2="262" y2="40" stroke="#3157c8" stroke-width="1.8" marker-end="url(#mb)"/><text x="170" y="48">1. logs in directly</text>
+<line x1="340" y1="62" x2="340" y2="126" stroke="#21845b" stroke-width="1.8" marker-end="url(#mg)"/><text x="440" y="90">2. scoped token</text><text x="440" y="106">"unlock only, 24 h"</text>
+<line x1="418" y1="150" x2="530" y2="122" stroke="#c87521" stroke-width="1.8" marker-end="url(#mo)"/><text x="510" y="160">3. unlock request</text></g></svg>
+<p class="caption">التطبيق لا يرى كلمة سر صاحب البيت ولا يخزنها أبداً.</p>
+<div class="note"><b>فكّر:</b> سُرق رمز نطاقه "طلب الفتح فقط" وينتهي بعد 24 ساعة. قارن بسرقة كلمة السر.<br><b>الجواب:</b> الرمز يسمح فقط بطلبات الفتح، ولمدة 24 ساعة على الأكثر: لا تغيير للإعدادات، ولا إضافة أقفال، ولا وصول دائم. كلمة السر المسروقة تعطي وصولاً <b>كاملاً وغير محدود المدة</b> حتى يلاحظ صاحب البيت ويغيّرها. النطاق والانتهاء يحدّان مباشرة من <b>نطاق الضرر (Blast radius)</b>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">التفويض: RBAC و ABAC و OAuth</span></div><video controls preload="metadata" playsinline src="videos6/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. إدارة الهوية — Identity Management</h2>
+<p><b>دورة حياة الهوية (Identity Lifecycle):</b></p>
+<svg viewBox="0 0 660 130" role="img" aria-label="دورة حياة الهوية">
+<g font-size="13.5" text-anchor="middle" font-weight="bold">
+<rect x="5" y="20" width="145" height="56" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="77" y="44" fill="#243d83">Provisioning</text><text x="77" y="64" fill="#64748b" font-size="11">create at factory</text>
+<rect x="172" y="20" width="145" height="56" rx="10" fill="#effaf4" stroke="#21845b"/><text x="244" y="44" fill="#176746">Active use</text><text x="244" y="64" fill="#64748b" font-size="11">authN / authZ events</text>
+<rect x="339" y="20" width="145" height="56" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="411" y="44" fill="#a85e17">Rotation</text><text x="411" y="64" fill="#64748b" font-size="11">replace keys / certs</text>
+<rect x="506" y="20" width="149" height="56" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="580" y="44" fill="#a93434">Deprovisioning</text><text x="580" y="64" fill="#64748b" font-size="11">revoke all access</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="152" y1="48" x2="168" y2="48" marker-end="url(#mb)"/><line x1="319" y1="48" x2="335" y2="48" marker-end="url(#mb)"/><line x1="486" y1="48" x2="502" y2="48" marker-end="url(#mb)"/></g>
+<path d="M411 80 C411 118 244 118 244 80" stroke="#c87521" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#mo)"/><text x="327" y="124" font-size="11.5" fill="#a85e17" text-anchor="middle">periodic or reactive</text></svg>
+<div class="good"><b>التزويد على نطاق المصنع:</b> زوج المفاتيح يُولَّد <b>داخل</b> العنصر الآمن أو TPM لكل وحدة (فالمفتاح الخاص لا يوجد خارجها أبداً)، وجهة إصدار المصنع (Factory CA) المحمي مفتاحها في <b>HSM</b> توقّع شهادة الجهاز قبل خروجه من المصنع. هكذا نتجنب أي خطوة لاحقة أقل تحكماً قد يُكشف فيها المفتاح أثناء النقل.</div>
+<div class="note"><b>فكّر:</b> مصنّع أفلس وأُغلقت خلفية الهوية السحابية التي تعتمد عليها الأجهزة لتجديد الشهادات وفحص الإلغاء. ماذا يحدث مع الوقت؟<br><b>الجواب:</b> تفقد الأجهزة تدريجياً قدرة التجديد وفحص الإلغاء. فإما تتوقف (إذا صُممت <b>لتفشل مغلقة · Fail closed</b>)، أو الأسوأ تستمر بشهادات منتهية (إذا صُممت <b>لتفشل مفتوحة · Fail open</b>). إدارة الهوية <b>اعتماد تشغيلي مستمر</b> لا إعداد لمرة واحدة، والأجهزة طويلة العمر تحتاج خطة لتوقف المورّد.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">دورة حياة هوية الجهاز</span></div><video controls preload="metadata" playsinline src="videos6/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. إدارة الشهادات على نطاق الأسطول — Certificate Management at Fleet Scale</h2>
+<p><b>التسجيل الآلي (EST · <bdi>RFC 7030)</bdi>:</b> بروتوكول يطلب به الجهاز شهادة جديدة من جهة الإصدار <b>آلياً</b> عبر TLS، مع مصادقة الطلب بشهادة التصنيع الموجودة لبناء الثقة في الشهادة التشغيلية الجديدة، دون أي خطوة يدوية لكل جهاز.</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="تسجيل الشهادات الآلي EST">
+<g font-size="13.5" text-anchor="middle" font-weight="bold">
+<rect x="10" y="30" width="170" height="56" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="95" y="54" fill="#243d83">Device</text><text x="95" y="74" fill="#64748b" font-size="11">manufacturing cert</text>
+<rect x="480" y="30" width="170" height="56" rx="10" fill="#21845b"/><text x="565" y="54" fill="#fff">CA (EST server)</text><text x="565" y="74" fill="#d1fae5" font-size="11">issues operational cert</text></g>
+<g font-size="12.5" text-anchor="middle"><line x1="182" y1="48" x2="476" y2="48" stroke="#3157c8" stroke-width="1.8" marker-end="url(#mb)"/><text x="330" y="40" fill="#243d83">request over TLS, signed with factory identity</text>
+<line x1="476" y1="72" x2="182" y2="72" stroke="#21845b" stroke-width="1.8" marker-end="url(#mg)"/><text x="330" y="90" fill="#176746">new certificate — no manual step</text>
+<text x="330" y="114" fill="#64748b">EST-coaps (RFC 9148) for constrained CoAP devices</text></g></svg>
+<div class="warn"><b>لماذا يفشل التسيير اليدوي؟</b> تجديد يدوي يكاد يُحتمل لبضع مئات من خوادم مركز بيانات، ومستحيل لمليون حساس ميداني. EST و <bdi>EST-coaps</bdi> موجودان لأن الإدارة اليدوية <b>مستحيلة تشغيلياً</b>، لا مجرد متعبة.</div>
+<div class="good"><b>الشهادات قصيرة العمر (Short-lived certificates):</b> شهادات صالحة لساعات أو أيام بدل سنوات، تُجدَّد آلياً عبر EST. شهادة جهاز مخترق تنتهي بسرعة فتضيق نافذة المهاجم. ننقل العبء من بنية <b>الإلغاء</b> (CRL و OCSP) إلى بنية <b>التجديد</b>، وهي أبسط لأسطول مؤتمت أصلاً.</div>
+<div class="note"><b>فكّر:</b> شهادات بصلاحية سنة وتجديد آلي، لكن خللاً يُفشل التجديد بصمت لـ 5% من الأسطول. ماذا يحدث بعد سنة؟<br><b>الجواب:</b> تنتهي شهاداتهم، فإما يفقدون الاتصال كلياً، أو (إذا أُسيء ضبط المتحقق) يعملون بشهادات منتهية: فشل <b>صامت</b>. إذن <b>المراقبة والتنبيه</b> على فشل التجديد متطلب أساسي، ويجب التجديد قبل الانتهاء بوقت كافٍ (عادة عند حوالي <b>ثلثي</b> مدة الصلاحية) لترك نافذة للإصلاح.</div>
+
+<h3>4.1 الهوية الموحّدة — Federated Identity</h3>
+<p>هوية أُنشئت عند منظمة (<b>مزوّد الهوية · Identity provider</b>) تُقبل وتُستعمل عند منظمة أخرى (<b>الطرف المعتمِد · Relying party</b>) دون أن تدير هذه الأخيرة اعتمادات تلك الهوية، عبر <b>تأكيد أو رمز موقّع</b> يتحقق منه الطرف المعتمد تشفيرياً. مهم في أنظمة IoT التي تجمع المصنّع ومشغّل المنصة والمدمجين الخارجيين.</p>
+
+<h3>4.2 انعدام الثقة — Zero Trust</h3>
+<svg viewBox="0 0 660 200" role="img" aria-label="المحيط التقليدي مقابل انعدام الثقة">
+<g font-size="13.5" text-anchor="middle">
+<rect x="10" y="10" width="305" height="180" rx="14" fill="#fff0ed" stroke="#c44747"/><text x="162" y="34" fill="#a93434" font-weight="bold" font-size="14.5">Perimeter model</text>
+<rect x="40" y="50" width="245" height="100" rx="40" fill="#fff" stroke="#c44747" stroke-dasharray="6 4"/><text x="162" y="72" fill="#a93434" font-size="12">inside = trusted</text>
+<circle cx="90" cy="110" r="16" fill="#c44747"/><text x="90" y="115" fill="#fff" font-size="11">cam</text>
+<circle cx="235" cy="110" r="16" fill="#334155"/><text x="235" y="115" fill="#fff" font-size="11">PLC</text>
+<text x="162" y="176" fill="#a93434" font-size="12">lateral movement is free</text>
+<rect x="345" y="10" width="305" height="180" rx="14" fill="#effaf4" stroke="#21845b"/><text x="497" y="34" fill="#176746" font-weight="bold" font-size="14.5">Zero trust</text>
+<circle cx="410" cy="110" r="16" fill="#c44747"/><text x="410" y="115" fill="#fff" font-size="11">cam</text>
+<rect x="465" y="92" width="64" height="36" rx="8" fill="#21845b"/><text x="497" y="114" fill="#fff" font-size="11.5">authN+Z</text>
+<circle cx="590" cy="110" r="16" fill="#334155"/><text x="590" y="115" fill="#fff" font-size="11">PLC</text>
+<text x="497" y="176" fill="#176746" font-size="12">every request checked</text></g>
+<g stroke-width="2" fill="none"><line x1="108" y1="110" x2="215" y2="110" stroke="#c44747" marker-end="url(#mr)"/><line x1="428" y1="110" x2="461" y2="110" stroke="#21845b" marker-end="url(#mg)"/><line x1="531" y1="110" x2="570" y2="110" stroke="#21845b" marker-end="url(#mg)"/></g></svg>
+<p><b>التعريف:</b> لا يُوثق بأي طلب لمجرد <b>موقعه في الشبكة</b> ("داخل" شبكة الشركة أو المصنع). كل طلب، من كل جهاز ومستخدم، يُصادَق عليه ويُفوَّض <b>فردياً وباستمرار</b> بناءً على هوية مُتحقَّق منها وسياق حالي.</p>
+<div class="good"><b>رد على مشكلة الحركة الجانبية (الحصة 1):</b> في حالة الكاميرا المخترقة، الخطوة الحاسمة كانت <b>الحركة الجانبية (Lateral movement)</b> لأن الشبكة المسطحة تثق بأي جهاز بداخلها. انعدام الثقة يزيل هذه الثقة الضمنية. أشهر مثال: مبادرة Google <b>BeyondCorp</b> (بدأت حوالي 2011 بعد اختراق Operation Aurora في 2009–2010)، وتُكيَّف الآن لـ IoT الصناعي.</div>
+<div class="note"><b>فكّر:</b> ما الكلفة العملية على حساس محدود يرسل رسائل صغيرة متكررة؟<br><b>الجواب:</b> عبء الحساب والاتصال: فحص كامل لكل رسالة يعني دفع الكلفة مراراً لرسائل كثيرة قليلة القيمة. عملياً تُطبَّق المصادقة والتفويض على <b>مستوى الجلسة</b> (مثل جلسة mTLS) لا لكل رسالة، توازناً بين المبدأ والميزانية الحسابية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">الشهادات قصيرة العمر و Zero Trust</span></div><video controls preload="metadata" playsinline src="videos6/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td><bdi>AuthN / AuthZ</bdi></td><td>من أنت؟ / ماذا يُسمح لك؟ — مستقلان.</td></tr>
+<tr><td>MFA</td><td>عاملان أو أكثر من فئات مختلفة: تعرفه، تملكه، أنت هو.</td></tr>
+<tr><td><bdi>Single-factor</bdi> في IoT</td><td>كلمات سر افتراضية موحّدة، بلا واجهة، لا تُغيَّر.</td></tr>
+<tr><td>mTLS</td><td>الطرفان يقدّمان شهادات؛ يمنع الأجهزة المزيّفة؛ يثبت الهوية لحظياً فقط.</td></tr>
+<tr><td>Fuzzy extractor</td><td>w ← (R, P)؛ w′ قريبة تعطي نفس R؛ خزّن P وتجزئة R فقط.</td></tr>
+<tr><td><bdi>Challenge-response</bdi></td><td><bdi>r = MAC</bdi>(K, c) مع c جديد ← لا إعادة تشغيل.</td></tr>
+<tr><td>TOTP</td><td>C = ⌊(T−T₀)/30⌋؛ HMAC مقطوع <bdi>mod 10</bdi>⁶؛ بلا شبكة؛ تسريب K = انتحال دائم.</td></tr>
+<tr><td>RBAC</td><td>صلاحيات للأدوار، أدوار للهويات؛ أقل صلاحية؛ يعجز عن السياق ← ABAC.</td></tr>
+<tr><td><bdi>OAuth 2.0</bdi></td><td>رمز بنطاقات وانتهاء؛ JWT يُتحقق منه محلياً؛ يحدّ نطاق الضرر.</td></tr>
+<tr><td>Identity lifecycle</td><td>تزويد ← استعمال ← تدوير ← إلغاء؛ المفتاح يولَّد داخل العنصر الآمن.</td></tr>
+<tr><td><bdi>Fail closed / open</bdi></td><td>يتوقف / يستمر بشهادات منتهية (أخطر).</td></tr>
+<tr><td><bdi>EST / EST-coaps</bdi></td><td><bdi>RFC 7030 / RFC 9148</bdi>؛ تسجيل آلي بشهادة المصنع.</td></tr>
+<tr><td><bdi>Short-lived certs</bdi></td><td>ساعات أو أيام؛ التجديد بدل الإلغاء؛ جدّد عند ثلثي المدة وراقب.</td></tr>
+<tr><td>Federated identity</td><td>مزوّد هوية + طرف معتمِد + رمز موقّع.</td></tr>
+<tr><td>Zero trust</td><td>لا ثقة بالموقع؛ كل طلب يُفحص؛ BeyondCorp؛ في IoT على مستوى الجلسة.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 6 الأصلي: <bdi>Session 6</bdi> — Identity &amp; Access Management I.</footer>
+</body></html>

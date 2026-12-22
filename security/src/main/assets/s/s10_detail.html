@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 10 | Intrusion Analysis</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 10</h1><p>Intrusion Analysis — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>1. الوقاية والكشف والاستجابة — Prevention, Detection, Response</h2>
+<p class="lead">الحصة 9 بحثت عن الثغرات <b>قبل</b> المهاجم. هذه الحصة تكمّلها: <b>كشف الهجمات الجارية</b>. والحصة 11 تتناول ما بعد تأكيد التسلل.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="الوقاية والكشف والاستجابة">
+<g font-size="13.5" text-anchor="middle">
+<rect x="5" y="10" width="200" height="90" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="105" y="36" fill="#243d83" font-weight="bold" font-size="15">Prevention</text><text x="105" y="58" fill="#334155" font-size="12">reduce likelihood</text><text x="105" y="76" fill="#334155" font-size="12">Sessions 2–8</text>
+<rect x="230" y="10" width="200" height="90" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="330" y="36" fill="#a85e17" font-weight="bold" font-size="15">Detection</text><text x="330" y="58" fill="#334155" font-size="12">prevention bypassed?</text><text x="330" y="76" fill="#334155" font-size="12">traffic + activity analysis</text>
+<rect x="455" y="10" width="200" height="90" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="555" y="36" fill="#a93434" font-weight="bold" font-size="15">Response</text><text x="555" y="58" fill="#334155" font-size="12">contain + remediate</text><text x="555" y="76" fill="#334155" font-size="12">once confirmed</text>
+<text x="330" y="136" fill="#243d83" font-weight="bold">then: tools + AI make it feasible at IoT scale</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="207" y1="55" x2="226" y2="55" marker-end="url(#mb)"/><line x1="432" y1="55" x2="451" y2="55" marker-end="url(#mb)"/></g></svg>
+<div class="warn"><b>لماذا الكشف رغم وقاية قوية؟</b> لا يوجد ضابط مثالي (الدفاع المتعدد، الحصة 1). الوقاية قد تفشل أمام مهاجم قادر أو مُصرّ، ومن يعتمد على الوقاية وحدها <b>لا يعرف متى حدث ذلك</b>، فيبقى المهاجم طويلاً دون كشف، وهي بالضبط مرحلة "الحفاظ على الوصول" في الحصة 9.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">لماذا الكشف رغم الوقاية؟</span></div><video controls preload="metadata" playsinline src="videos10/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. أنظمة كشف ومنع التسلل — IDS &amp; IPS</h2>
+<table><tr><th></th><th>IDS (نظام كشف التسلل)</th><th>IPS (نظام منع التسلل)</th></tr>
+<tr><td>الموقع</td><td>خارج المسار، يحلل <b>نسخة</b> من حركة المرور</td><td><b>داخل المسار (Inline)</b> مباشرة</td></tr>
+<tr><td>القدرة</td><td>ينبّه فقط، لا يحجب</td><td>يحجب أو يُسقط الحركة الخبيثة لحظياً</td></tr>
+<tr><td>الإيجابي الكاذب</td><td>تنبيهات مزعجة فقط</td><td>يُسقط حركة <b>مشروعة</b></td></tr></table>
+<svg viewBox="0 0 660 230" role="img" aria-label="موقع IDS مقابل IPS">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="5" width="315" height="220" rx="12" fill="#f7f9fd" stroke="#9aa3b5"/><text x="162" y="28" fill="#243d83" font-weight="bold" font-size="14.5">IDS — out-of-band</text>
+<rect x="20" y="50" width="90" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="65" y="73" fill="#243d83" font-weight="bold">Internet</text>
+<rect x="215" y="50" width="95" height="36" rx="8" fill="#effaf4" stroke="#21845b"/><text x="262" y="73" fill="#176746" font-weight="bold">IoT network</text>
+<rect x="110" y="130" width="110" height="40" rx="8" fill="#fff5e9" stroke="#c87521"/><text x="165" y="148" fill="#a85e17" font-weight="bold">IDS</text><text x="165" y="163" fill="#a85e17" font-size="11">sniffs a copy</text>
+<text x="162" y="196" fill="#334155" font-size="12">traffic flows regardless;</text><text x="162" y="212" fill="#334155" font-size="12">alerts only</text>
+<rect x="340" y="5" width="315" height="220" rx="12" fill="#f7f9fd" stroke="#9aa3b5"/><text x="497" y="28" fill="#a93434" font-weight="bold" font-size="14.5">IPS — inline</text>
+<rect x="352" y="50" width="85" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="394" y="73" fill="#243d83" font-weight="bold">Internet</text>
+<rect x="460" y="45" width="70" height="46" rx="8" fill="#c44747"/><text x="495" y="73" fill="#fff" font-weight="bold">IPS</text>
+<rect x="553" y="50" width="95" height="36" rx="8" fill="#effaf4" stroke="#21845b"/><text x="600" y="73" fill="#176746" font-weight="bold">IoT network</text>
+<text x="495" y="130" fill="#a93434" font-weight="bold">✗ malicious dropped</text>
+<text x="497" y="196" fill="#334155" font-size="12">all traffic passes through;</text><text x="497" y="212" fill="#334155" font-size="12">can block in real time</text></g>
+<g stroke-width="2"><line x1="112" y1="68" x2="211" y2="68" stroke="#3157c8" marker-end="url(#mb)"/><line x1="162" y1="70" x2="162" y2="126" stroke="#c87521" stroke-dasharray="4 3" marker-end="url(#mo)"/>
+<line x1="439" y1="68" x2="456" y2="68" stroke="#3157c8" marker-end="url(#mb)"/><line x1="532" y1="68" x2="549" y2="68" stroke="#21845b" marker-end="url(#mg)"/><line x1="495" y1="93" x2="495" y2="115" stroke="#c44747" marker-end="url(#mr)"/></g></svg>
+<p class="caption">الموقع في الشبكة هو ما يميّز النظامين جوهرياً.</p>
+<div class="warn"><b>لماذا يحذر IoT من IPS؟</b> إيجابي كاذب يصنّف قياسات حساس مشروعة كخبيثة قد يجعل IPS يُسقط <b>بيانات حرجة للسلامة</b> (أنظمة IoT تتحكم في عمليات فيزيائية). في تقنية المعلومات العادية هو إزعاج، وفي IoT صناعي قد يفقد إجراء حساس مراقبته. لذلك كثير من النشرات الصناعية تشغّل <b>IDS في وضع الكشف فقط</b>، مقابل استجابة أبطأ.</div>
+<div class="note"><b>فكّر:</b> أي ركن من ثلاثية CIA يخاطر IPS العدواني بانتهاكه، وهو يحاول حماية ركن آخر؟<br><b>الجواب:</b> <b>التوفر (Availability)</b>. يُنشر IPS لحماية السرية والسلامة، لكن ضبطه السيئ يحجب حركة مشروعة، والإيجابي الكاذب هنا قد يكون <b>خطيراً</b> لا مجرد إزعاج.</div>
+<div class="good"><b>كشف الحركة الجانبية (حالة الكاميرا في الحصة 1):</b> نظام IDS شبكي يراقب الحركة <b>شرق-غرب (<bdi>East-west)</bdi></b> بين الأجهزة الداخلية، لا فقط <b>شمال-جنوب</b> نحو الإنترنت، سيلاحظ كاميرا خطّها الأساسي التواصل مع السحابة فقط تتصل فجأة بواجهة إدارة الموجّه. هذا شذوذ حتى دون توقيع معروف. والمراقبة الداخلية مهمة بقدر مراقبة المحيط. ويمكن ربط الشذوذ بتقنية الحركة الجانبية في <b>MITRE ATT&amp;CK</b> للتحقق من وجود تغطية كشف لها.</div>
+
+<h3>2.1 الشبكي مقابل المضيفي — Network-Based vs. Host-Based</h3>
+<table><tr><th></th><th><bdi>NIDS / NIPS</bdi> (شبكي)</th><th><bdi>HIDS / HIPS</bdi> (مضيفي)</th></tr>
+<tr><td>أين؟</td><td>عند نقطة اختناق (البوابة غالباً)</td><td>على الجهاز نفسه</td></tr>
+<tr><td>يراقب</td><td>حركة المرور</td><td>استدعاءات النظام، سلامة الملفات، سلوك العمليات</td></tr>
+<tr><td>الميزة</td><td>لا برمجيات على الحساسات المحدودة</td><td>يرى اختراقاً لا يولّد حركة شبكية شاذة</td></tr>
+<tr><td>العيب</td><td>لا يرى ما بداخل الجهاز</td><td>كلفة موارد لا تتحملها معظم الأجهزة</td></tr></table>
+<p>لذلك <b>المراقبة الشبكية على مستوى البوابة</b> هي السائدة في معماريات IoT العملية.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">IDS و IPS والشبكي والمضيفي</span></div><video controls preload="metadata" playsinline src="videos10/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. طرق الكشف — Signature-Based vs. Anomaly-Based</h2>
+<svg viewBox="0 0 660 200" role="img" aria-label="الكشف بالتوقيع مقابل الشذوذ">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="5" width="315" height="190" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="162" y="30" fill="#243d83" font-weight="bold" font-size="14.5">Signature-based</text>
+<rect x="30" y="50" width="120" height="40" rx="8" fill="#fff" stroke="#3157c8"/><text x="90" y="75" fill="#243d83">traffic</text>
+<rect x="175" y="45" width="130" height="50" rx="8" fill="#243d83"/><text x="240" y="66" fill="#fff" font-weight="bold">signature DB</text><text x="240" y="84" fill="#dbe4ff" font-size="11">known attacks</text>
+<text x="162" y="130" fill="#176746">match → precise alert</text><text x="162" y="155" fill="#a93434">no signature → blind (zero-day)</text>
+<rect x="340" y="5" width="315" height="190" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="497" y="30" fill="#a85e17" font-weight="bold" font-size="14.5">Anomaly-based</text>
+<path d="M360 110 Q395 70 430 100 T500 95 T570 100" fill="none" stroke="#21845b" stroke-width="2.2"/><text x="440" y="60" fill="#176746" font-size="12">learned baseline</text>
+<circle cx="610" cy="55" r="9" fill="#c44747"/><text x="610" y="82" fill="#a93434" font-size="12">deviation</text>
+<text x="497" y="140" fill="#176746">catches novel attacks</text><text x="497" y="165" fill="#a93434">false positives when behavior shifts</text></g>
+<line x1="152" y1="70" x2="171" y2="70" stroke="#3157c8" stroke-width="1.8" marker-end="url(#mb)"/></svg>
+<table><tr><th></th><th><bdi>Signature-based</bdi> (بالتوقيع)</th><th><bdi>Anomaly-based</bdi> (بالشذوذ)</th></tr>
+<tr><td>المبدأ</td><td>قاعدة بيانات أنماط هجمات معروفة (تسلسلات بايت، بنى حزم، تسلسلات سلوك)، وكل تطابق يُبلَّغ عنه</td><td>خط أساس إحصائي "للطبيعي" أثناء فترة تدريب (حجم الحركة، توزيع البروتوكولات، أنماط التواصل)، ثم كل انحراف كبير يُبلَّغ عنه</td></tr>
+<tr><td>المزايا</td><td>إيجابيات كاذبة قليلة جداً للمعروف، رخيص حسابياً، التنبيه يحدد الهجوم مباشرة</td><td>يكشف الهجمات الجديدة وثغرات يوم الصفر لأنها تغيّر السلوك</td></tr>
+<tr><td>العيوب</td><td>أعمى عن الجديد، يحتاج تحديثاً مستمراً للقاعدة (مثل عبء التحديثات)</td><td>إيجابيات كاذبة عند تغير طبيعي (تحديث برنامج ثابت، ذروة حقيقية)؛ يحتاج تدريباً ممثِّلاً؛ مهاجم صبور يغيّر سلوكه <b>تدريجياً</b> فيزيح الخط الأساسي نفسه</td></tr></table>
+<div class="note"><b>فكّر:</b> نظام شذوذ لعدادات ذكية دُرّب شهراً كانت فيه أسعار الطاقة منخفضة بشكل غير عادي. ارتفعت الأسعار وتغيّر الاستهلاك المشروع. ماذا يحدث؟<br><b>الجواب:</b> <b>موجة إيجابيات كاذبة</b>: يرى التغير المشروع شاذاً لأنه يختلف عن خط أساس ضيق من فترة غير نموذجية. الافتراض الجوهري هو أن فترة التدريب تمثّل <b>كل</b> السلوك المشروع المستقبلي، وهو افتراض يُنتهك كثيراً، فنحتاج فترات تدريب أطول وأكثر تمثيلاً أو <b>إعادة تدريب دورية</b>.</div>
+
+<h3>3.1 النهج الهجين — Hybrid Approach</h3>
+<p>الأنظمة الناضجة تشغّل الاثنين: <b>التوقيع</b> يعالج الحجم الكبير من الهجمات المفهومة برخص ودقة، و<b>الشذوذ</b> مخصص لما لا تلتقطه التوقيعات بنيوياً (الأنماط الجديدة)، مع العلم أن تنبيهاته تحتاج فرزاً بشرياً أدق.</p>
+
+<h3>3.2 سير عمل الكشف — Detection Pipeline</h3>
+<svg viewBox="0 0 660 130" role="img" aria-label="خط معالجة الكشف">
+<g font-size="12" text-anchor="middle">
+<rect x="2" y="25" width="118" height="60" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="61" y="48" fill="#243d83" font-weight="bold" font-size="13">Collection</text><text x="61" y="66" fill="#334155">taps, host &amp; app logs</text>
+<rect x="136" y="25" width="118" height="60" rx="10" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="195" y="48" fill="#a85e17" font-weight="bold" font-size="13">Normalization</text><text x="195" y="66" fill="#334155">one common schema</text>
+<rect x="270" y="25" width="118" height="60" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="329" y="48" fill="#243d83" font-weight="bold" font-size="13">Correlation</text><text x="329" y="66" fill="#334155">SIEM links events</text>
+<rect x="404" y="25" width="118" height="60" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="463" y="48" fill="#243d83" font-weight="bold" font-size="13">Alerts</text>
+<rect x="538" y="25" width="118" height="60" rx="10" fill="#21845b"/><text x="597" y="48" fill="#fff" font-weight="bold" font-size="13">Triage</text><text x="597" y="66" fill="#d1fae5">human / automated</text>
+<text x="195" y="112" fill="#a85e17" font-weight="bold">often the real bottleneck</text><text x="597" y="112" fill="#176746">→ incident response</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="121" y1="55" x2="132" y2="55" marker-end="url(#mb)"/><line x1="255" y1="55" x2="266" y2="55" marker-end="url(#mb)"/><line x1="389" y1="55" x2="400" y2="55" marker-end="url(#mb)"/><line x1="523" y1="55" x2="534" y2="55" marker-end="url(#mb)"/></g></svg>
+<div class="good"><b>لماذا يُستهان بالتوحيد (Normalization)؟</b> نشر IoT يولّد سجلات بصيغ كثيرة: syslog من البوابة، سجلات JSON من واجهة سحابية، صيغة ثنائية خاصة من وحدة تحكم مورّد الحساسات. قبل أي ربط أو كشف شذوذ، يجب تحويلها لمخطط موحد بأسماء حقول وصيغ وقت متسقة، وهو جهد هندسي ضخم يكون غالباً <b>عنق الزجاجة الحقيقي</b> لا خوارزميات الكشف.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">التوقيع أم الشذوذ؟</span></div><video controls preload="metadata" playsinline src="videos10/part3.mp4"></video></div>
+<h3>3.3 قياس أداء الكشف — Detection Performance</h3>
+<table><tr><th>المصطلح</th><th>المعنى</th></tr>
+<tr><td><b>TP</b> (True positive)</td><td>هجوم حقيقي اكتُشف بشكل صحيح</td></tr>
+<tr><td><b>FP</b> (False positive)</td><td>نشاط مشروع بُلّغ عنه خطأً كهجوم</td></tr>
+<tr><td><b>FN</b> (False negative)</td><td>هجوم حقيقي فات تماماً</td></tr></table>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">Precision = TP / (TP + FP)</span> &nbsp;·&nbsp; <span class="en">Recall = TP / (TP + FN)</span></div>
+<ul><li><b>الدقة (Precision):</b> كم نثق بالتنبيه عندما يظهر.</li>
+<li><b>الاستدعاء (Recall):</b> أي نسبة من الهجمات الفعلية تُلتقط أصلاً.</li></ul>
+<svg viewBox="0 0 660 120" role="img" aria-label="المقايضة بين الدقة والاستدعاء">
+<g font-size="13" text-anchor="middle">
+<line x1="80" y1="60" x2="580" y2="60" stroke="#243d83" stroke-width="2.5"/><circle cx="330" cy="60" r="11" fill="#c87521"/><text x="330" y="36" fill="#a85e17" font-weight="bold">alert threshold</text>
+<text x="80" y="92" fill="#243d83" font-weight="bold">lower (more sensitive)</text><text x="80" y="110" fill="#334155" font-size="12">recall ↑ · precision ↓</text>
+<text x="580" y="92" fill="#243d83" font-weight="bold">higher</text><text x="580" y="110" fill="#334155" font-size="12">precision ↑ · recall ↓</text></g>
+<g stroke="#c87521" stroke-width="2"><line x1="315" y1="60" x2="160" y2="60" marker-end="url(#mo)"/><line x1="345" y1="60" x2="500" y2="60" marker-end="url(#mo)"/></g></svg>
+<p>لا يوجد إعداد يعظّم الاثنين معاً عموماً. فريق غارق في الإيجابيات الكاذبة قد يرفع العتبة عمداً، مقابل فوات بعض الهجمات، ليصل لحجم تنبيهات يمكن مراجعته فعلاً.</p>
+<div class="note"><b>فكّر:</b> منصة SIEM تولّد 10,000 تنبيه يومياً، والمحللون يؤكدون 12 فقط كحوادث حقيقية. ما الخطر؟<br><b>الجواب:</b> <b>إرهاق التنبيهات (Alert fatigue)</b>: الدقة حوالي <span class="en">12 / 10,000 = 0.12%</span>، فيتكوّن لدى المحللين اعتقاد مسبق قوي أن أي تنبيه كاذب، فتُرفض حوادث حقيقية بسرعة. الخطر ليس هدر الوقت فقط، بل <b>فوات هجوم حقيقي</b> مدفون بين آلاف الإنذارات. الحل: <b>فرز متدرج</b> (تصنيف أولي سريع، تصعيد جزء مفلتر فقط للكبار، ومراجعة دفعية لتنبيهات الشذوذ منخفضة الثقة).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">الدقة والاستدعاء وإرهاق التنبيهات</span></div><video controls preload="metadata" playsinline src="videos10/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. الاستجابة للحوادث — Incident Response</h2>
+<h3>دورة NIST للاستجابة للحوادث</h3>
+<svg viewBox="0 0 660 230" role="img" aria-label="دورة NIST">
+<g font-size="12.5" text-anchor="middle">
+<rect x="5" y="20" width="150" height="80" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="44" fill="#243d83" font-weight="bold" font-size="13.5">1. Preparation</text><text x="80" y="64" fill="#334155">playbooks, tooling,</text><text x="80" y="80" fill="#334155">team training</text>
+<rect x="172" y="20" width="150" height="80" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="247" y="44" fill="#a85e17" font-weight="bold" font-size="13.5">2. Detection &amp;</text><text x="247" y="60" fill="#a85e17" font-weight="bold" font-size="13.5">Analysis</text><text x="247" y="80" fill="#334155">confirm and scope</text>
+<rect x="339" y="20" width="150" height="80" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="414" y="40" fill="#a93434" font-weight="bold" font-size="13">3. Containment,</text><text x="414" y="56" fill="#a93434" font-weight="bold" font-size="13">Eradication, Recovery</text><text x="414" y="76" fill="#334155">stop spread, remove</text><text x="414" y="92" fill="#334155">cause, restore</text>
+<rect x="506" y="20" width="149" height="80" rx="12" fill="#effaf4" stroke="#21845b"/><text x="580" y="44" fill="#176746" font-weight="bold" font-size="13.5">4. Post-Incident</text><text x="580" y="64" fill="#334155">lessons learned,</text><text x="580" y="80" fill="#334155">feed back into prep</text>
+<rect x="190" y="180" width="280" height="40" rx="10" fill="#f7f9fd" stroke="#9aa3b5"/><text x="330" y="198" fill="#334155">Session 11 forensics provides</text><text x="330" y="213" fill="#334155">evidence for phases 2 and 3</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="157" y1="60" x2="168" y2="60" marker-end="url(#mb)"/><line x1="324" y1="60" x2="335" y2="60" marker-end="url(#mb)"/><line x1="491" y1="60" x2="502" y2="60" marker-end="url(#mb)"/></g>
+<path d="M580 102 C580 160 80 160 80 102" fill="none" stroke="#21845b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mg)"/><text x="330" y="150" font-size="12" fill="#176746" text-anchor="middle">continuous cycle</text></svg>
+<table><tr><th>المرحلة</th><th>ماذا يحدث؟</th></tr>
+<tr><td><b>Preparation</b> (التحضير)</td><td>خطط العمل والأدوات والفريق المدرَّب <b>قبل</b> أي حادث</td></tr>
+<tr><td><b>Detection &amp; Analysis</b> (الكشف والتحليل)</td><td>تأكيد أن الحدث حادث فعلاً وتحديد نطاقه: أي أنظمة، أي بيانات، كيف دخل المهاجم</td></tr>
+<tr><td><b>Containment, Eradication &amp; Recovery</b> (الاحتواء والاستئصال والتعافي)</td><td>الحد من الضرر، إزالة موطئ المهاجم والسبب الجذري، استعادة العمل الطبيعي</td></tr>
+<tr><td><b>Post-Incident Activity</b> (ما بعد الحادث)</td><td>مراجعة منظمة للدروس المستفادة تغذي التحضير المحدَّث</td></tr></table>
+<div class="warn"><b>لماذا تختلف استجابة IoT؟</b> في تقنية المعلومات، الافتراضي غالباً <b>عزل النظام المخترق فوراً</b>. لكن لجهاز يتحكم في عملية فيزيائية (مشغّل صناعي، جهاز طبي)، العزل الفوري نفسه قد يسبب <b>ضرراً فيزيائياً</b> أو انقطاعاً أخطر من التسلل. خطط IoT يجب أن تحسب عواقب السلامة لكل إجراء احتواء، وغالباً بوجود <b>خبير سلامة العمليات</b> مع فريق الأمن.</div>
+<div class="note"><b>فكّر:</b> خطة مكتوبة لتقنية المعلومات تقول "افصل أي مضيف مخترق فوراً". لماذا تطبيقها على متحكم صناعي خطير؟<br><b>الجواب:</b> الفصل قد يقطع عملية فيزيائية في <b>حالة غير آمنة</b> (صمام مفتوح، محرك يعمل دون حلقة تحكمه). فنحتاج خطط عمل <b>منفصلة وواعية بالعمليات الفيزيائية</b>: أصول تقنية المعلومات (العزل الفوري آمن عادة) مقابل أصول التقنيات التشغيلية (OT) حيث يُنسَّق الاحتواء مع إجراءات <b>الإيقاف الآمن</b>.</div>
+</section>
+
+<section class="card"><h2>5. أدوات تحليل التسلل — Tools</h2>
+<table><tr><th>الأداة</th><th>الفئة</th><th>الغرض العام</th></tr>
+<tr><td><b>Wireshark</b></td><td>تحليل الحزم</td><td>فحص عميق على مستوى البروتوكول للحركة الملتقطة (للاختبار في الحصة 9 وللكشف هنا)</td></tr>
+<tr><td><b><bdi>Snort / Suricata</bdi></b></td><td><bdi>IDS/IPS</bdi> بالتوقيع</td><td>محركات مفتوحة المصدر تطابق الحركة مع قواعد توقيعات محدّثة باستمرار</td></tr>
+<tr><td><b>Darktrace</b></td><td>كشف بالشذوذ</td><td>منصة تجارية بالتعلم الآلي تبني خطوط أساس سلوكية وتبلّغ عن الانحرافات</td></tr>
+<tr><td><b>SIEM</b> (مثل Splunk)</td><td>تجميع وربط السجلات</td><td>مركزة السجلات من مصادر كثيرة للتحليل المترابط والتنبيه والبحث على نطاق واسع</td></tr>
+<tr><td><b>CrowdStrike Falcon</b></td><td>كشف واستجابة النقاط الطرفية</td><td>مراقبة مضيفية للبوابات والخوادم، لا للحساسات المحدودة نفسها</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">دورة NIST وأدوات الكشف</span></div><video controls preload="metadata" playsinline src="videos10/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>6. الذكاء الاصطناعي في تحليل التسلل — AI in Intrusion Analysis</h2>
+<p>الكشف بالشذوذ في منتجات كثيرة (مثل Darktrace) يُنفَّذ بنماذج تعلم آلي، غالباً <b>غير موجَّهة (Unsupervised)</b>، تبني خطاً أساسياً <b>متعدد الأبعاد</b> عبر خصائص حركة كثيرة في وقت واحد، بدل عتبة بسيطة لمقياس واحد.</p>
+<div class="good"><b>الفائدة:</b> كشف شذوذ دقيق متعدد الخصائص: حجم حركة الجهاز طبيعي، لكن <b>نمط وجهاته</b> تغيّر قليلاً؛ قاعدة العتبة الواحدة تفوّته.<br><b>مثال مألوف:</b> كشف <b>السفر المستحيل (Impossible travel)</b>: تسجيل دخول من بلد، ثم بعد وقت قصير جداً من بلد بعيد.</div>
+<div class="warn"><b>سلاح ذو حدّين:</b> كما أن أدوات الاختبار مزدوجة الاستعمال، يواجه الكشف بالذكاء الاصطناعي سباق تسلح: المهاجمون يستعملون <b>تقنيات التعلم الآلي العدائي (Adversarial ML)</b> لتشكيل حركة خبيثة تبدو "طبيعية" إحصائياً. فالمدافع يجب أن يعامل نموذجه نفسه <b>كهدف</b> يحتاج حماية وإعادة تدريب دورية.</div>
+<div class="note"><b>فكّر:</b> فريق نشر نموذج شذوذ ولم يُعد تدريبه أو تقييمه. بعد 6 أشهر تجاوزه مهاجم بتقنيات عدائية مصممة ضد هذا النموذج بالضبط. ماذا نستنتج؟<br><b>الجواب:</b> نشر الكشف بالذكاء الاصطناعي <b>التزام تشغيلي مستمر</b> لا قرار تقني لمرة واحدة: إعادة تدريب دورية على بيانات جديدة، مراقبة تدهور أداء النموذج، ومعاملته كأصل قد يدرسه الخصم. نفس العبء المستمر لإدارة الشهادات (الحصة 6) وتحديث قواعد التوقيعات.</div>
+<div class="note"><b>ملاحظة ختامية — الكشف احتمالي لا مطلق:</b> لا نظام يضمن التقاط كل هجوم: تقنية جديدة كلياً، أو خصم صبور تحت العتبات، أو مهاجم يدرس نموذج مدافع معيّن. لذلك يبقى <b>الدفاع المتعدد</b> ضرورياً: الكشف يقلل احتمال ومدة الاختراق غير المكتشف، ولا يلغي الحاجة لوقاية الحصص 2 إلى 8، ولا لقدرات الاستجابة والتحقيق الجنائي.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">الذكاء الاصطناعي في تحليل التسلل</span></div><video controls preload="metadata" playsinline src="videos10/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Prevention / Detection / Response</td><td>تقليل الاحتمال / كشف التجاوز / احتواء ومعالجة.</td></tr>
+<tr><td>IDS vs IPS</td><td>نسخة وتنبيه فقط / داخل المسار ويحجب؛ الفرق في الموقع.</td></tr>
+<tr><td>IPS في IoT</td><td>إيجابي كاذب يُسقط بيانات سلامة ← ينتهك التوفر ← IDS للكشف فقط.</td></tr>
+<tr><td><bdi>East-west monitoring</bdi></td><td>مراقبة الحركة الداخلية تكشف الحركة الجانبية؛ ربطها بـ ATT&amp;CK.</td></tr>
+<tr><td>NIDS vs HIDS</td><td>عند البوابة بلا برمجيات على الحساس / على الجهاز، مكلف ← البوابة تسود.</td></tr>
+<tr><td><bdi>Signature-based</bdi></td><td>دقيق ورخيص للمعروف؛ أعمى عن الجديد؛ تحديث مستمر.</td></tr>
+<tr><td><bdi>Anomaly-based</bdi></td><td>خط أساس؛ يكشف الجديد؛ إيجابيات كاذبة؛ تدريب ممثِّل؛ انزياح تدريجي يخدعه.</td></tr>
+<tr><td>Hybrid</td><td>التوقيع للحجم المعروف + الشذوذ للجديد بفرز بشري.</td></tr>
+<tr><td>Pipeline</td><td>جمع ← توحيد (عنق الزجاجة) ← ربط SIEM ← تنبيهات ← فرز.</td></tr>
+<tr><td><bdi>Precision / Recall</bdi></td><td>TP/(<bdi>TP+FP)</bdi> / TP/(<bdi>TP+FN)</bdi>؛ العتبة تقايض بينهما.</td></tr>
+<tr><td>Alert fatigue</td><td>12 من 10,000 = 0.12% ← فرز متدرج.</td></tr>
+<tr><td>NIST IR lifecycle</td><td>تحضير ← كشف وتحليل ← احتواء واستئصال وتعافٍ ← ما بعد الحادث (دورة).</td></tr>
+<tr><td>IoT containment</td><td>العزل قد يضر فيزيائياً ← خطط IT و OT منفصلة + إيقاف آمن.</td></tr>
+<tr><td>Tools</td><td>Wireshark، <bdi>Snort/Suricata</bdi>، Darktrace، Splunk (SIEM)، CrowdStrike Falcon.</td></tr>
+<tr><td>AI</td><td>خط أساس متعدد الأبعاد؛ السفر المستحيل؛ Adversarial ML ← أعد التدريب.</td></tr>
+<tr><td>Probabilistic</td><td>الكشف لا يضمن شيئاً ← يبقى الدفاع المتعدد.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 10 الأصلي: <bdi>Session 10</bdi> — Intrusion Analysis.</footer>
+</body></html>

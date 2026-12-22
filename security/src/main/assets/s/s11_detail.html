@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 11 | Computer Forensics</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 11</h1><p>Computer Forensics — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">الحصة 10 كشفت التسلل لحظة حدوثه. هذه الحصة تتناول ما بعده: <b>التحقيق في الحادث لاحقاً</b> بصرامة تكفي للمعالجة الداخلية، وللإجراءات القانونية عند الحاجة.</p>
+<div class="warn">التحقيق الجنائي يقع عند تقاطع <b>التحقيق التقني</b> و<b>معايير الإثبات القانونية</b>: نتيجة صحيحة تقنياً لكن تعامُلها خاطئ قد تكون <b>بلا قيمة في المحكمة</b>. لذلك انضباط الإجراءات مهم بقدر التقنيات نفسها.</div>
+<div class="grid">
+<div class="mini"><b>1 · Evidence</b><br>الأدلة الرقمية، الجرائم، استرجاع المحذوف، سلامة الدليل بالتجزئة.</div>
+<div class="mini"><b>2 · Workflow</b><br>المراحل الست، سلسلة الحيازة، ترتيب التطاير، الحي مقابل الساكن.</div>
+<div class="mini"><b>3 · Acquisition</b><br>مانع الكتابة، تحديات IoT.</div>
+<div class="mini"><b>4–6</b><br>الأدوات، التشفير مقابل التحقيق، الذكاء الاصطناعي، التقرير والشهادة.</div>
+</div></section>
+
+<section class="card"><h2>1. الأدلة الرقمية والجريمة المعلوماتية — Digital Evidence &amp; Cybercrime</h2>
+<p><b>التحقيق الجنائي الرقمي (Digital Forensics):</b> تطبيق طرق <b>مُثبتة علمياً</b> لتحديد الأدلة الرقمية وحفظها وجمعها وفحصها وتحليلها، بطريقة تحافظ على <b>سلامتها وقبولها</b>، ثم عرض النتائج بشكل واضح وقابل للدفاع عنه، للقرار الداخلي أو القضاء.</p>
+<table><tr><th>فئة الجريمة في IoT</th><th>مثال</th></tr>
+<tr><td><b>Unauthorized access</b> (وصول غير مصرح)</td><td>جهاز مخترق يعمل كعقدة في شبكة روبوتات (Mirai)</td></tr>
+<tr><td><b>Data theft</b> (سرقة البيانات)</td><td>تهريب قياسات حساسة أو اعتمادات</td></tr>
+<tr><td><b>Physical safety incidents</b> (حوادث سلامة فيزيائية)</td><td>جهاز صناعي مخترق سبب ضرراً حقيقياً؛ التحقيق يثبت <b>السببية</b></td></tr>
+<tr><td><b>Fraud</b> (احتيال)</td><td>بيانات حساس مزوّرة لتشويه عملية فيزيائية (انبعاثات، استهلاك)</td></tr></table>
+<p>كل فئة تحدد أي الأدلة مهمة وأي التقنيات تنطبق.</p>
+<div class="good"><b>مثال واقعي — فضيحة Volkswagen للانبعاثات (2015):</b> برمجية تكتشف ظروف الاختبار في المختبر وتغيّر سلوك المحرك، فتزوّر قراءات الانبعاثات. تحليل البرنامج المدمج في المركبة (جهاز IoT مفاهيمياً) كان أساسياً لإثبات أن الخداع <b>متعمَّد ومُصمَّم</b>، لا مجرد عطل تقني.</div>
+
+<h3>1.1 نحت الملفات: استرجاع الأدلة المحذوفة — File Carving</h3>
+<p>استرجاع محتوى الملفات من <b>المساحة غير المخصصة (Unallocated space)</b> (مناطق لم يعد نظام الملفات ينسبها لأي ملف نشط)، بمسح البايتات الخام بحثاً عن <b>توقيعات صيغ الملفات</b> المعروفة (ترويسة JPEG، بنية ترويسة ZIP) واستخراج ما يليها، دون الاعتماد على بيانات نظام الملفات الوصفية التي قد يكون الحذف أزالها.</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="نحت الملفات من المساحة غير المخصصة">
+<g font-size="12.5" text-anchor="middle">
+<text x="330" y="18" fill="#243d83" font-weight="bold" font-size="13.5">raw disk bytes</text>
+<rect x="10" y="30" width="120" height="44" rx="6" fill="#edf2ff" stroke="#3157c8"/><text x="70" y="57" fill="#243d83">active file</text>
+<rect x="135" y="30" width="390" height="44" rx="6" fill="#f7f9fd" stroke="#9aa3b5" stroke-dasharray="5 3"/>
+<rect x="175" y="36" width="70" height="32" rx="5" fill="#c87521"/><text x="210" y="57" fill="#fff" font-weight="bold">FF D8 FF</text>
+<rect x="245" y="36" width="170" height="32" rx="5" fill="#fff5e9" stroke="#c87521"/><text x="330" y="57" fill="#a85e17">deleted JPEG data…</text>
+<text x="470" y="57" fill="#94a3b8">free</text>
+<rect x="530" y="30" width="120" height="44" rx="6" fill="#edf2ff" stroke="#3157c8"/><text x="590" y="57" fill="#243d83">active file</text>
+<text x="330" y="94" fill="#64748b">unallocated space — filesystem reference gone, bytes still there</text>
+<rect x="215" y="118" width="230" height="40" rx="10" fill="#21845b"/><text x="330" y="143" fill="#fff" font-weight="bold">recovered.jpg</text></g>
+<line x1="330" y1="74" x2="330" y2="114" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="210" y="112" font-size="11.5" fill="#a85e17" text-anchor="middle">signature found</text></svg>
+<p>هذا يستغل نفس حقيقة الحصة 8: الحذف العادي يزيل فقط <b>المرجع</b>. مهاجم يحذف آثار نشاطه من بوابة IoT مخترقة كثيراً ما يترك البيانات سليمة وقابلة للاسترجاع.</p>
+<div class="note"><b>فكّر:</b> مهاجم هرّب البيانات ثم نفّذ أمر "حذف" بسيط على سجلاته. متى يفشل النحت؟<br><b>الجواب:</b> إذا كان التخزين بتشفير قرص كامل <b>أُتلف مفتاحه</b> (المسح التشفيري، الحصة 8)؛ أو إذا <b>كُتب فوق</b> الكتل المحررة بكتابات مشروعة لاحقة؛ أو على الفلاش إذا كانت آلية <b>TRIM أو جمع القمامة</b> قد مسحت الكتل فعلياً (النحت أقل موثوقية على الفلاش منه على الأقراص المغناطيسية). الحذف العادي وحده يترك البيانات قابلة للنحت عادة.</div>
+
+<h3>1.2 سلامة الدليل: أساس التجزئة — Evidence Integrity via Hashing</h3>
+<p><b>فور</b> اقتناء الدليل الرقمي، يحسب المحقق تجزئة تشفيرية (عادة <b><bdi>SHA-256</bdi></b>) ويسجلها في التوثيق. لاحقاً، إعادة الحساب ومطابقته للقيمة المسجلة يثبت (بفضل مقاومة التصادم ومقاومة الصورة الثانية) أن الدليل <b>لم يتغير</b> منذ الاقتناء، عمداً أو خطأً.</p>
+<table><tr><th></th><th>تجزئة الدليل (Evidence hash)</th><th>التوقيع الرقمي (Signature)</th></tr>
+<tr><td>يكشف التعديل؟</td><td>✓</td><td>✓</td></tr>
+<tr><td>يثبت المصدر؟</td><td>✗ (من اقتناه ومتى يثبته <b>سجل الحيازة</b>)</td><td>✓</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">الأدلة الرقمية، النحت، والتجزئة</span></div><video controls preload="metadata" playsinline src="videos11/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. سير عمل التحقيق الجنائي — The Forensic Investigation Workflow</h2>
+<svg viewBox="0 0 660 250" role="img" aria-label="المراحل الست للتحقيق الجنائي">
+<g font-size="12" text-anchor="middle">
+<rect x="5" y="10" width="205" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="107" y="34" fill="#243d83" font-weight="bold" font-size="13">1. Identification</text><text x="107" y="54" fill="#334155">which devices / data are evidence</text>
+<rect x="228" y="10" width="205" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="34" fill="#243d83" font-weight="bold" font-size="13">2. Preservation</text><text x="330" y="54" fill="#334155">isolate, prevent any alteration</text>
+<rect x="450" y="10" width="205" height="62" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="552" y="34" fill="#a85e17" font-weight="bold" font-size="13">3. Collection</text><text x="552" y="54" fill="#334155">bit-for-bit image + hash</text>
+<rect x="450" y="100" width="205" height="62" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="552" y="124" fill="#a85e17" font-weight="bold" font-size="13">4. Examination</text><text x="552" y="144" fill="#334155">extract data from the copy only</text>
+<rect x="228" y="100" width="205" height="62" rx="10" fill="#effaf4" stroke="#21845b"/><text x="330" y="124" fill="#176746" font-weight="bold" font-size="13">5. Analysis</text><text x="330" y="144" fill="#334155">reconstruct events, timeline</text>
+<rect x="5" y="100" width="205" height="62" rx="10" fill="#effaf4" stroke="#21845b"/><text x="107" y="124" fill="#176746" font-weight="bold" font-size="13">6. Presentation</text><text x="107" y="144" fill="#334155">report, testify if needed</text>
+<rect x="5" y="190" width="650" height="52" rx="12" fill="#243d83"/><text x="330" y="212" fill="#fff" font-weight="bold" font-size="13.5">Chain of custody — spans every phase</text><text x="330" y="231" fill="#dbe4ff">a break anywhere can make evidence inadmissible</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="212" y1="41" x2="224" y2="41" marker-end="url(#mb)"/><line x1="435" y1="41" x2="446" y2="41" marker-end="url(#mb)"/><line x1="552" y1="74" x2="552" y2="96" marker-end="url(#mb)"/><line x1="448" y1="131" x2="437" y2="131" marker-end="url(#mb)"/><line x1="226" y1="131" x2="214" y2="131" marker-end="url(#mb)"/></g></svg>
+<p><b>سلسلة الحيازة (Chain of Custody):</b> سجل مكتوب زمني <b>غير منقطع</b> يوثّق كل شخص تعامل مع الدليل، ومتى، ولأي غرض، من لحظة الجمع حتى العرض النهائي. أي فجوة أو تناقض يفتح باب الطعن في <b>أصالة الدليل أو سلامته</b>، مهما كانت صحته التقنية.</p>
+<div class="good"><b>معايير القبول القانوني — معيار Daubert</b> (المحاكم الفدرالية الأمريكية): لا تقيّم المحكمة صحة النتيجة فقط، بل هل المنهجية:<br>• قابلة للاختبار واختُبرت · • خضعت لمراجعة الأقران · • لها معدل خطأ معروف · • مقبولة عموماً في المجتمع المهني.<br>نتيجة صحيحة بطريقة عشوائية أو غير موثقة أو غير مُتحقق منها قد تُستبعد <b>لأسباب منهجية فقط</b>، لذلك تسود الأدوات المعيارية والإجراءات الموثقة القابلة للتكرار.</div>
+
+<h3>ترتيب التطاير — Order of Volatility</h3>
+<svg viewBox="0 0 660 160" role="img" aria-label="ترتيب التطاير">
+<g font-size="12.5" text-anchor="middle">
+<rect x="5" y="20" width="150" height="70" rx="10" fill="#c44747"/><text x="80" y="46" fill="#fff" font-weight="bold" font-size="13.5">RAM</text><text x="80" y="66" fill="#ffe4e1">gone on power loss</text>
+<rect x="172" y="20" width="150" height="70" rx="10" fill="#c87521"/><text x="247" y="46" fill="#fff" font-weight="bold" font-size="13.5">Network state</text><text x="247" y="66" fill="#fff3e0">lost when session closes</text>
+<rect x="339" y="20" width="150" height="70" rx="10" fill="#d9a441"/><text x="414" y="46" fill="#fff" font-weight="bold" font-size="13.5">Temp files</text><text x="414" y="66" fill="#fff">overwritten in hours</text>
+<rect x="506" y="20" width="149" height="70" rx="10" fill="#21845b"/><text x="580" y="46" fill="#fff" font-weight="bold" font-size="13.5">Non-volatile disk</text><text x="580" y="66" fill="#d1fae5">persists for years</text>
+<text x="80" y="122" fill="#a93434" font-weight="bold">collect FIRST</text><text x="580" y="122" fill="#176746" font-weight="bold">collect last</text></g>
+<line x1="150" y1="140" x2="520" y2="140" stroke="#243d83" stroke-width="2.2" marker-end="url(#mb)"/><text x="330" y="156" font-size="12" fill="#243d83" text-anchor="middle">most volatile → least volatile</text></svg>
+<div class="note"><b>فكّر:</b> محقق وصل لبوابة IoT مخترقة ما زالت تعمل ومتصلة، فسحب سلك الكهرباء فوراً "لحفظ" الدليل. ماذا أتلف؟<br><b>الجواب:</b> <b>كل محتوى الذاكرة المتطايرة (RAM)</b>: أي عملية خبيثة تعمل في الذاكرة فقط، الاتصالات الشبكية النشطة التي تكشف خادم القيادة والتحكم (<bdi>C2)</bdi> الحالي للمهاجم، وأي مفاتيح فك تشفير أو اعتمادات مؤقتة في الذاكرة قد لا تظهر على القرص أبداً. سحب الكهرباء غالباً <b>خطوة أولى خاطئة</b>، لذلك يُدرَّب المستجيبون الأوائل على ترتيب التطاير لا على ردة فعل "افصله".</div>
+
+<h3>التحقيق الحي مقابل الساكن — Live vs. Dead Forensics</h3>
+<table><tr><th></th><th>Dead (Static) forensics (الساكن)</th><th>Live forensics (الحي)</th></tr>
+<tr><td>متى؟</td><td>بعد إطفاء النظام، من صورة قرص ساكنة مع مانع الكتابة</td><td>والنظام ما زال يعمل</td></tr>
+<tr><td>الميزة</td><td>التقليدي والأكثر رسوخاً</td><td>يلتقط الدليل المتطاير: الذاكرة، الاتصالات النشطة، العمليات الجارية</td></tr>
+<tr><td>الكلفة</td><td>يفوّت كل المتطاير</td><td>أثر صغير موثّق بعناية تُحدثه عملية الاقتناء نفسها</td></tr></table>
+<div class="warn"><b>لماذا يميل IoT للتحقيق الحي؟</b> أجهزة IoT كثيرة <b>بلا تخزين دائم</b> أو بتخزين محدود جداً، وتحمل معظم حالتها التشغيلية في الذاكرة المتطايرة فقط. التحقيق الساكن بعد الإطفاء قد لا يسترجع شيئاً مفيداً، فيصبح الحي غالباً <b>المصدر الوحيد</b> للأدلة، بينما في تقنية المعلومات العادية تصوير القرص هو التقنية الأساسية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">المراحل الست وترتيب التطاير</span></div><video controls preload="metadata" playsinline src="videos11/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. تقنيات اقتناء الأدلة — Evidence Acquisition Techniques</h2>
+<p><b>مانع الكتابة (<bdi>Write-Blocker)</bdi>:</b> جهاز عتادي أو برمجي يوضع بين وسيط التخزين ومحطة التحقيق، ويمنع وصول أي أمر كتابة إلى الدليل الأصلي. ضروري لأن مجرد توصيل قرص بحاسوب عادي قد يُطلق كتابات من نظام التشغيل (تحديث أوقات الوصول للملفات مثلاً) <b>تلوّث</b> الدليل.</p>
+<svg viewBox="0 0 660 200" role="img" aria-label="التصوير الجنائي بمانع الكتابة">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="30" width="160" height="64" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="90" y="56" fill="#243d83" font-weight="bold">Original device</text><text x="90" y="76" fill="#64748b" font-size="11.5">IoT flash / disk</text>
+<rect x="250" y="30" width="160" height="64" rx="10" fill="#c87521"/><text x="330" y="56" fill="#fff" font-weight="bold">Write-blocker</text><text x="330" y="76" fill="#fff3e0" font-size="11.5">allows READ only</text>
+<rect x="490" y="30" width="160" height="64" rx="10" fill="#243d83"/><text x="570" y="56" fill="#fff" font-weight="bold">Forensic workstation</text><text x="570" y="76" fill="#dbe4ff" font-size="11.5">bit-for-bit image</text>
+<text x="210" y="22" fill="#176746" font-size="11.5">read only</text><text x="450" y="22" fill="#176746" font-size="11.5">image data</text>
+<text x="210" y="124" fill="#a93434" font-size="12" font-weight="bold">✗ any write blocked</text>
+<rect x="140" y="146" width="380" height="46" rx="10" fill="#effaf4" stroke="#21845b"/><text x="330" y="166" fill="#176746" font-weight="bold">SHA-256(image) = SHA-256(original)</text><text x="330" y="183" fill="#176746" font-size="11.5">proves the copy is bit-identical</text></g>
+<g stroke-width="2"><line x1="172" y1="55" x2="246" y2="55" stroke="#21845b" marker-end="url(#mg)"/><line x1="412" y1="55" x2="486" y2="55" stroke="#21845b" marker-end="url(#mg)"/><line x1="246" y1="80" x2="174" y2="80" stroke="#c44747" stroke-dasharray="5 4" marker-end="url(#mr)"/></g></svg>
+<p>مانع الكتابة يحمي الوسائط الساكنة. أما اقتناء <b>الذاكرة المتطايرة</b> فيتطلب بطبيعته تشغيل أداة على النظام الحي، فتستهلك بعض الذاكرة وتغيّر الحالة قليلاً. التحقيق الحي <b>يقبل ويوثّق</b> هذا الأثر الحتمي (بأدوات قليلة التدخل مثل <b>WinPmem</b> على Windows) بدل خسارة الدليل المتطاير كلياً.</p>
+
+<h3>3.1 تحديات خاصة بـ IoT</h3>
+<table><tr><th>التحقيق التقليدي</th><th>تحقيق IoT</th></tr>
+<tr><td>عقود من الأدوات حول أنظمة ملفات معيارية (NTFS، <bdi>ext4)</bdi></td><td>تخطيطات فلاش <b>خاصة وغير موثقة</b></td></tr>
+<tr><td>واجهات تخزين متوقعة</td><td>لا واجهات معيارية للوصول المباشر؛ أحياناً فك لحام شريحة الفلاش وقراءتها بعتاد خاص: <b><bdi>Chip-off forensics</bdi></b></td></tr>
+<tr><td>البيانات على الجهاز</td><td>البيانات الأهم غالباً في <b>خلفية سحابية</b> قد تحتاج إجراءً قانونياً منفصلاً</td></tr></table>
+<div class="note"><b>فكّر:</b> استرجع محقق جرس باب ذكي مخترقاً، لكن تاريخ الفيديو السحابي عند المصنّع على خوادم في بلد آخر. ماذا يكشف هذا؟<br><b>الجواب:</b> القدرة التقنية وحدها <b>لا تحل تحديات الاختصاص القضائي</b> والإجراءات القانونية: الوصول لبيانات طرف ثالث عبر الحدود يتطلب آليات قانونية رسمية (مثل <b>معاهدات المساعدة القانونية المتبادلة</b>، أو فريق الامتثال القانوني للمصنّع) قد تستغرق أطول بكثير من الاقتناء التقني. تحقيق IoT الكامل يعتمد على التنسيق القانوني وبين المنظمات بقدر المهارة التقنية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">مانع الكتابة وتحديات IoT</span></div><video controls preload="metadata" playsinline src="videos11/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. الأدوات الجنائية — Forensic Tools</h2>
+<table><tr><th>الأداة</th><th>الفئة</th><th>الغرض العام</th></tr>
+<tr><td><b>Wireshark</b></td><td>تحقيق شبكي</td><td>تحليل الحركة الملتقطة بحثاً عن نشاط التسلل الشبكي (الحصتان 9 و10)</td></tr>
+<tr><td><b>FTK</b> (Forensic Toolkit)</td><td>منصة شاملة</td><td>تصوير وفهرسة وتحليل الأقراص، تجاري ومستعمل كثيراً في التحقيقات الرسمية</td></tr>
+<tr><td><b><bdi>Autopsy / Sleuth Kit</bdi></b></td><td>منصة شاملة</td><td>تحليل صور الأقراص مفتوح المصدر؛ Autopsy واجهة رسومية فوق مكتبات Sleuth Kit</td></tr>
+<tr><td><b>EnCase</b></td><td>منصة شاملة</td><td>تجارية عريقة بسجل قانوني وإثباتي قوي</td></tr>
+<tr><td><b>Magnet AXIOM</b></td><td>منصة شاملة</td><td>تجارية، قوية خاصة في استرجاع آثار الهاتف والسحابة</td></tr>
+<tr><td><b>Cellebrite UFED</b></td><td>استخراج الهاتف</td><td>استخراج بيانات الأجهزة المحمولة، ومن المقفلة أحياناً</td></tr>
+<tr><td><b>ExifTool</b></td><td>البيانات الوصفية</td><td>يستخرج البيانات المضمّنة (الأوقات، طراز الجهاز، أحياناً الموقع) من الصور والوسائط لتحديد أي جهاز أنتج الملف ومتى</td></tr></table>
+
+<h3>4.1 حد أساسي: التشفير يواجه التحقيق</h3>
+<ul><li><b>الاعتماد على العتاد:</b> معظم الأدوات تحتاج <b>وصولاً فعلياً</b> للعتاد (أو وصولاً مُتلِفاً في <bdi>Chip-off)</bdi>، وهو قيد مختلف عن تقنيات الحصتين 9 و10 الشبكية.</li>
+<li><b>الأعمق:</b> التشفير (الحصص 2 إلى 5)، إذا نُفّذ جيداً والمفتاح غير متاح فعلاً، قد يجعل الدليل <b>غير قابل للوصول</b> حتى مع امتلاك الجهاز كاملاً: توتر بنيوي بين أهداف الخصوصية والأمن وأهداف الإثبات.</li></ul>
+<div class="note"><b>فكّر — نقاش "الإظلام" (Going dark):</b> دون اتخاذ موقف، ما الذي يستحيل تقنياً تحقيقه معاً؟<br><b>الجواب:</b> <b>تشفير قوي يقاوم المهاجمين</b> و<b>وصول جنائي مضمون</b>. أي آلية تضمن وصول المحقق (باب خلفي إلزامي، مفتاح رئيسي عام، أو حفظ المفاتيح لدى طرف ثالث · Key escrow) تُدخل <b>نقطة فشل واحدة</b>: من يملكها يصبح هدفاً عالي القيمة جداً، وإذا اختُرقت تعطي المهاجم الخبيث بالضبط الوصول الذي صُممت لإعطائه للمحققين الشرعيين.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">الأدوات الجنائية و Going Dark</span></div><video controls preload="metadata" playsinline src="videos11/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>5. الذكاء الاصطناعي في التحقيق الجنائي — AI in Computer Forensics</h2>
+<div class="grid">
+<div class="mini"><b>الفرز الآلي وإعادة بناء الخط الزمني</b><br>تحقيقات اليوم فيها تيرابايتات عبر أجهزة متعددة. التعلم الآلي يصنّف الملفات ويرتبها حسب الصلة المحتملة (أنواع ملفات، كلمات مفتاحية، أنماط) لمراجعتها أولاً، ويعيد بناء <b>خط زمني</b> واحد مرتب من مصادر أوقات متفرقة (بيانات نظام الملفات، سجلات التطبيقات، سجلات الاتصالات). أضافه بعض المورّدين لمعالجة تراكم القضايا.</div>
+<div class="mini"><b>كشف التزييف العميق (Deepfake)</b><br>الأدلة تشمل بشكل متزايد فيديو وصوتاً (كاميرات IoT، مكبرات صوت ذكية). كواشف بالتعلم الآلي مدرّبة على <b>الآثار الإحصائية</b> للنماذج التوليدية تساعد في تقييم هل الوسائط مُولَّدة أو مُعدَّلة. لكنه <b>سباق تسلح</b> متطور، كما بين نماذج كشف الشذوذ وتقنيات التهرب في الحصة 10.</div>
+</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">الذكاء الاصطناعي والتزييف العميق</span></div><video controls preload="metadata" playsinline src="videos11/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>6. العرض: التقرير وشهادة الخبير — Presentation</h2>
+<p>تحقيق تقني مثالي <b>بلا قيمة</b> إذا لم تُنقل نتائجه بوضوح وبشكل قابل للدفاع لجمهور غير تقني: محكمة، جهة تنظيمية، أو قيادة المنظمة.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="بنية التقرير الجنائي">
+<g font-size="13" text-anchor="middle">
+<rect x="230" y="5" width="200" height="40" rx="10" fill="#243d83"/><text x="330" y="31" fill="#fff" font-weight="bold">Forensic report</text>
+<rect x="20" y="75" width="280" height="66" rx="10" fill="#effaf4" stroke="#21845b"/><text x="160" y="99" fill="#176746" font-weight="bold">Executive summary</text><text x="160" y="119" fill="#334155" font-size="12">plain language · judges, juries, executives</text>
+<rect x="360" y="75" width="280" height="66" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="500" y="99" fill="#243d83" font-weight="bold">Technical appendix</text><text x="500" y="119" fill="#334155" font-size="12">exact methodology · tool versions · hashes</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="290" y1="47" x2="190" y2="72" marker-end="url(#mb)"/><line x1="370" y1="47" x2="470" y2="72" marker-end="url(#mb)"/></g></svg>
+<p>التقرير يخدم جمهورين: <b>الأقران التقنيون</b> الذين قد يدققون المنهجية تفصيلياً، و<b>صانعو القرار غير التقنيين</b> الذين يحتاجون فهم الأهمية العملية.</p>
+<div class="note"><b>فكّر:</b> تقرير يخلص إلى أن اعتمادات موظف معيّن استُعملت للوصول لنظام مخترق، ولا يذكر هل الموظف نفسه هو من وصل أم سُرقت اعتماداته. لماذا هذا الغموض مهم جداً؟<br><b>الجواب:</b> دليل استعمال الاعتمادات يثبت فقط أن <b>مجموعة اعتمادات</b> استُعملت، لا <b>من كان يشغّلها</b> وقتها، وهو بالضبط الفرق بين <b>المصادقة</b> (الحصة 6) والهوية الحقيقية. يجب أن يكون التقرير دقيقاً بصرامة فيما يُثبته الدليل وما يبقى مفتوحاً، لأن الخلط قد <b>يورّط بريئاً</b> سُرقت اعتماداته.</div>
+<div class="warn"><b>شهادة الخبير (Expert witness):</b> قد يُستدعى المحقق للشهادة تحت <b>الاستجواب المباشر والمضاد</b>. يتطلب ذلك دقة تقنية وقدرة على الصمود أمام أسئلة عدائية تهدف لكشف أي ضعف في المنهجية أو التوثيق، سبب آخر لأهمية صرامة سلسلة الحيازة والمنهجية المعيارية: <b>الفجوات في التوثيق ستُستهدف</b> مهما كان التحليل سليماً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">التقرير وشهادة الخبير</span></div><video controls preload="metadata" playsinline src="videos11/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Digital forensics</td><td>طرق علمية: تحديد، حفظ، جمع، فحص، تحليل، عرض؛ مع السلامة والقبول.</td></tr>
+<tr><td>IoT cybercrime</td><td>وصول غير مصرح، سرقة بيانات، حوادث سلامة (السببية)، احتيال (<bdi>Volkswagen 2015)</bdi>.</td></tr>
+<tr><td>File carving</td><td>توقيعات الصيغ في المساحة غير المخصصة؛ يفشل مع المسح التشفيري أو الكتابة فوق أو TRIM.</td></tr>
+<tr><td>Evidence hash</td><td><bdi>SHA-256</bdi> فور الاقتناء؛ يكشف التعديل ولا يثبت المصدر.</td></tr>
+<tr><td>Six phases</td><td>تحديد ← حفظ ← جمع ← فحص (على النسخة) ← تحليل ← عرض.</td></tr>
+<tr><td>Chain of custody</td><td>سجل غير منقطع: من، متى، لماذا؛ الفجوة = طعن.</td></tr>
+<tr><td>Daubert</td><td>قابل للاختبار، مراجعة الأقران، معدل خطأ معروف، قبول عام.</td></tr>
+<tr><td>Order of volatility</td><td>RAM ← الشبكة ← المؤقتة ← القرص؛ لا تسحب الكهرباء أولاً.</td></tr>
+<tr><td>Live vs dead</td><td>يعمل ويلتقط المتطاير بأثر موثّق / مُطفأ من صورة؛ IoT يميل للحي.</td></tr>
+<tr><td><bdi>Write-blocker</bdi></td><td>قراءة فقط؛ صورة بت ببت + <bdi>SHA-256</bdi> مطابقة؛ WinPmem للذاكرة.</td></tr>
+<tr><td>IoT challenges</td><td>فلاش خاص، <bdi>Chip-off</bdi>، بيانات سحابية عبر الحدود (معاهدات المساعدة القانونية).</td></tr>
+<tr><td>Tools</td><td>Wireshark، FTK، <bdi>Autopsy/Sleuth Kit</bdi>، EnCase، Magnet AXIOM، Cellebrite UFED، ExifTool.</td></tr>
+<tr><td>Going dark</td><td>تشفير قوي + وصول مضمون = مستحيل؛ الباب الخلفي نقطة فشل واحدة.</td></tr>
+<tr><td>AI</td><td>فرز آلي وخط زمني؛ كشف التزييف العميق (سباق تسلح).</td></tr>
+<tr><td>Report</td><td>ملخص بلغة بسيطة + ملحق تقني؛ "استُعملت الاعتمادات" ≠ "فعلها الشخص".</td></tr>
+<tr><td>Expert witness</td><td>الاستجواب المضاد يستهدف فجوات التوثيق.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 11 الأصلي: <bdi>Session 11</bdi> — Computer Forensics.</footer>
+</body></html>

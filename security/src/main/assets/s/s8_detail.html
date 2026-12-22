@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 8 | IoT Data Security</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 8</h1><p>IoT Data Security — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">نطبّق صندوق أدوات الحصص 2 إلى 7 على <b>دورة حياة البيانات</b>: التخزين، المعالجة، النقل، ثم فئة حرجة خاصة هي بيانات الموقع.</p>
+<h3>حالات البيانات الثلاث — The Three States of IoT Data</h3>
+<svg viewBox="0 0 660 230" role="img" aria-label="حالات البيانات الثلاث">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="10" width="205" height="160" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="107" y="34" fill="#243d83" font-weight="bold" font-size="15">Data at Rest</text><text x="107" y="56" fill="#334155" font-size="12">device flash, gateway disk,</text><text x="107" y="72" fill="#334155" font-size="12">cloud DB</text>
+<text x="107" y="102" fill="#243d83" font-weight="bold">protect:</text><text x="107" y="120" fill="#334155" font-size="12">encryption at rest</text><text x="107" y="136" fill="#334155" font-size="12">secure key storage</text><text x="107" y="152" fill="#334155" font-size="12">secure deletion</text>
+<rect x="228" y="10" width="205" height="160" rx="12" fill="#effaf4" stroke="#21845b"/><text x="330" y="34" fill="#176746" font-weight="bold" font-size="15">Data in Transit</text><text x="330" y="56" fill="#334155" font-size="12">sensor → gateway → cloud</text>
+<text x="330" y="102" fill="#176746" font-weight="bold">protect:</text><text x="330" y="120" fill="#334155" font-size="12">TLS / DTLS</text><text x="330" y="136" fill="#334155" font-size="12">end-to-end encryption</text><text x="330" y="152" fill="#334155" font-size="12">mutual authentication</text>
+<rect x="450" y="10" width="205" height="160" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="552" y="34" fill="#a85e17" font-weight="bold" font-size="15">Data in Use</text><text x="552" y="56" fill="#334155" font-size="12">in memory / CPU registers</text>
+<text x="552" y="102" fill="#a85e17" font-weight="bold">protect:</text><text x="552" y="120" fill="#334155" font-size="12">TEE / secure enclave</text><text x="552" y="136" fill="#334155" font-size="12">homomorphic encryption</text><text x="552" y="152" fill="#334155" font-size="12">memory encryption</text>
+<text x="330" y="222" fill="#243d83" font-weight="bold">data cycles continuously through all three states</text></g>
+<path d="M107 172 C107 205 552 205 552 172" fill="none" stroke="#3157c8" stroke-width="1.8" marker-end="url(#mb)"/></svg>
+<div class="warn">كثير من الإخفاقات الحقيقية لا تأتي من حالة متروكة بلا حماية تماماً، بل من حالة واحدة (غالباً <b>البيانات قيد الاستعمال</b>) حُميت أضعف من الأخريين.</div>
+<div class="note"><b>فكّر:</b> في معمارية IoT ذات الطبقات الأربع (الإدراك، الشبكة، الوسيط والسحابة، التطبيق)، أي طبقة تعيش فيها البيانات بالحالات الثلاث معاً؟ ولماذا هذا يجعلها هدفاً جذاباً؟<br><b>الجواب:</b> طبقة <b>الوسيط والسحابة (<bdi>Middleware/Cloud)</bdi></b>: تخزّن كميات كبيرة مجمّعة، وتستقبل وتمرّر بيانات كثيرة من أجهزة عديدة، وتقوم بمعظم التحليلات. فهي تجمع <b>أسطح الهجوم الثلاثة في مكان واحد</b>. لذلك خطأ إعداد سحابي (حاوية تخزين مكشوفة، واجهة برمجية بلا مصادقة) قد يكشف بيانات أسطول كامل، بينما اختراق حساس واحد يكشف شريحته الضيقة فقط.</div>
+</section>
+
+<section class="card"><h2>1. أمن التخزين — Storage Security</h2>
+<p><b>التشفير عند التخزين (Encryption at Rest):</b> البيانات على الوسائط الدائمة مشفرة، فالوصول الفعلي أو المنطقي للوسيط وحده لا يكشف النص الأصلي؛ فك التشفير يحتاج مفتاحاً <b>يُدار منفصلاً</b> عن الوسيط.</p>
+<table><tr><th></th><th>تشفير القرص كاملاً (<bdi>Full-disk)</bdi></th><th>تشفير الملفات أو الحقول (<bdi>File/Field-level)</bdi></th></tr>
+<tr><td>المفاتيح</td><td>مفتاح واحد للمجلد، يُفك مرة عند الإقلاع</td><td>مفاتيح منفصلة لكل فئة بيانات</td></tr>
+<tr><td>الميزة</td><td>بسيط النشر</td><td>دقة وتحديد لنطاق الضرر</td></tr>
+<tr><td>العيب</td><td>بعد الإقلاع، أي عملية لها وصول للقرص ترى كل الملفات واضحة</td><td>إدارة أعقد</td></tr></table>
+<div class="good"><b>مثال البوابة:</b> القياسات الخام بمفتاح يصل إليه نظام السجلات فقط، واعتمادات الأجهزة بمفتاح آخر يصل إليه نظام المصادقة فقط. اختراق نظام فرعي واحد لا يكشف الكل (الدفاع المتعدد الطبقات مطبقاً على التخزين).</div>
+<div class="note"><b>فكّر:</b> مهاجم سرق بوابة متقاعدة بتشفير قرص كامل، والمفتاح مخزّن في نفس شريحة الذاكرة ويُفتح آلياً عند كل إقلاع دون مصادقة. ماذا يكسب؟<br><b>الجواب:</b> <b>كل شيء تقريباً</b>: يشغّل الجهاز (أو يستخرج الذاكرة ويعيد تسلسل الإقلاع) فيحصل على البيانات مفكوكة. التشفير دون آلية فتح بمفتاح منفصل لا يصل إليه المهاجم (مثل عنصر آمن يتطلب مصادقة) لا يحمي من سرقة الجهاز، وهي تهديد واقعي جداً لأجهزة الميدان. و<b>تدوير مفاتيح التخزين</b> دورياً (إعادة التشفير بمفتاح جديد) يحدّ مما يكشفه مفتاح واحد مخترق.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">حالات البيانات والتشفير عند التخزين</span></div><video controls preload="metadata" playsinline src="videos8/part1.mp4"></video></div>
+<h3>1.1 الحذف الآمن — Secure Deletion / Cryptographic Erasure</h3>
+<p>الحذف العادي يزيل فقط <b>مرجع</b> نظام الملفات للبيانات، فتبقى البايتات قابلة للاسترجاع حتى يُكتب فوقها. الحذف الآمن إما يكتب فوق الموقع الفعلي، أو (الأعملي على ذاكرة الفلاش) يعتمد <b>المسح التشفيري</b>: إتلاف <b>المفتاح فقط</b>، فيصبح النص المشفر الموجود غير قابل للاسترجاع دون لمس الوسيط.</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="توزيع التآكل والمسح التشفيري">
+<g font-size="13" text-anchor="middle">
+<text x="165" y="20" fill="#a93434" font-weight="bold">overwrite: unreliable on flash</text>
+<rect x="20" y="34" width="120" height="36" rx="7" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="57" fill="#243d83">logical file</text>
+<g><rect x="180" y="34" width="60" height="30" rx="5" fill="#fff0ed" stroke="#c44747"/><text x="210" y="54" fill="#a93434" font-size="11">old copy</text>
+<rect x="250" y="34" width="60" height="30" rx="5" fill="#fff0ed" stroke="#c44747"/><text x="280" y="54" fill="#a93434" font-size="11">old copy</text>
+<rect x="215" y="76" width="60" height="30" rx="5" fill="#effaf4" stroke="#21845b"/><text x="245" y="96" fill="#176746" font-size="11">new cell</text></g>
+<text x="165" y="132" fill="#64748b" font-size="12">wear-leveling remaps cells:</text><text x="165" y="148" fill="#64748b" font-size="12">leftover copies survive</text>
+<text x="500" y="20" fill="#176746" font-weight="bold">cryptographic erasure</text>
+<rect x="380" y="34" width="110" height="36" rx="7" fill="#fff5e9" stroke="#c87521"/><text x="435" y="57" fill="#a85e17" font-weight="bold">key ✗ destroyed</text>
+<rect x="520" y="34" width="130" height="36" rx="7" fill="#f7f9fd" stroke="#9aa3b5"/><text x="585" y="57" fill="#64748b">all ciphertext copies</text>
+<text x="515" y="100" fill="#176746" font-weight="bold">→ every copy unrecoverable</text>
+<text x="515" y="130" fill="#64748b" font-size="12">used by phones' factory reset</text><text x="515" y="146" fill="#64748b" font-size="12">and self-encrypting drives</text></g>
+<g stroke="#3157c8" stroke-width="1.6" fill="none"><line x1="142" y1="52" x2="176" y2="48" marker-end="url(#mb)"/><path d="M142 60 C170 90 190 92 211 91" marker-end="url(#mb)"/><line x1="492" y1="52" x2="516" y2="52" stroke="#c87521" marker-end="url(#mo)"/></g></svg>
+<p><b>لماذا يناسب IoT؟</b> متحكم <b>توزيع التآكل (<bdi>Wear-leveling)</bdi></b> في الفلاش يعيد ربط العناوين المنطقية بخلايا فعلية مختلفة طوال عمر الجهاز، فأمر "اكتب فوق هذا الملف" قد لا يلمس الخلايا التي حملت البيانات سابقاً. أما لو كانت البيانات مشفرة دائماً، فإتلاف المفتاح يجعل كل نسخة (الحالية والمتبقية) غير قابلة للاسترجاع.</p>
+
+<h3>1.2 سلامة البيانات — Hash Chains &amp; Merkle Trees</h3>
+<p>أمن التخزين ليس سرية فقط: بوابة تسجل قراءات أشهر تحتاج أن تكشف هل عُدّل أي سجل لاحقاً.</p>
+<p><b>سلسلة التجزئة (Hash chain):</b> <span class="en">hᵢ = H(hᵢ₋₁ ‖ rᵢ)</span> مع قيمة ابتدائية ثابتة <span class="en">h₀</span>.</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="سلسلة التجزئة">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="5" y="40" width="80" height="40" rx="8" fill="#f7f9fd" stroke="#9aa3b5"/><text x="45" y="65" fill="#334155">h₀</text>
+<rect x="125" y="40" width="100" height="40" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="175" y="65" fill="#243d83">h₁ = H(h₀‖r₁)</text>
+<rect x="265" y="40" width="100" height="40" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="315" y="65" fill="#a93434">h₂ (r₂ edited)</text>
+<rect x="405" y="40" width="100" height="40" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="455" y="65" fill="#a93434">h₃ changes</text>
+<rect x="545" y="40" width="110" height="40" rx="8" fill="#243d83"/><text x="600" y="65" fill="#fff">hₙ protected</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="87" y1="60" x2="121" y2="60" marker-end="url(#mb)"/><line x1="227" y1="60" x2="261" y2="60" marker-end="url(#mb)"/><line x1="367" y1="60" x2="401" y2="60" stroke="#c44747" marker-end="url(#mr)"/><line x1="507" y1="60" x2="541" y2="60" stroke="#c44747" marker-end="url(#mr)"/></g>
+<text x="330" y="108" font-size="12.5" fill="#a93434" text-anchor="middle">one edit changes every later hash → detected by recomputing</text></svg>
+<p>تجزئة نهائية واحدة <span class="en">hₙ</span> مخزنة حيث لا يصل المهاجم <b>تلتزم بالتسلسل كاملاً</b> مرتباً.</p>
+<p><b>شجرة Merkle:</b> السجلات أوراق شجرة ثنائية، وكل عقدة داخلية = تجزئة ابنيها، حتى <b>جذر</b> واحد. للتحقق من سجل واحد نحتاج فقط <span class="en">O(log n)</span> تجزئة أخوية (<b>برهان Merkle</b>) دون باقي السجلات، بينما السلسلة تتطلب إعادة حسابها كلها.</p>
+<svg viewBox="0 0 660 200" role="img" aria-label="برهان ميركل">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="270" y="8" width="120" height="34" rx="8" fill="#243d83"/><text x="330" y="30" fill="#fff">root (published)</text>
+<rect x="130" y="70" width="110" height="32" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="185" y="91" fill="#243d83">H₁₂ (computed)</text>
+<rect x="420" y="70" width="110" height="32" rx="8" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="475" y="91" fill="#a85e17">H₃₄ (proof)</text>
+<rect x="60" y="134" width="100" height="32" rx="8" fill="#effaf4" stroke="#21845b" stroke-width="2"/><text x="110" y="155" fill="#176746">r₁ (checked)</text>
+<rect x="205" y="134" width="100" height="32" rx="8" fill="#fff5e9" stroke="#c87521" stroke-width="2"/><text x="255" y="155" fill="#a85e17">H(r₂) (proof)</text>
+<rect x="355" y="134" width="100" height="32" rx="8" fill="#f7f9fd" stroke="#9aa3b5"/><text x="405" y="155" fill="#94a3b8">r₃</text>
+<rect x="500" y="134" width="100" height="32" rx="8" fill="#f7f9fd" stroke="#9aa3b5"/><text x="550" y="155" fill="#94a3b8">r₄</text>
+<text x="330" y="192" fill="#64748b" font-weight="normal">only sibling hashes needed: O(log n), not the other n − 1 records</text></g>
+<g stroke="#3157c8" stroke-width="1.6"><line x1="110" y1="132" x2="170" y2="104"/><line x1="255" y1="132" x2="200" y2="104"/><line x1="405" y1="132" x2="460" y2="104"/><line x1="550" y1="132" x2="490" y2="104"/><line x1="185" y1="68" x2="300" y2="44"/><line x1="475" y1="68" x2="360" y2="44"/></g></svg>
+<div class="good"><b>مثال IoT:</b> منصة أسطول تنشر فقط <b>جذر Merkle</b> لسجلات كل يوم في مكان مستقل لا يُعبث به. المدقق يتحقق من سجل مركبة واحدة ببرهان قصير، دون تنزيل بيانات كل المركبات.<br><b>مثال واقعي:</b> <b>شفافية الشهادات (Certificate Transparency)</b> في PKI الويب: سجلات عامة قابلة للإضافة فقط ومفتوحة للتدقيق للشهادات التي تصدرها الجهات، ببراهين لوغاريتمية الحجم، لكشف شهادات أصدرتها جهة دون إعلانها.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">المسح التشفيري وشجرة Merkle</span></div><video controls preload="metadata" playsinline src="videos8/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. أمن المعالجة: البيانات قيد الاستعمال — Processing Security</h2>
+<p>حماية البيانات أثناء الحساب أصعب، لأنها لا بد أن تظهر <b>واضحة</b> في مسجلات المعالج والذاكرة في لحظة ما.</p>
+<p><b>بيئة التنفيذ الموثوقة (TEE):</b> منطقة تنفيذ معزولة داخل المعالج، يفرض العتاد ألا يصل إليها نظام التشغيل العادي أو المشرف الافتراضي أو أي برنامج آخر. الكود والبيانات داخلها يبقيان سريين ومقاومين للعبث <b>حتى لو اختُرق باقي البرمجيات</b>.</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="ARM TrustZone">
+<g font-size="13.5" text-anchor="middle">
+<rect x="10" y="10" width="300" height="150" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="160" y="36" fill="#a93434" font-weight="bold" font-size="15">Normal World</text><text x="160" y="64" fill="#334155">main OS + applications</text><text x="160" y="86" fill="#334155">may be remotely exploited</text><text x="160" y="130" fill="#a93434" font-size="12">compromise here ≠ key exposure</text>
+<rect x="350" y="10" width="300" height="150" rx="12" fill="#effaf4" stroke="#21845b"/><text x="500" y="36" fill="#176746" font-weight="bold" font-size="15">Secure World (TEE)</text><text x="500" y="64" fill="#334155">cryptographic keys</text><text x="500" y="86" fill="#334155">sensitive computation</text><text x="500" y="130" fill="#176746" font-size="12">Cortex-A · Armv8-M (M23 / M33)</text>
+<rect x="290" y="68" width="80" height="34" rx="6" fill="#243d83"/><text x="330" y="90" fill="#fff" font-size="12">HW wall</text></g></svg>
+<div class="note"><b>فكّر:</b> قارن TEE والتشفير المتماثل (الحصة 4) والصندوق الأبيض (الحصة 5) من جهة ما يفترضه كل منها عن العتاد.<br><b>الجواب:</b></div>
+<table><tr><th>التقنية</th><th>افتراض العتاد</th><th>الضمان والكلفة</th></tr>
+<tr><td><b>TEE</b></td><td>عتاد عزل موثوق محدد</td><td>بقوة تنفيذ العتاد فقط (هوجمت بقنوات جانبية)</td></tr>
+<tr><td><b>Homomorphic encryption</b></td><td>لا شيء خاص</td><td>ضمان رياضي، بكلفة حسابية كبيرة</td></tr>
+<tr><td><b><bdi>White-box</bdi></b></td><td>لا شيء خاص (حين لا توجد TEE)</td><td>أضعف: يرفع الكلفة فقط</td></tr></table>
+<p class="caption">ثلاث نقاط مختلفة على طيف "الثقة بالعتاد مقابل الكلفة الحسابية".</p>
+
+<h3>2.1 المعالجة على الحافة مقابل السحابة — Edge vs. Cloud</h3>
+<table><tr><th></th><th>الحافة (Edge)</th><th>السحابة (Cloud)</th></tr>
+<tr><td>البيانات الخام</td><td>لا تغادر البيئة المحلية</td><td>مركزية في هدف عالي القيمة ومحصّن</td></tr>
+<tr><td>يقلّ</td><td>سطح هجوم النقل وأثر اختراق سحابي</td><td>—</td></tr>
+<tr><td>يزيد</td><td>قيمة الاختراق الفعلي لجهاز الحافة</td><td>المخاطر المركزة</td></tr>
+<tr><td>الموارد</td><td>محدودة</td><td>كبيرة (تسمح بالتشفير المتماثل)</td></tr></table>
+<p>لا مكان أكثر أماناً دائماً: الاختيار حسب نموذج التهديد والتأخير وميزانية الحساب.</p>
+<p><b>تقليل البيانات (Data Minimization):</b> لا تجمع ولا تنقل ولا تحتفظ إلا بالبيانات <b>الضرورية فعلاً</b> للغرض، ولا أطول من اللازم. قيد تصميمي يُطبَّق <b>قبل</b> اختيار أي تقنية تشفير، فيقلل حجم ما يجب حمايته.</p>
+<div class="note"><b>فكّر:</b> كاميرا تعالج الفيديو محلياً وترسل فقط تنبيهات مشتقة ("شخص مكتشف"). أي خاصية خصوصية تحقق دون أي تشفير؟<br><b>الجواب:</b> <b>تقليل البيانات</b>: الفيديو الخام لا يغادر الجهاز، فلا نص واضح منقول أو مخزن سحابياً يُعترض أو يُسرّب. أقوى حماية غالباً هي ببساطة عدم توليد أو نقل البيانات الحساسة أكثر من الحاجة. وهو <b>يكمل</b> التشفير لا يعوّضه: منظّم حرارة يحتفظ ببيانات حضور دقيقة بدقيقة لا يحتاجها فشل في التقليل مهما كان تشفيرها جيداً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">TEE والحافة والسحابة</span></div><video controls preload="metadata" playsinline src="videos8/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. أمن النقل — Transmission Security</h2>
+<p>درسنا TLS و DTLS و VPN وتبادل المفاتيح والشهادات سابقاً. الجديد هنا: <b>التشفير من طرف لطرف في الشبكات متعددة القفزات</b>.</p>
+<svg viewBox="0 0 660 220" role="img" aria-label="تشفير قفزة بقفزة مقابل طرف لطرف">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<text x="330" y="18" fill="#a93434">hop-by-hop only</text>
+<rect x="10" y="30" width="110" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="65" y="53" fill="#243d83">sensor</text>
+<rect x="185" y="30" width="120" height="36" rx="8" fill="#fff0ed" stroke="#c44747" stroke-width="2"/><text x="245" y="53" fill="#a93434">relay ✗ (plaintext)</text>
+<rect x="365" y="30" width="110" height="36" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="420" y="53" fill="#a93434">relay (plaintext)</text>
+<rect x="540" y="30" width="110" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="595" y="53" fill="#243d83">gateway</text>
+<text x="330" y="112" fill="#176746">end-to-end + hop-by-hop</text>
+<rect x="10" y="124" width="110" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="65" y="147" fill="#243d83">sensor</text>
+<rect x="185" y="124" width="120" height="36" rx="8" fill="#effaf4" stroke="#21845b"/><text x="245" y="147" fill="#176746">relay: sees routing</text>
+<rect x="365" y="124" width="110" height="36" rx="8" fill="#effaf4" stroke="#21845b"/><text x="420" y="147" fill="#176746">relay: no payload</text>
+<rect x="540" y="124" width="110" height="36" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="595" y="147" fill="#243d83">destination</text></g>
+<g stroke-width="1.8"><line x1="122" y1="48" x2="181" y2="48" stroke="#3157c8" marker-end="url(#mb)"/><line x1="307" y1="48" x2="361" y2="48" stroke="#3157c8" marker-end="url(#mb)"/><line x1="477" y1="48" x2="536" y2="48" stroke="#3157c8" marker-end="url(#mb)"/>
+<line x1="122" y1="142" x2="181" y2="142" stroke="#21845b" marker-end="url(#mg)"/><line x1="307" y1="142" x2="361" y2="142" stroke="#21845b" marker-end="url(#mg)"/><line x1="477" y1="142" x2="536" y2="142" stroke="#21845b" marker-end="url(#mg)"/></g>
+<path d="M65 162 C65 200 595 200 595 162" fill="none" stroke="#c87521" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mo)"/><text x="330" y="212" font-size="12.5" fill="#a85e17" text-anchor="middle">payload key only at origin and destination</text></svg>
+<ul><li><b>قفزة بقفزة (<bdi>Hop-by-hop)</bdi>:</b> يحمي كل رابط، لكن البيانات <b>واضحة في كل عقدة وسيطة</b> (تُفك ثم يعاد تشفيرها للقفزة التالية).</li>
+<li><b>طرف لطرف (<bdi>End-to-end)</bdi>:</b> تُشفَّر مرة عند المصدر بمفتاح يعرفه المصدر والوجهة فقط، فلا تصل أي قفزة للنص الأصلي.</li></ul>
+<div class="warn"><b>مثال:</b> شبكة حساسات بيئية متشابكة تمرر البيانات عبر عدة عقد. مع تشفير الروابط فقط، عقدة وسيطة <b>واحدة</b> مخترقة تقرأ كل رسالة تمر بها. مع طرف لطرف، يقتصر الضرر على الرسائل التي تحقنها العقدة أو تحجبها، لا على محتوى الرسائل العابرة.</div>
+<div class="note"><b>فكّر:</b> إذا كان طرف لطرف أقوى للسرية، لماذا نستعمل قفزة بقفزة أصلاً؟<br><b>الجواب:</b> العقد الوسيطة تحتاج <b>بيانات وصفية</b> (معلومات التوجيه، نوع الرسالة) لتقرر التمرير، وطرف لطرف يترك هذه مقروءة للمرحّلات. فيُشفَّر كل رابط أيضاً للدفاع المتعدد ولإخفاء أنماط التوجيه عن المتنصتين الخارجيين. الأنظمة الإنتاجية تجمع الاثنين. <b>شرط مهم:</b> مفتاح طرف لطرف يُتفق عليه بين المصدر والوجهة فقط، ولا يُشتق أبداً من نفس مادة مفتاح القفزة، وإلا استطاعت قفزة وسيطة فكه.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">قفزة بقفزة أم طرف لطرف؟</span></div><video controls preload="metadata" playsinline src="videos8/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. حماية الموقع الجغرافي — Geolocation Protection</h2>
+<p>بيانات الموقع تستحق معاملة خاصة: تجمعها أجهزة كثيرة (متتبعات الأساطيل، الأجهزة القابلة للارتداء، السيارات الذكية)، وهي <b>معرّفة جداً حتى وحدها</b>، وتواجه تهديدات خاصة.</p>
+<h3>4.1 تهديدات سلامة الموقع: الانتحال والتشويش</h3>
+<table><tr><th></th><th>الانتحال (GPS Spoofing)</th><th>التشويش (Jamming)</th></tr>
+<tr><td>ما هو؟</td><td>بث إشارات أقمار مزيفة أقوى من الحقيقية</td><td>إغراق المستقبل بالضجيج على ترددات GPS</td></tr>
+<tr><td>الأثر</td><td><b>يخدع</b>: موقع أو وقت خاطئ دون أي مؤشر</td><td><b>يحرم من الخدمة</b> فقط</td></tr>
+<tr><td>الدفاع</td><td>توثيق إشارة الملاحة</td><td>التوثيق لا يفيد (لا إشارة تُوثّق) ← كشف + بديل</td></tr></table>
+<div class="good"><b>ضد الانتحال — <bdi>Galileo OS-NMA</bdi>:</b> إشارات GPS المدنية تاريخياً بلا توثيق، فالانتحال ممكن بعتاد راديو برمجي رخيص. خدمة Galileo تضيف <b>توثيقاً تشفيرياً</b> لرسالة الملاحة: سلسلة MAC بأسلوب <b>TESLA</b> (كشف المفتاح المتأخر) جذرها موقّع رقمياً، فيتحقق المستقبل أن الرسالة من الكوكبة فعلاً. حوادث انتحال أصابت سفناً وطائرات في مناطق النزاع دفعت لهذا التحول.</div>
+<div class="good"><b>ضد التشويش:</b> دمج GPS مع <b>وحدة قياس قصور ذاتي (IMU)</b> (مقياس تسارع + جيروسكوب) تعطي تقديراً قصير المدى بـ<b>الملاحة التقديرية (<bdi>Dead-reckoning)</bdi></b>، ومراقبة قوة الإشارة لرصد الهبوط المفاجئ أو ارتفاع أرضية الضجيج، ثم التحول للتقدير وتنبيه المشغل.</div>
+<h3>4.2 خصوصية الموقع — Location Privacy</h3>
+<p>تاريخ مواقع الجهاز غالباً أكثر تعريفاً من أي نوع بيانات آخر.</p>
+<svg viewBox="0 0 660 210" role="img" aria-label="الإخفاء المكاني">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="10" width="305" height="190" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="162" y="34" fill="#a93434" font-weight="bold" font-size="14.5">Without cloaking</text>
+<circle cx="162" cy="95" r="9" fill="#c44747"/><text x="162" y="130" fill="#334155">exact GPS coordinate</text><text x="162" y="150" fill="#334155" font-size="12">(37.4224 N, 122.0841 W)</text><text x="162" y="182" fill="#a93434" font-size="12">identifies the building</text>
+<rect x="345" y="10" width="305" height="190" rx="12" fill="#effaf4" stroke="#21845b"/><text x="497" y="34" fill="#176746" font-weight="bold" font-size="14.5">With cloaking</text>
+<rect x="410" y="50" width="175" height="100" rx="10" fill="#d1fae5" stroke="#21845b" stroke-dasharray="6 4"/>
+<g fill="#21845b"><circle cx="430" cy="70" r="5"/><circle cx="470" cy="90" r="5"/><circle cx="520" cy="66" r="5"/><circle cx="560" cy="100" r="5"/><circle cx="440" cy="128" r="5"/><circle cx="505" cy="120" r="5"/><circle cx="545" cy="135" r="5"/></g><circle cx="490" cy="100" r="6" fill="#c44747"/>
+<text x="497" y="172" fill="#176746" font-size="12">reported region contains k = 15 users</text><text x="497" y="190" fill="#64748b" font-size="12">true point never disclosed</text></g></svg>
+<p class="caption"><b>الإخفاء المكاني (Spatial cloaking):</b> نكبّر المنطقة المُبلَّغ عنها حتى تحتوي k مستخدمين آخرين: تطبيق <bdi>k-anonymity</bdi> (الحصة 7) على الموقع.</p>
+<div class="good"><b>الخصوصية التفاضلية للموقع:</b> نضيف ضجيجاً جغرافياً معايَراً قبل الإبلاغ، فيبقى الموقع مفيداً إحصائياً (كثافة المرور، التحليلات الإقليمية) بينما الموقع الحقيقي للجهاز محمي بضمان <span class="en">ε</span>-DP.</div>
+<div class="note"><b>فكّر:</b> مركبة تبلغ موقعها كل 10 ثوانٍ. مهاجم يرى التدفق ليوم واحد يستنتج المنزل ومكان العمل بثقة، مع أن كل تقرير وحده غير معرّف. ماذا نستنتج؟<br><b>الجواب:</b> حماية كل نقطة <b>منفردة</b> لا تكفي إذا كان <b>تسلسل</b> التقارير يكشف المسار: المنزل والعمل يُستنتجان من بداية ونهاية التنقل اليومي مهما أُخفيت كل نقطة. خصوصية المسار الحقيقية تتطلب التفكير في <b>المسار كاملاً</b> (أن يبقى غامضاً بين k مسارات بديلة)، وهي مسألة أصعب بكثير.</div>
+</section>
+
+<section class="card"><h2>5. الصورة الكاملة لأمن البيانات — Full Picture</h2>
+<table><tr><th>حالة البيانات</th><th>الحماية الأساسية</th><th>التقنيات من الحصص السابقة</th></tr>
+<tr><td><b>At rest</b></td><td>تشفير عند التخزين + مسح تشفيري</td><td>AES (الحصة 2)، إدارة المفاتيح</td></tr>
+<tr><td><b>In transit</b></td><td><bdi>TLS / DTLS</bdi> + طرف لطرف</td><td>التشفير الهجين، mTLS (الحصتان 2 و6)</td></tr>
+<tr><td><b>In use</b></td><td>عزل عتادي أو حماية وقت الحساب</td><td>TEE، التشفير المتماثل (4)، الصندوق الأبيض (5)</td></tr>
+<tr><td><b>Integrity</b></td><td>كشف العبث دون إعادة تحقق كاملة</td><td>سلاسل التجزئة، Merkle، التوقيعات (3)</td></tr>
+<tr><td><b>Location</b></td><td>أصالة وسرية الموقع</td><td>رسائل ملاحة موثّقة، الإخفاء المكاني، DP (7)</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">الانتحال وخصوصية الموقع والصورة الكاملة</span></div><video controls preload="metadata" playsinline src="videos8/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>3 states</td><td>at rest · in transit · in use؛ السحابة تجمع الثلاثة.</td></tr>
+<tr><td>Encryption at rest</td><td>المفتاح منفصل عن الوسيط؛ مفتاح في نفس الشريحة بفتح آلي = لا حماية.</td></tr>
+<tr><td>Full-disk / File-level</td><td>مفتاح واحد بسيط / مفاتيح لكل فئة تحدّ الضرر.</td></tr>
+<tr><td>Cryptographic erasure</td><td>إتلاف المفتاح بدل الكتابة فوق؛ بسبب <bdi>wear-leveling</bdi>.</td></tr>
+<tr><td>Hash chain</td><td>hᵢ = H(hᵢ₋₁‖rᵢ)؛ hₙ محمي يلتزم بالكل.</td></tr>
+<tr><td>Merkle tree</td><td>جذر واحد؛ برهان O(log n)؛ Certificate Transparency.</td></tr>
+<tr><td><bdi>TEE / TrustZone</bdi></td><td>Normal World و Secure World بعزل عتادي.</td></tr>
+<tr><td>TEE vs HE vs white-box</td><td>عتاد موثوق / رياضيات مكلفة / رفع كلفة فقط.</td></tr>
+<tr><td>Edge vs cloud</td><td>حسب نموذج التهديد والتأخير والموارد.</td></tr>
+<tr><td>Data minimization</td><td>الضروري فقط وللمدة الضرورية؛ قبل التشفير.</td></tr>
+<tr><td>Hop-by-hop / End-to-end</td><td>واضح في كل عقدة / فقط المصدر والوجهة؛ استعمل الاثنين بمفاتيح منفصلة.</td></tr>
+<tr><td><bdi>Spoofing / Jamming</bdi></td><td>يخدع ← <bdi>OS-NMA</bdi> (TESLA) / يحرم ← IMU و <bdi>dead-reckoning</bdi> وكشف.</td></tr>
+<tr><td>Spatial cloaking</td><td>منطقة فيها k مستخدمين؛ DP بضجيج جغرافي.</td></tr>
+<tr><td>Trajectory privacy</td><td>المسار يكشف المنزل والعمل؛ يجب حماية التسلسل كاملاً.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 8 الأصلي: <bdi>Session 8</bdi> — IoT Data Security.</footer>
+</body></html>

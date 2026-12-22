@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الحصة 9 | Security Management & Ethical Hacking</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style><style>.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>ملخص الحصة 9</h1><p>Security Management &amp; Ethical Hacking — IoT Security &amp; Cybersecurity</p><span class="tag"><bdi>Master 2</bdi> · Computer Science · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الحصة — Big Picture</h2>
+<p class="lead">من هذه الحصة ينتقل المقرر من <b>بناء الدفاعات</b> (الحصص 2 إلى 8) إلى <b>العمليات الأمنية</b>. المبدأ: لتدافع جيداً، يجب أن <b>تفكر مثل من يحاول الاختراق</b>.</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="مسار العمليات الأمنية">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="5" y="20" width="150" height="62" rx="10" fill="#243d83"/><text x="80" y="45" fill="#fff">Session 9</text><text x="80" y="65" fill="#dbe4ff" font-size="11.5">find weaknesses</text>
+<rect x="172" y="20" width="150" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="247" y="45" fill="#243d83">Session 10</text><text x="247" y="65" fill="#64748b" font-size="11.5">detect intrusions</text>
+<rect x="339" y="20" width="150" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="414" y="45" fill="#243d83">Session 11</text><text x="414" y="65" fill="#64748b" font-size="11.5">investigate after</text>
+<rect x="506" y="20" width="149" height="62" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="580" y="45" fill="#243d83">Session 12</text><text x="580" y="65" fill="#64748b" font-size="11.5">mobile apps</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="157" y1="51" x2="168" y2="51" marker-end="url(#mb)"/><line x1="324" y1="51" x2="335" y2="51" marker-end="url(#mb)"/><line x1="491" y1="51" x2="502" y2="51" marker-end="url(#mb)"/></g>
+<text x="330" y="110" font-size="12.5" fill="#64748b" text-anchor="middle">before the attack → during → after → the controlling app</text></svg>
+<div class="grid">
+<div class="mini"><b>1 · Security management</b><br>المراقبة، التدقيق، إدارة الحوادث.</div>
+<div class="mini"><b>2 · Foundations</b><br>التعريف، أنواع الهاكرز، الفاعلون المهدِّدون.</div>
+<div class="mini"><b>3 · Five phases</b><br>من الاستطلاع إلى إخفاء الآثار، ثم التقرير.</div>
+<div class="mini"><b>4–7 · Practice</b><br>قواعد الاشتباك، الأدوات، المنهجيات، المعالجة والذكاء الاصطناعي.</div>
+</div></section>
+
+<section class="card"><h2>1. إدارة الأمن — Security Management</h2>
+<table><tr><th>الركن</th><th>المعنى</th><th>التوقيت</th></tr>
+<tr><td><b>Monitoring</b> (المراقبة)</td><td>ملاحظة مستمرة لحالة النظام ونشاطه لكشف الشذوذ لحظة حدوثه</td><td>مستمر</td></tr>
+<tr><td><b>Auditing</b> (التدقيق)</td><td>مراجعة دورية منظمة للسجلات والإعدادات وسجلات الوصول مقارنة بسياسة أو معيار</td><td>دوري، غالباً بعد الحدث</td></tr>
+<tr><td><b>Incident management</b> (إدارة الحوادث)</td><td>عملية رسمية للاستجابة لحدث أمني مؤكد واحتوائه والتعلم منه</td><td>بعد الكشف</td></tr></table>
+<svg viewBox="0 0 660 200" role="img" aria-label="الدورة المستمرة بين الاختبار والمراقبة">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="235" y="8" width="190" height="48" rx="12" fill="#243d83"/><text x="330" y="30" fill="#fff">Penetration testing</text><text x="330" y="47" fill="#dbe4ff" font-size="11">proactive</text>
+<rect x="20" y="135" width="170" height="48" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="105" y="164" fill="#243d83">monitoring rules</text>
+<rect x="245" y="135" width="170" height="48" rx="12" fill="#effaf4" stroke="#21845b"/><text x="330" y="164" fill="#176746">audit checklists</text>
+<rect x="470" y="135" width="170" height="48" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="555" y="164" fill="#a85e17">IR playbooks</text></g>
+<g stroke="#3157c8" stroke-width="1.8" fill="none"><path d="M280 58 L130 132" marker-end="url(#mb)"/><path d="M330 58 L330 132" marker-end="url(#mb)"/><path d="M380 58 L530 132" marker-end="url(#mb)"/></g>
+<text x="330" y="100" font-size="12" fill="#64748b" text-anchor="middle">findings feed back → a continuous cycle</text></svg>
+<div class="good"><b>موقع الاختراق الأخلاقي:</b> هو <b>استباقي</b>: يبحث عن الثغرات <b>قبل</b> المهاجم، بدل كشف هجوم جارٍ (تحليل التسلل، الحصة 10) أو التحقيق في هجوم وقع (التحقيق الجنائي، الحصة 11).</div>
+<div class="note"><b>فكّر:</b> منظمة تشغّل مسحاً آلياً مستمراً للثغرات، ولم تطلب أبداً اختبار اختراق بشرياً. ماذا ستفوّت؟<br><b>الجواب:</b> الماسحات الآلية ممتازة في كشف <b>توقيعات الثغرات المعروفة</b> (برمجيات غير محدّثة، رؤوس أمان ناقصة، اعتمادات افتراضية)، لكنها ضعيفة في كشف <b>عيوب منطق العمل</b> و<b>سلاسل الهجوم الإبداعية</b> متعددة الخطوات التي تجمع عدة مشاكل منخفضة الخطورة. وهذا بالضبط ما يكشفه مختبر بشري يفكر كخصم.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">إدارة الأمن: مراقبة، تدقيق، حوادث</span></div><video controls preload="metadata" playsinline src="videos9/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. أسس الاختراق الأخلاقي — Foundations of Ethical Hacking</h2>
+<p><b>التعريف:</b> استعمال نفس تقنيات وأدوات وعقلية المهاجم الخبيث، لكن <b>بتفويض صريح موثّق</b> من مالك النظام، بهدف كشف الثغرات والإبلاغ عنها لإصلاحها قبل أن يستغلها مهاجم حقيقي.</p>
+<div class="warn">العنصر <b>الوحيد</b> الذي يفصل الاختراق الأخلاقي عن الجريمة هو <b>التفويض (Authorization)</b>؛ الأساليب التقنية قد تكون متطابقة.</div>
+<h3>2.1 أنواع الهاكرز — Hacker Types</h3>
+<table><tr><th>النوع</th><th>التفويض</th><th>النية</th><th>الوضع</th></tr>
+<tr><td><b>White hat</b> (القبعة البيضاء)</td><td>صريح ✓</td><td>إبلاغ مسؤول</td><td>المهنة الأخلاقية</td></tr>
+<tr><td><b>Black hat</b> (القبعة السوداء)</td><td>بلا تفويض ✗</td><td>مكسب شخصي، أذى، تعطيل</td><td>المهاجم المجرم التقليدي</td></tr>
+<tr><td><b>Gray hat</b> (القبعة الرمادية)</td><td>بلا تفويض صريح ✗</td><td>بلا نية خبيثة، يكشف للعامة أو للمورّد بعدها</td><td>منطقة قانونية غامضة</td></tr></table>
+<div class="note"><b>فكّر:</b> باحث وجد ثغرة خطيرة في جهاز IoT اشتراه بنفسه، دون إذن المورّد، وأبلغ بمسؤولية. لماذا هو رمادي؟<br><b>الجواب:</b> التفويض هو ما يفصل الأبيض عن غيره، و<b>النية الحسنة والإبلاغ اللاحق لا يمنحان تفويضاً لم يُطلب أصلاً</b>. اختبار جهاز تملكه قد يكون منطقة رمادية حسب البلد والتقنية (قد يخالف شروط الخدمة أو قوانين الجرائم المعلوماتية رغم الملكية).</div>
+
+<h3>2.2 الفاعلون المهدِّدون — Threat Actors</h3>
+<svg viewBox="0 0 660 260" role="img" aria-label="طيف الفاعلين المهددين بالمهارة والموارد">
+<line x1="50" y1="230" x2="640" y2="230" stroke="#243d83" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="50" y1="230" x2="50" y2="12" stroke="#243d83" stroke-width="2" marker-end="url(#mb)"/>
+<g font-size="12.5" fill="#243d83" font-weight="bold"><text x="610" y="250" text-anchor="middle">skill</text><text x="60" y="18" text-anchor="start">resources</text></g>
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="70" y="190" width="120" height="30" rx="8" fill="#f7f9fd" stroke="#9aa3b5"/><text x="130" y="210" fill="#334155">Script kiddie</text>
+<rect x="170" y="135" width="120" height="30" rx="8" fill="#fff5e9" stroke="#c87521"/><text x="230" y="155" fill="#a85e17">Hacktivist</text>
+<rect x="190" y="70" width="140" height="30" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="260" y="90" fill="#a93434">Malicious insider</text>
+<rect x="340" y="100" width="160" height="30" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="420" y="120" fill="#a93434">Organized cybercrime</text>
+<rect x="500" y="20" width="135" height="40" rx="8" fill="#c44747"/><text x="567" y="38" fill="#fff">Nation-state</text><text x="567" y="53" fill="#ffe4e1" font-size="11">/ APT</text>
+<rect x="485" y="170" width="150" height="44" rx="8" fill="#effaf4" stroke="#21845b"/><text x="560" y="189" fill="#176746">White hat (defender)</text><text x="560" y="206" fill="#176746" font-size="10.5">same skill, opposite intent</text></g></svg>
+<p class="caption">بُعدان مستقلان: المهارة التقنية والموارد المتاحة. المخترق الأخلاقي بمهارة تضاهي أقوى الخصوم، لكن بنية معاكسة و<b>تفويض صريح</b>.</p>
+<div class="good"><b>لماذا التصنيف مهم؟</b><br>• مورّد منزل ذكي: تهديده الواقعي هو <b>Script kiddie</b> يستغل ثغرات معروفة آلياً على نطاق واسع (Mirai) ← يكفي النظافة الأساسية (اعتمادات فريدة، تحديثات).<br>• مشغّل بنية تحتية وطنية: يجب أن يحسب حساب <b>الدول</b> القادرة على تطوير استغلالات جديدة ← الدفاع المتعدد الطبقات (الحصة 1) وانعدام الثقة (الحصة 6).</div>
+<div class="warn"><b>مثال واقعي — Stuxnet:</b> يُنسب إلى دول، استهدف أنظمة تحكم صناعية (متحكمات أجهزة الطرد المركزي)، واستعمل عدة <b>ثغرات يوم الصفر (<bdi>Zero-day)</bdi></b> مجتمعة مع معرفة عميقة بالعملية الصناعية المستهدفة. أبعد بكثير مما يطوره هاوٍ، ويوضح أهمية بُعدي المهارة والموارد.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">التفويض وأنواع الهاكرز و Stuxnet</span></div><video controls preload="metadata" playsinline src="videos9/part2.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. المراحل الخمس للاختراق الأخلاقي — The Five Phases</h2>
+<svg viewBox="0 0 660 220" role="img" aria-label="المراحل الخمس">
+<g font-size="12" text-anchor="middle">
+<rect x="4" y="10" width="122" height="72" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="65" y="34" fill="#243d83" font-weight="bold" font-size="13">1. Recon</text><text x="65" y="54" fill="#334155">passive + active</text><text x="65" y="70" fill="#334155">footprinting</text>
+<rect x="136" y="10" width="122" height="72" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="197" y="34" fill="#243d83" font-weight="bold" font-size="13">2. Scanning</text><text x="197" y="54" fill="#334155">ports, services,</text><text x="197" y="70" fill="#334155">vulnerabilities</text>
+<rect x="268" y="10" width="122" height="72" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="329" y="34" fill="#a85e17" font-weight="bold" font-size="13">3. Gain access</text><text x="329" y="54" fill="#334155">exploit found</text><text x="329" y="70" fill="#334155">vulnerabilities</text>
+<rect x="400" y="10" width="122" height="72" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="461" y="34" fill="#a85e17" font-weight="bold" font-size="13">4. Maintain</text><text x="461" y="54" fill="#334155">persistence</text><text x="461" y="70" fill="#334155">testing</text>
+<rect x="532" y="10" width="124" height="72" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="594" y="34" fill="#a93434" font-weight="bold" font-size="13">5. Cover tracks</text><text x="594" y="54" fill="#334155">log analysis /</text><text x="594" y="70" fill="#334155">evasion testing</text>
+<rect x="150" y="140" width="360" height="56" rx="12" fill="#21845b"/><text x="330" y="164" fill="#fff" font-weight="bold" font-size="14">6. Reporting &amp; Remediation</text><text x="330" y="184" fill="#d1fae5">what separates ethical hacking from an attack</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="127" y1="46" x2="134" y2="46" marker-end="url(#mb)"/><line x1="259" y1="46" x2="266" y2="46" marker-end="url(#mb)"/><line x1="391" y1="46" x2="398" y2="46" marker-end="url(#mb)"/><line x1="523" y1="46" x2="530" y2="46" marker-end="url(#mb)"/></g>
+<path d="M594 84 C594 120 520 140 512 158" fill="none" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/></svg>
+<div class="warn">المرحلة 5 (إخفاء الآثار) تُختبر <b>دفاعياً</b>: للتحقق أن سجلات المنظمة وكشفها سيلتقطان مهاجماً يحاول ذلك، لا للتهرب فعلاً. وكل مرحلة تنتهي <b>بالتقرير</b> لا بالاستغلال لمصلحة شخصية.</div>
+
+<h3>3.1 المرحلة 1: الاستطلاع والبصمة — Reconnaissance &amp; Footprinting</h3>
+<table><tr><th></th><th>البصمة السلبية (Passive)</th><th>البصمة النشطة (Active)</th></tr>
+<tr><td>التفاعل مع الهدف</td><td>لا يوجد</td><td>مباشر، وقد يُسجَّل أو يُكشف</td></tr>
+<tr><td>أمثلة</td><td>سجلات عامة، شبكات اجتماعية، سجلات DNS، إعلانات توظيف تكشف التقنيات</td><td>مسح المنافذ، التقاط اللافتات (Banner grabbing)</td></tr>
+<tr><td>التفويض</td><td>—</td><td><b>يتطلب التفويض</b> المسبق</td></tr></table>
+<div class="good"><b>بصمة نشر IoT:</b> تحديد المصنّع والطراز (غالباً من بادئة <b>OUI</b> في عنوان MAC أو المواد التسويقية)، إيجاد صور البرامج الثابتة العامة أو تقارير التفكيك، والبحث في محركات الأجهزة مثل <b>Shodan</b> التي تفهرس الأجهزة المتصلة بلافتة الخدمة والبروتوكول. لأن البحث يستعلم فهرساً جاهزاً لا الهدف نفسه، فهو <b>سلبي في الغالب</b>، لكنه يكشف كم نسخة من طراز ضعيف متاحة للعامة.</div>
+<div class="note"><b>مثال واقعي:</b> استعمل باحثون Shodan لبصمة مفوَّضة، واستعمله مهاجمون لإيجاد أعداد كبيرة من أجهزة IoT ضعيفة بسرعة. أدوات البصمة <b>مزدوجة الاستعمال (<bdi>Dual-use)</bdi></b>، والتفويض هو الفارق الوحيد.</div>
+
+<h3>3.2 المراحل 2 إلى 5</h3>
+<table><tr><th>المرحلة</th><th>الهدف</th></tr>
+<tr><td><b>Scanning</b> (المسح)</td><td>تعداد الأجهزة الحية والمنافذ المفتوحة والخدمات العاملة والثغرات المعروفة المرتبطة بإصدارات البرمجيات المكتشفة</td></tr>
+<tr><td><b>Gaining Access</b> (الحصول على الوصول)</td><td>محاولة استغلال ثغرة لنيل مستوى من الوصول، <b>ضمن النطاق المتفق عليه مسبقاً</b></td></tr>
+<tr><td><b>Maintaining Access</b> (الحفاظ على الوصول)</td><td>اختبار آليات <b>البقاء (Persistence)</b>: موطئ قدم يصمد بعد إعادة التشغيل أو تدوير الاعتمادات، لمعرفة كم يدوم وصول غير مكتشف</td></tr>
+<tr><td><b>Covering Tracks</b> (إخفاء الآثار)</td><td>اختبار هل تكشف سجلات المنظمة محاولة محو الأدلة، لتحسين قدرة الكشف</td></tr></table>
+<div class="note"><b>فكّر:</b> لماذا "الحفاظ على الوصول" مرحلة مهمة، مع أن الوصول سيُترك عند نهاية الاختبار؟<br><b>الجواب:</b> لأنها تقيس <b>كم كان سيبقى مهاجم حقيقي دون كشف</b>. نجاح البقاء يكشف ثغرات في الكشف والمراقبة كانت ستُكتشف فقط بعد اختراق حقيقي طويل. قيمتها فيما تكشفه عن قدرة الكشف، لا في الوصول نفسه.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">المراحل الخمس والبصمة و Shodan</span></div><video controls preload="metadata" playsinline src="videos9/part3.mp4"></video></div>
+</section>
+
+<section class="card"><h2>4. التفويض وقواعد الاشتباك — Rules of Engagement (RoE)</h2>
+<p>وثيقة رسمية مكتوبة يُتفق عليها <b>قبل</b> أي اختبار، تحدد:</p>
+<div class="grid">
+<div class="mini"><b>1 · Scope</b><br>الأنظمة والعناوين والتطبيقات داخل النطاق، والمستبعدة صراحة.</div>
+<div class="mini"><b>2 · Testing window</b><br>نافذة الاختبار (مهم لأنظمة الإنتاج: الاختبار وقت الذروة قد يسبب ضرراً حقيقياً).</div>
+<div class="mini"><b>3 · Permitted techniques</b><br>التقنيات المسموحة (هل يُسمح باختبار حجب الخدمة؟).</div>
+<div class="mini"><b>4 · Emergency contacts</b><br>إجراءات الاتصال الطارئ.</div>
+<div class="mini"><b>5 · Legal authorization</b><br>تفويض قانوني يوقّعه شخص له صلاحية حقيقية على كل نظام في النطاق.</div>
+</div>
+<div class="warn"><b>دقة النطاق في IoT:</b> يجب أن يحدد النطاق أيضاً هل يمكن للاختبار أن يؤثر على <b>العمليات الفيزيائية</b> التي تتحكم فيها الأجهزة. اختبار مصادقة متحكم صمام صناعي قد يكون مسموحاً، لكن <b>تشغيل الصمام فعلاً</b> قد يسبب عواقب مكلفة أو خطيرة. لذلك تتضمن قواعد الاشتباك لـ IoT والتقنيات التشغيلية <b>قيود سلامة فيزيائية</b> صريحة.</div>
+<div class="note"><b>فكّر:</b> أثناء الاختبار، وجد المختبر دليلاً على <b>اختراق خبيث حقيقي جارٍ</b> لا علاقة له بالاختبار. ماذا يفعل؟<br><b>الجواب:</b> <b>يوقف الاختبار فوراً</b> ويبلغ العميل عبر إجراء الاتصال الطارئ، ولا يكمل الاختبار ولا يحقق بنفسه. هذا حادث حقيقي يتطلب إجراءات التحقيق الجنائي والاستجابة (الحصة 11)، التي يحكمها تفويض وعملية مختلفان.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">قواعد الاشتباك</span></div><video controls preload="metadata" playsinline src="videos9/part4.mp4"></video></div>
+</section>
+
+<section class="card"><h2>5. أدوات المهنة — Tools of the Trade</h2>
+<p>المقرر يغطي الغرض العام والفئة، لا الاستعمال التشغيلي المفصل.</p>
+<table><tr><th>الأداة</th><th>الفئة</th><th>الغرض العام</th></tr>
+<tr><td><b>Nmap</b></td><td>المسح</td><td>اكتشاف الشبكة وتعداد المنافذ والخدمات</td></tr>
+<tr><td><b>Wireshark</b></td><td>التحليل</td><td>التقاط الحزم وفحص حركة المرور على مستوى البروتوكول</td></tr>
+<tr><td><b><bdi>Nessus / Pentera</bdi></b></td><td>مسح الثغرات</td><td>كشف آلي للثغرات المعروفة في الخدمات المكتشفة</td></tr>
+<tr><td><b>Metasploit</b></td><td>إطار استغلال</td><td>مكتبة استغلالات وحمولات معروفة للاختبار المفوَّض</td></tr>
+<tr><td><b>Burp Suite</b></td><td>تطبيقات الويب</td><td>وكيل اعتراض لتحليل وتعديل حركة الويب والواجهات البرمجية</td></tr>
+<tr><td><b>Aircrack-ng / WiFite / Fern</b></td><td>اللاسلكي</td><td>اختبار أمن <bdi>Wi-Fi</bdi> (طبقة الربط اللاسلكية في IoT)</td></tr>
+<tr><td><b>Hashcat</b></td><td>تدقيق كلمات السر</td><td>اختبار قوة الاعتمادات ضد الكسر</td></tr>
+<tr><td><b>BeEF</b></td><td>جهة العميل</td><td>إطار استغلال المتصفح لتقييم الواجهات المواجهة للعميل</td></tr>
+<tr><td><b>Mimikatz</b></td><td>ما بعد الاستغلال</td><td>استخراج الاعتمادات من أنظمة Windows مخترقة لاختبار نظافة التعامل معها</td></tr>
+<tr><td><b>Maltego / theHarvester</b></td><td>الاستخبارات المفتوحة والاستطلاع</td><td>جمع المعلومات المفتوحة ورسم العلاقات أثناء البصمة</td></tr></table>
+<div class="note"><b>فكّر:</b> كل هذه الأدوات متاحة مجاناً حتى للمهاجمين. فما القيمة المهنية للمخترق الأخلاقي؟<br><b>الجواب:</b> <b>الحكم والخبرة</b>: معرفة أي أداة لأي موقف، تفسير النتائج الغامضة، <b>ربط اكتشافات صغيرة</b> في مسار هجوم واقعي، وتحديد النطاق والتنفيذ والإبلاغ دون إيذاء أنظمة الإنتاج. الأدوات سلعة متاحة للطرفين، والقيمة في الخبرة لا في الامتلاك.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">أدوات المهنة</span></div><video controls preload="metadata" playsinline src="videos9/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>6. المنهجيات والمعايير — Methodologies &amp; Standards</h2>
+<table><tr><th>المنهجية</th><th>التركيز</th></tr>
+<tr><td><b>MITRE ATT&amp;CK</b></td><td>قاعدة معرفة منظمة ومحدّثة باستمرار لتكتيكات وتقنيات الخصوم الحقيقية؛ تُستعمل لقياس تغطية الدفاع ضد أنماط الهجوم المعروفة</td></tr>
+<tr><td><b>OWASP WSTG</b></td><td>دليل اختبار أمن الويب: منهجية مفصلة لاختبار تطبيقات الويب والواجهات البرمجية</td></tr>
+<tr><td><b><bdi>NIST SP 800-115</bdi></b></td><td>دليل الحكومة الأمريكية التقني لاختبار وتقييم أمن المعلومات؛ للمهمات الرسمية الموجهة للامتثال</td></tr>
+<tr><td><b>OSSTMM</b></td><td>دليل منهجية اختبار الأمن مفتوح المصدر؛ يركز على <b>مقاييس قابلة للقياس</b> عبر قنوات متعددة (ليس الشبكات فقط)</td></tr>
+<tr><td><b>PTES</b></td><td>معيار تنفيذ اختبار الاختراق: بنية من <b>سبع مراحل</b> (المراحل الخمس + ما قبل الاشتباك + التقرير)</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">المنهجيات والمعايير</span></div><video controls preload="metadata" playsinline src="videos9/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>7. المعالجة ودور الذكاء الاصطناعي — Remediation &amp; AI</h2>
+<p><b>المعالجة (Remediation):</b> معالجة الثغرة المكتشفة حتى لا تبقى خطراً:</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="درجات المعالجة">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="20" width="200" height="66" rx="10" fill="#effaf4" stroke="#21845b"/><text x="105" y="44" fill="#176746" font-weight="bold">Direct fix</text><text x="105" y="64" fill="#334155" font-size="12">patching, reconfiguration</text>
+<rect x="230" y="20" width="200" height="66" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="330" y="44" fill="#a85e17" font-weight="bold">Compensating control</text><text x="330" y="64" fill="#334155" font-size="12">extra monitoring,</text><text x="330" y="80" fill="#334155" font-size="12">segmentation</text>
+<rect x="455" y="20" width="200" height="66" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="555" y="44" fill="#a93434" font-weight="bold">Risk acceptance</text><text x="555" y="64" fill="#334155" font-size="12">formal, when no fix</text><text x="555" y="80" fill="#334155" font-size="12">is feasible now</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="207" y1="53" x2="226" y2="53" marker-end="url(#mb)"/><line x1="432" y1="53" x2="451" y2="53" marker-end="url(#mb)"/></g>
+<text x="330" y="112" font-size="12.5" fill="#243d83" text-anchor="middle" font-weight="bold">a test's value is realized only through remediation, not the report</text></svg>
+<div class="good"><b>اكتشاف الثغرات بمساعدة الذكاء الاصطناعي:</b> التعلم الآلي يسرّع مرحلتي الاستطلاع والمسح: معالجة اللغة الطبيعية على الوثائق والمستودعات العامة تبرز أسطح هجوم مرشحة أسرع، و<b>الاختبار العشوائي الموجَّه (<bdi>ML-guided fuzzing)</bdi></b> (إغراق الهدف بمدخلات مولَّدة ومعدّلة آلياً مع مراقبة الانهيارات) يصل لمسارات كود تفوتها المراجعة اليدوية. لا يعوّض الحكم البشري، بل يسرّع المراحل الآلية.<br><b>مثال:</b> <b><bdi>OSS-Fuzz</bdi></b> من Google: اختبار عشوائي مستمر واسع للبرمجيات مفتوحة المصدر، أبلغ عن آلاف الثغرات وعشرات الآلاف من الأخطاء.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">المعالجة والذكاء الاصطناعي</span></div><video controls preload="metadata" playsinline src="videos9/part7.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td>Security management triad</td><td>مراقبة مستمرة · تدقيق دوري · إدارة الحوادث؛ مع الاختبار = دورة مستمرة.</td></tr>
+<tr><td>Automated scan vs pentest</td><td>الآلي: توقيعات معروفة / البشري: منطق العمل وسلاسل الهجوم.</td></tr>
+<tr><td>Ethical hacking</td><td>نفس الأساليب + <b>تفويض صريح</b> + إبلاغ.</td></tr>
+<tr><td><bdi>White / Black / Gray</bdi></td><td>مفوَّض / بلا تفويض وبنية سيئة / بلا تفويض وبلا نية سيئة (غامض قانونياً).</td></tr>
+<tr><td>Threat actors</td><td>بُعدا المهارة والموارد؛ Script kiddie ← نظافة أساسية؛ دولة ← دفاع متعدد وانعدام ثقة؛ Stuxnet.</td></tr>
+<tr><td>Five phases</td><td>Recon ← Scanning ← Gain ← Maintain ← Cover ← <b>التقرير والمعالجة</b>.</td></tr>
+<tr><td>Passive / Active footprinting</td><td>بلا تفاعل (DNS، توظيف، Shodan) / تفاعل مباشر يتطلب تفويضاً.</td></tr>
+<tr><td>Maintaining access</td><td>يقيس كم يبقى مهاجم دون كشف.</td></tr>
+<tr><td>Covering tracks</td><td>يُختبر دفاعياً: هل تكشف السجلات محو الأدلة؟</td></tr>
+<tr><td>RoE</td><td>نطاق، نافذة، تقنيات، اتصال طارئ، توقيع؛ في IoT قيود سلامة فيزيائية.</td></tr>
+<tr><td>اختراق حقيقي أثناء الاختبار</td><td>توقف فوراً وأبلغ؛ لا تحقق بنفسك.</td></tr>
+<tr><td>Tools</td><td>Nmap، Wireshark، Nessus، Metasploit، Burp، <bdi>Aircrack-ng</bdi>، Hashcat، BeEF، Mimikatz، Maltego؛ القيمة في الحكم.</td></tr>
+<tr><td>Methodologies</td><td>ATT&amp;CK، OWASP WSTG، <bdi>NIST SP 800-115</bdi>، OSSTMM، PTES (7 مراحل).</td></tr>
+<tr><td>Remediation</td><td>إصلاح ← ضابط تعويضي ← قبول الخطر رسمياً.</td></tr>
+<tr><td>AI</td><td>NLP + ML-guided fuzzing يسرّعان البدايات؛ <bdi>OSS-Fuzz</bdi>.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف الحصة 9 الأصلي: <bdi>Session 9</bdi> — Security Management &amp; Ethical Hacking.</footer>
+</body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة أمن إنترنت الأشياء</title>
+<style>
+:root{--ink:#20243a;--muted:#5c6478;--accent:#0f7c74;--soft:#e6f5f3;--line:#e4e2ef;--green:#26956b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f6f7fb;color:var(--ink);font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0b4f4a,#14a093);color:#fff;padding:26px 20px 22px}
+h1{font-size:24px;margin:0}
+header p{margin:4px 0 0;color:#dff5f1;font-size:14px}
+.bar{margin-top:14px;background:#ffffff33;border-radius:20px;height:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#7ef0bd;width:0;transition:width .3s}
+.prog{font-size:13px;color:#dff5f1;margin-top:6px}
+main{padding:14px}
+.last{display:none;background:#fff;border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:14px;text-decoration:none;color:var(--ink)}
+.last b{color:var(--accent)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px #1820440d}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:bold;font-size:17px;display:flex;align-items:center;justify-content:center}
+.card h2{font-size:18px;margin:0}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--muted);font-size:13px;font-family:Arial,sans-serif}
+.topics{color:var(--muted);font-size:13.5px;margin:6px 0 12px}
+.row{display:flex;gap:8px}
+.btn{flex:1;display:block;text-align:center;text-decoration:none;padding:12px 6px;border-radius:11px;font-weight:bold;font-size:15px;position:relative}
+.d{background:var(--accent);color:#fff}
+.r{background:var(--soft);color:var(--accent);border:1px solid #bfe4de}
+.btn small{display:block;font-weight:normal;font-size:12px;opacity:.85}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--muted);user-select:none}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+.card.done{border-color:#bfe7d5}
+.card.done .num{background:#e9f7f1;color:var(--green)}
+.tip{background:#e9f7f1;border-right:4px solid var(--green);border-radius:10px;padding:12px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>مراجعة أمن إنترنت الأشياء</h1>
+  <p>الحصص 5 إلى 11 · ملخص تفصيلي للفهم + تذكير سريع للمراجعة</p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="prog" id="ptxt"></div>
+</header>
+<main>
+  <a class="last" id="last" href="#"></a>
+  <div id="list"></div>
+  <div class="tip"><b>طريقة الاستعمال:</b> اقرأ <b>الملخص التفصيلي</b> أولًا لتفهم الحصة، ثم ارجع لاحقًا إلى <b>التذكير السريع</b> لتسترجع الأفكار قبل الامتحان. ضع علامة عند كل حصة أنهيتها. للرجوع إلى هذه الصفحة اضغط الزر البنفسجي ⌂ أو زر الرجوع في الهاتف. وعند عودتك لأي درس تجد نفسك في نفس المكان الذي توقفت عنده.</div>
+</main>
+<script>
+const S=[
+ {id:"i5",n:"5",t:"التشفير 4",en:"Cryptography IV",
+  topics:"الوسادة لمرة واحدة، العلامة المائية وإخفاء المعلومات، الصندوق الأبيض، التشفير ما بعد الكمومي، مقارنة التقنيات",
+  d:"s/s5_detail.html",r:"s/s5_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 5 فيديوهات شرح"},
+ {id:"i6",n:"6",t:"إدارة الهوية والوصول 1",en:"IAM I",
+  topics:"المصادقة متعددة العوامل، mTLS، البصمة، التحدي والاستجابة، TOTP، RBAC و ABAC، OAuth، دورة حياة الهوية، الشهادات، Zero Trust",
+  d:"s/s6_detail.html",r:"s/s6_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 5 فيديوهات شرح"},
+ {id:"i7",n:"7",t:"إخفاء الهوية والتحقق التشفيري",en:"Anonymization & Verification",
+  topics:"الاسم المستعار، k-anonymity، الخصوصية التفاضلية، هرم الضمان، ProVerif و Tamarin، البراهين بالألعاب، HACL*، القنوات الجانبية، متجهات الاختبار",
+  d:"s/s7_detail.html",r:"s/s7_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 8 فيديوهات شرح"},
+ {id:"i8",n:"8",t:"أمن بيانات إنترنت الأشياء",en:"IoT Data Security",
+  topics:"التشفير عند التخزين، المسح التشفيري، Merkle، TEE، الحافة والسحابة، طرف لطرف، انتحال GPS، خصوصية الموقع",
+  d:"s/s8_detail.html",r:"s/s8_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 5 فيديوهات شرح"},
+ {id:"i9",n:"9",t:"إدارة الأمن والاختراق الأخلاقي",en:"Security Management & Ethical Hacking",
+  topics:"المراقبة والتدقيق والحوادث، أنواع الهاكرز، المراحل الخمس، قواعد الاشتباك، الأدوات، المنهجيات، المعالجة والذكاء الاصطناعي",
+  d:"s/s9_detail.html",r:"s/s9_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 7 فيديوهات شرح"},
+ {id:"i10",n:"10",t:"تحليل التسلل",en:"Intrusion Analysis",
+  topics:"IDS و IPS، الكشف بالتوقيع والشذوذ، الدقة والاستدعاء، إرهاق التنبيهات، دورة NIST، الذكاء الاصطناعي في الكشف",
+  d:"s/s10_detail.html",r:"s/s10_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 6 فيديوهات شرح"},
+ {id:"i11",n:"11",t:"التحقيق الجنائي الرقمي",en:"Computer Forensics",
+  topics:"الأدلة الرقمية، نحت الملفات، التجزئة، سلسلة الحيازة، ترتيب التطاير، مانع الكتابة، الأدوات، Going Dark، التقرير والشهادة",
+  d:"s/s11_detail.html",r:"s/s11_remind.html",dl:"الملخص التفصيلي",rl:"التذكير السريع",v:"مع 6 فيديوهات شرح"}
+];
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const done=get("sec_done")||{};
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML="";
+  S.forEach(s=>{
+    const c=document.createElement("div");c.className="card"+(done[s.id]?" done":"");
+    c.innerHTML=`<div class="top"><div class="num">${s.n}</div><div><h2>الحصة ${s.n}: ${s.t}</h2><span class="en">${s.en.replace("&","&amp;")}</span></div></div>
+    <div class="topics">${s.topics}</div>
+    <div class="row"><a class="btn d" href="${s.d}" data-l="${s.id}|d">${s.dl}<small>${s.v?"▶ "+s.v:"للفهم أول مرة"}</small></a>
+    ${s.r?`<a class="btn r" href="${s.r}" data-l="${s.id}|r">${s.rl}<small>للمراجعة السريعة</small></a>`:""}</div>
+    <label class="chk"><input type="checkbox" ${done[s.id]?"checked":""} data-id="${s.id}"> أنهيت مراجعة هذه الحصة</label>`;
+    list.appendChild(c);
+  });
+  const n=S.filter(s=>done[s.id]).length;
+  document.getElementById("pbar").style.width=(n/S.length*100)+"%";
+  document.getElementById("ptxt").textContent="أنهيت "+n+" من "+S.length+" حصص";
+}
+list.addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;set("sec_done",done);render();});
+list.addEventListener("click",e=>{const a=e.target.closest("a[data-l]");if(a)set("sec_last",a.dataset.l);});
+render();
+const last=get("sec_last");
+if(last){const [id,k]=last.split("|");const s=S.find(x=>x.id==id);
+ if(s){const el=document.getElementById("last");el.style.display="block";el.href=k=="d"?s.d:s.r;
+ el.innerHTML="<b>أكمل من حيث توقفت:</b> الحصة "+s.n+" · "+(k=="d"?s.dl:s.rl);}}
+</script>
+</body>
+</html>
