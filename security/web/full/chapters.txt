@@ -1,0 +1,212 @@
+;FFMETADATA1
+title=أمن إنترنت الأشياء - المادة كاملة
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=84200
+title=الحصة 5 (1/5): الوسادة لمرة واحدة OTP
+[CHAPTER]
+TIMEBASE=1/1000
+START=84200
+END=168300
+title=الحصة 5 (2/5): العلامة المائية وإخفاء المعلومات
+[CHAPTER]
+TIMEBASE=1/1000
+START=168300
+END=248800
+title=الحصة 5 (3/5): التشفير بالصندوق الأبيض
+[CHAPTER]
+TIMEBASE=1/1000
+START=248800
+END=339300
+title=الحصة 5 (4/5): التشفير ما بعد الكمومي
+[CHAPTER]
+TIMEBASE=1/1000
+START=339300
+END=419500
+title=الحصة 5 (5/5): مقارنة التقنيات
+[CHAPTER]
+TIMEBASE=1/1000
+START=419500
+END=508300
+title=الحصة 6 (1/5): المصادقة و mTLS
+[CHAPTER]
+TIMEBASE=1/1000
+START=508300
+END=601800
+title=الحصة 6 (2/5): البيومترية و OTP
+[CHAPTER]
+TIMEBASE=1/1000
+START=601800
+END=690500
+title=الحصة 6 (3/5): التفويض RBAC و OAuth 2.0
+[CHAPTER]
+TIMEBASE=1/1000
+START=690500
+END=762400
+title=الحصة 6 (4/5): إدارة الهوية
+[CHAPTER]
+TIMEBASE=1/1000
+START=762400
+END=862700
+title=الحصة 6 (5/5): الشهادات و Zero Trust
+[CHAPTER]
+TIMEBASE=1/1000
+START=862700
+END=955000
+title=الحصة 7 (1/8): k-Anonymity و ℓ-Diversity
+[CHAPTER]
+TIMEBASE=1/1000
+START=955000
+END=1035400
+title=الحصة 7 (2/8): الخصوصية التفاضلية
+[CHAPTER]
+TIMEBASE=1/1000
+START=1035400
+END=1117700
+title=الحصة 7 (3/8): التحقق التشفيري وهرم الضمان
+[CHAPTER]
+TIMEBASE=1/1000
+START=1117700
+END=1207300
+title=الحصة 7 (4/8): التحقق الرمزي من البروتوكولات
+[CHAPTER]
+TIMEBASE=1/1000
+START=1207300
+END=1283400
+title=الحصة 7 (5/8): البراهين المبنية على الألعاب
+[CHAPTER]
+TIMEBASE=1/1000
+START=1283400
+END=1353200
+title=الحصة 7 (6/8): التنفيذات المتحقق منها
+[CHAPTER]
+TIMEBASE=1/1000
+START=1353200
+END=1425200
+title=الحصة 7 (7/8): تحليل القنوات الجانبية
+[CHAPTER]
+TIMEBASE=1/1000
+START=1425200
+END=1510000
+title=الحصة 7 (8/8): متجهات الاختبار ومقارنة المستويات
+[CHAPTER]
+TIMEBASE=1/1000
+START=1510000
+END=1586100
+title=الحصة 8 (1/5): أمن التخزين
+[CHAPTER]
+TIMEBASE=1/1000
+START=1586100
+END=1674100
+title=الحصة 8 (2/5): الحذف الآمن وسلامة البيانات
+[CHAPTER]
+TIMEBASE=1/1000
+START=1674100
+END=1759000
+title=الحصة 8 (3/5): أمن المعالجة
+[CHAPTER]
+TIMEBASE=1/1000
+START=1759000
+END=1827100
+title=الحصة 8 (4/5): أمن النقل
+[CHAPTER]
+TIMEBASE=1/1000
+START=1827100
+END=1919000
+title=الحصة 8 (5/5): حماية الموقع والصورة الكاملة
+[CHAPTER]
+TIMEBASE=1/1000
+START=1919000
+END=1998600
+title=الحصة 9 (1/7): إدارة الأمن
+[CHAPTER]
+TIMEBASE=1/1000
+START=1998600
+END=2075000
+title=الحصة 9 (2/7): أسس الاختراق الأخلاقي
+[CHAPTER]
+TIMEBASE=1/1000
+START=2075000
+END=2153600
+title=الحصة 9 (3/7): المراحل الخمس
+[CHAPTER]
+TIMEBASE=1/1000
+START=2153600
+END=2220200
+title=الحصة 9 (4/7): قواعد الاشتباك RoE
+[CHAPTER]
+TIMEBASE=1/1000
+START=2220200
+END=2292100
+title=الحصة 9 (5/7): أدوات المهنة
+[CHAPTER]
+TIMEBASE=1/1000
+START=2292100
+END=2355100
+title=الحصة 9 (6/7): المنهجيات والمعايير
+[CHAPTER]
+TIMEBASE=1/1000
+START=2355100
+END=2423100
+title=الحصة 9 (7/7): المعالجة والذكاء الاصطناعي
+[CHAPTER]
+TIMEBASE=1/1000
+START=2423100
+END=2469700
+title=الحصة 10 (1/6): الوقاية والكشف والاستجابة
+[CHAPTER]
+TIMEBASE=1/1000
+START=2469700
+END=2551200
+title=الحصة 10 (2/6): أنظمة IDS و IPS
+[CHAPTER]
+TIMEBASE=1/1000
+START=2551200
+END=2634000
+title=الحصة 10 (3/6): طرق الكشف
+[CHAPTER]
+TIMEBASE=1/1000
+START=2634000
+END=2711500
+title=الحصة 10 (4/6): قياس أداء الكشف
+[CHAPTER]
+TIMEBASE=1/1000
+START=2711500
+END=2802100
+title=الحصة 10 (5/6): الاستجابة للحوادث والأدوات
+[CHAPTER]
+TIMEBASE=1/1000
+START=2802100
+END=2887500
+title=الحصة 10 (6/6): الذكاء الاصطناعي في تحليل التسلل
+[CHAPTER]
+TIMEBASE=1/1000
+START=2887500
+END=2994100
+title=الحصة 11 (1/6): الأدلة الرقمية وسلامتها
+[CHAPTER]
+TIMEBASE=1/1000
+START=2994100
+END=3082600
+title=الحصة 11 (2/6): سير عمل التحقيق
+[CHAPTER]
+TIMEBASE=1/1000
+START=3082600
+END=3163600
+title=الحصة 11 (3/6): اقتناء الأدلة
+[CHAPTER]
+TIMEBASE=1/1000
+START=3163600
+END=3241800
+title=الحصة 11 (4/6): الأدوات الجنائية
+[CHAPTER]
+TIMEBASE=1/1000
+START=3241800
+END=3316600
+title=الحصة 11 (5/6): الذكاء الاصطناعي في التحقيق
+[CHAPTER]
+TIMEBASE=1/1000
+START=3316600
+END=3398800
+title=الحصة 11 (6/6): التقرير وشهادة الخبير
